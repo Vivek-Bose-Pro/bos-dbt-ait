@@ -1,0 +1,279 @@
+version: 2
+
+models:
+#
+# DIMENSION TABLE TESTS
+#
+  - name: dim_agent
+    columns:
+      - name: Agent ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_center
+    columns:
+      - name: Center ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_discount
+    columns:
+      - name: Discount ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_giftcards
+    columns:
+      - name: Gift Card ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_guests
+    columns:
+      - name: User ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_item_source
+    columns:
+      - name: Source Number
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+  
+  - name: dim_item_type
+    columns:
+      - name: Item Type ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+  
+  - name: dim_items
+    columns:
+      - name: Item ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_membership
+    columns:
+      - name: Membership Version ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_organization_payment_option
+    columns:
+      - name: Organization Payment Option ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_package
+    columns:
+      - name: Package Version ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_product
+    columns:
+      - name: Product ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_service
+    columns:
+      - name: Service ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_status
+    columns:
+      - name: Status ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_user
+    columns:
+      - name: User ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+
+#
+# FACT TABLE TESTS
+#
+  - name: fct_appointment
+    columns:
+      - name: Fact Appointment ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: Appointment ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: fct_collections
+    columns:
+      - name: Fact Collection ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: fct_employee_pay
+    columns:
+      - name: Fact Employee Pay ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: fct_invoice_item
+    columns:
+      - name: Fact Invoice Item ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: Invoice Item ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+          
+  - name: fct_membership_user_redemptions
+    columns:
+      - name: Fact Segment ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+  - name: fct_package_user_redemptions
+    columns:
+      - name: Fact Segment ID
+        quote: true
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
