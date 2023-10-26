@@ -1,54 +1,61 @@
-SELECT
-  ID_DATE,
-  FY,
-  FY_DES,
-  FMON,
-  FMON_DES,
-  FPERIOD,
-  FWK_OF_YR,
-  FWK_BEGIN,
-  FDAY_OF_FYEAR,
-  DAY_OF_WK,
-  FQTR,
-  FQTR_DES,
-  FWK_OF_MON,
-  FWK_END,
-  WK_SEQUENCE,
-  WEEKDAY_VAL,
-  WEEKDAY_TXT,
-  SAPDATE,
-  MO_INDEX,
-  ZFISCWEEK,
-  LWK_OF_MONTH_FLG,
-  FDAY_OF_MON,
-  ACCT_PERIOD_STATUS,
-  NUM_DAYS_IN_FMON,
-  NUM_WEEKS_IN_FMON,
-  MONTH_WEEK_DAYOFWEEK_ID,
-  IS_CURRENT_FISCAL_DAY,
-  IS_CURRENT_FISCAL_YEAR,
-  IS_CURRENT_FISCAL_MONTH,
-  IS_CURRENT_FISCAL_QUARTER,
-  IS_CURRENT_FISCAL_WEEK,
-  IS_CURRENT_FISCAL_DAY_OF_MONTH,
-  IS_CURRENT_FISCAL_DAY_OF_YEAR_NUMBER,
-  IS_LAST_FISCAL_MONTH,
-  IS_LAST_FISCAL_QUARTER,
-  IS_LAST_FISCAL_WEEK,
-  IS_LAST_FISCAL_YEAR,
-  IS_LAST_FISCAL_YEAR_MIN_ONE,
-  IS_LAST_FISCAL_YEAR_MIN_TWO,
-  IS_NEXT_FISCAL_YEAR,
-  IS_NEXT_FISCAL_MONTH,
-  IS_NEXT_FISCAL_QUARTER,
-  IS_NEXT_FISCAL_WEEK,
-  DAY_OFFSET,
-  FISCAL_WEEK_OFFSET,
-  FISCAL_MONTH_OFFSET,
-  FISCAL_QUARTER_OFFSET,
-  FISCAL_YEAR_OFFSET,
-  CALENDAR_YEAR_OFFSET,
-  CALENDAR_QUARTER_OFFSET,
-  CALENDAR_MONTH_OFFSET,
-  CALENDAR_WEEK_OFFSET
-FROM BOSE_DATALAKE_SHARE.BOSE_PROFESSIONAL_DATASHARE.BPRO_FISCAL_CALENDAR
+{{config(schema='STAGING',enabled=true)}}
+
+WITH source AS (
+    SELECT
+        ID_DATE AS "ID Date"
+        ,FY AS "Fiscal Year"
+        ,FY_DES AS "Fiscal Year Description"
+        ,FMON AS "Fiscal Month"
+        ,FMON_DES AS "Fiscal Month Description"
+        ,FPERIOD AS "Fiscal Period"
+        ,FWK_OF_YR AS "Fiscal Week Of Year"
+        ,FWK_BEGIN AS "Fiscal Week Begin"
+        ,FDAY_OF_FYEAR AS "Fiscal Day Of Fiscal Year"
+        ,DAY_OF_WK AS "Day Of Week"
+        ,FQTR AS "Fiscal Quarter"
+        ,FQTR_DES AS "Fiscal Quarter Description"
+        ,FWK_OF_MON AS "Fiscal Week Of Month"
+        ,FWK_END AS "Fiscal Week End"
+        ,WK_SEQUENCE AS "Week Sequence"
+        ,WEEKDAY_VAL AS "Weekday Value"
+        ,WEEKDAY_TXT AS "Weekday Text"
+        ,SAPDATE AS "SAP Date"
+        ,MO_INDEX AS "Month Index"
+        ,ZFISCWEEK AS "Z Fiscal Week"
+        ,LWK_OF_MONTH_FLG AS "Last Week Of Month Flag"
+        ,FDAY_OF_MON AS "Fiscal Day Of Month"
+        ,ACCT_PERIOD_STATUS AS "Accounting Period Status"
+        ,NUM_DAYS_IN_FMON AS "Number Of Days In Fiscal Month"
+        ,NUM_WEEKS_IN_FMON AS "Number Of Weeks In Fiscal Month"
+        ,MONTH_WEEK_DAYOFWEEK_ID AS "Month Week Day Of Week ID"
+        ,IS_CURRENT_FISCAL_DAY AS "Is Current Fiscal Day"
+        ,IS_CURRENT_FISCAL_YEAR AS "Is Current Fiscal Year"
+        ,IS_CURRENT_FISCAL_MONTH AS "Is Current Fiscal Month"
+        ,IS_CURRENT_FISCAL_QUARTER AS "Is Current Fiscal Quarter"
+        ,IS_CURRENT_FISCAL_WEEK AS "Is Current Fiscal Week"
+        ,IS_CURRENT_FISCAL_DAY_OF_MONTH AS "Is Current Fiscal Day Of Month"
+        ,IS_CURRENT_FISCAL_DAY_OF_YEAR_NUMBER AS "Is Current Fiscal Day Of Year Number"
+        ,IS_LAST_FISCAL_MONTH AS "Is Last Fiscal Month"
+        ,IS_LAST_FISCAL_QUARTER AS "Is Last Fiscal Quarter"
+        ,IS_LAST_FISCAL_WEEK AS "Is Last Fiscal Week"
+        ,IS_LAST_FISCAL_YEAR AS "Is Last Fiscal Year"
+        ,IS_LAST_FISCAL_YEAR_MIN_ONE AS "Is Last Fiscal Year Minus One"
+        ,IS_LAST_FISCAL_YEAR_MIN_TWO AS "Is Last Fiscal Year Minus Two"
+        ,IS_NEXT_FISCAL_YEAR AS "Is Next Fiscal Year"
+        ,IS_NEXT_FISCAL_MONTH AS "Is Next Fiscal Month"
+        ,IS_NEXT_FISCAL_QUARTER AS "Is Next Fiscal Quarter"
+        ,IS_NEXT_FISCAL_WEEK AS "Is Next Fiscal Week"
+        ,DAY_OFFSET AS "Day Offset"
+        ,FISCAL_WEEK_OFFSET AS "Fiscal Week Offset"
+        ,FISCAL_MONTH_OFFSET AS "Fiscal Month Offset"
+        ,FISCAL_QUARTER_OFFSET AS "Fiscal Quarter Offset"
+        ,FISCAL_YEAR_OFFSET AS "Fiscal Year Offset"
+        ,CALENDAR_YEAR_OFFSET AS "Calendar Year Offset"
+        ,CALENDAR_QUARTER_OFFSET AS "Calendar Quarter Offset"
+        ,CALENDAR_MONTH_OFFSET AS "Calendar Month Offset"
+        ,CALENDAR_WEEK_OFFSET AS "Calendar Week Offset"
+    FROM BOSE_DATALAKE_SHARE.BOSE_PROFESSIONAL_DATASHARE.BPRO_FISCAL_CALENDAR
+)
+
+SELECT *
+FROM source

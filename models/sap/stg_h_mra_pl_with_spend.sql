@@ -1,48 +1,55 @@
-SELECT
-  HIERACHY_NAME,
-  MRA,
-  LEAF_TXT,
-  NODEID,
-  CMS_FLG,
-  SPENDCAT,
-  VAR_FLG,
-  LEVELTXT1,
-  LEVELTXT2,
-  LEVELTXT3,
-  LEVELTXT4,
-  LEVELTXT5,
-  LEVELTXT6,
-  LEVELTXT7,
-  LEVELTXT8,
-  LEVELTXT9,
-  LEVELTXT10,
-  LEVELKEY1,
-  LEVELKEY2,
-  LEVELKEY3,
-  LEVELKEY4,
-  LEVELKEY5,
-  LEVELKEY6,
-  LEVELKEY7,
-  LEVELKEY8,
-  LEVELKEY9,
-  LEVELKEY10,
-  LEVELID1,
-  LEVELID2,
-  LEVELID3,
-  LEVELID4,
-  LEVELID5,
-  LEVELID6,
-  LEVELID7,
-  LEVELID8,
-  LEVELID9,
-  LEVELID10,
-  SPENDL1,
-  SPENDL2,
-  SPENDL3,
-  SPENDID1,
-  SPENDID2,
-  SPENDID3,
-  SPEND_CAT_DESC,
-  INTERCO_FLG,
-  DIRECT_INDIRECT
-FROM BOSE_DATALAKE_SHARE.BOSE_PROFESSIONAL_DATASHARE.BPRO_H_MRA_PL_WITH_SPEND
+{{config(schema='STAGING',enabled=true)}}
+
+WITH source AS (
+    SELECT
+        HIERACHY_NAME AS "Hierarchy Name"
+        ,MRA AS "MRA"
+        ,LEAF_TXT AS "Leaf Text"
+        ,NODEID AS "Node ID"
+        ,CMS_FLG AS "CMS Flag"
+        ,SPENDCAT AS "Spend Category"
+        ,VAR_FLG AS "Variable Flag"
+        ,LEVELTXT1 AS "Level Text 1"
+        ,LEVELTXT2 AS "Level Text 2"
+        ,LEVELTXT3 AS "Level Text 3"
+        ,LEVELTXT4 AS "Level Text 4"
+        ,LEVELTXT5 AS "Level Text 5"
+        ,LEVELTXT6 AS "Level Text 6"
+        ,LEVELTXT7 AS "Level Text 7"
+        ,LEVELTXT8 AS "Level Text 8"
+        ,LEVELTXT9 AS "Level Text 9"
+        ,LEVELTXT10 AS "Level Text 10"
+        ,LEVELKEY1 AS "Level Key 1"
+        ,LEVELKEY2 AS "Level Key 2"
+        ,LEVELKEY3 AS "Level Key 3"
+        ,LEVELKEY4 AS "Level Key 4"
+        ,LEVELKEY5 AS "Level Key 5"
+        ,LEVELKEY6 AS "Level Key 6"
+        ,LEVELKEY7 AS "Level Key 7"
+        ,LEVELKEY8 AS "Level Key 8"
+        ,LEVELKEY9 AS "Level Key 9"
+        ,LEVELKEY10 AS "Level Key 10"
+        ,LEVELID1 AS "Level ID 1"
+        ,LEVELID2 AS "Level ID 2"
+        ,LEVELID3 AS "Level ID 3"
+        ,LEVELID4 AS "Level ID 4"
+        ,LEVELID5 AS "Level ID 5"
+        ,LEVELID6 AS "Level ID 6"
+        ,LEVELID7 AS "Level ID 7"
+        ,LEVELID8 AS "Level ID 8"
+        ,LEVELID9 AS "Level ID 9"
+        ,LEVELID10 AS "Level ID 10"
+        ,SPENDL1 AS "Spend Level 1"
+        ,SPENDL2 AS "Spend Level 2"
+        ,SPENDL3 AS "Spend Level 3"
+        ,SPENDID1 AS "Spend ID 1"
+        ,SPENDID2 AS "Spend ID 2"
+        ,SPENDID3 AS "Spend ID 3"
+        ,SPEND_CAT_DESC AS "Spend Category Description"
+        ,INTERCO_FLG AS "Intercompany Flag"
+        ,DIRECT_INDIRECT AS "Direct Indirect"
+    FROM BOSE_DATALAKE_SHARE.BOSE_PROFESSIONAL_DATASHARE.BPRO_H_MRA_PL_WITH_SPEND
+)
+
+SELECT *
+FROM source
