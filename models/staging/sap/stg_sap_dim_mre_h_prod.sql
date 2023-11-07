@@ -2,11 +2,11 @@
 
 WITH source AS (
     SELECT
-        HYP_ENTITY AS "HYP Entity"
+        HYP_ENTITY AS "Hyperion Entity"
         ,COMP_CODE AS "Company Code"
-        ,MR_TYPE AS "MR Type"
-        ,MRE AS "MRE"
-        ,MRE_KEY AS "MRE Key"
+        ,MR_TYPE AS "Management Reporting Type"
+        ,MRE AS "Management Reporting Entity"
+        ,MRE_KEY AS "Management Reporting Entity Key"
         ,LEAF_TXT AS "Leaf Text"
         ,NODEID AS "Node ID"
         ,LEVELKEY1 AS "Level Key 1"

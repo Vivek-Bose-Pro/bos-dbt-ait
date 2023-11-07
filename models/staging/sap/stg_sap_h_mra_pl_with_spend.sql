@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         HIERACHY_NAME AS "Hierarchy Name"
-        ,MRA AS "MRA"
+        ,MRA AS "Management Reporting Account"
         ,LEAF_TXT AS "Leaf Text"
         ,NODEID AS "Node ID"
         ,CMS_FLG AS "CMS Flag"
@@ -46,7 +46,7 @@ WITH source AS (
         ,SPENDID2 AS "Spend ID 2"
         ,SPENDID3 AS "Spend ID 3"
         ,SPEND_CAT_DESC AS "Spend Category Description"
-        ,INTERCO_FLG AS "Intercompany Flag"
+        ,INTERCO_FLG AS "Intercompany Document Flag"
         ,DIRECT_INDIRECT AS "Direct Indirect"
     FROM BOSE_DATALAKE_SHARE.BOSE_PROFESSIONAL_DATASHARE.BPRO_H_MRA_PL_WITH_SPEND
 )
