@@ -1,8 +1,50 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
-    FROM BOS_DB.CRM_RAW.
+        "Form Capture" AS "Form Capture"
+        ,"Campaign Automation_Id" AS "Campaign Automation ID"
+        ,"Campaign Automation_LogicalName" AS "Campaign Automation Logical Name"
+        ,"Campaign Automation_Name" AS "Campaign Automation Name"
+        ,"Campaign_Id" AS "Campaign ID"
+        ,"Campaign_LogicalName" AS "Campaign Logical Name"
+        ,"Campaign_Name" AS "Campaign Name"
+        ,"Created By (Delegate)_Id" AS "Created By Delegate ID"
+        ,"Created By (Delegate)_LogicalName" AS "Created By Delegate Logical Name"
+        ,"Created By (Delegate)_Name" AS "Created By Delegate Name"
+        ,"Created By_Id" AS "Created By ID"
+        ,"Created By_LogicalName" AS "Created By Logical Name"
+        ,"Created By_Name" AS "Created By Name"
+        ,"Created On" AS "Created On"
+        ,"Form Tag" AS "Form Tag"
+        ,"Import Sequence Number" AS "Import Sequence Number"
+        ,"Location" AS "Location"
+        ,"Modified By (Delegate)_Id" AS "Modified By Delegate ID"
+        ,"Modified By (Delegate)_LogicalName" AS "Modified By Delegate Logical Name"
+        ,"Modified By (Delegate)_Name" AS "Modified By Delegate Name"
+        ,"Modified By_Id" AS "Modified By ID"
+        ,"Modified By_LogicalName" AS "Modified By Logical Name"
+        ,"Modified By_Name" AS "Modified By Name"
+        ,"Modified On" AS "Modified On"
+        ,"Name" AS "Name"
+        ,"Organization Id_Id" AS "Organization ID ID"
+        ,"Organization Id_LogicalName" AS "Organization ID Logical Name"
+        ,"Organization Id_Name" AS "Organization ID Name"
+        ,"Partition Key" AS "Partition Key"
+        ,"Profile_Id" AS "Profile ID"
+        ,"Profile_LogicalName" AS "Profile Logical Name"
+        ,"Profile_Name" AS "Profile Name"
+        ,"Record Created On" AS "Record Created On"
+        ,"Redirect On Error" AS "Redirect On Error"
+        ,"Redirect On Success" AS "Redirect On Success"
+        ,"Row Key" AS "Row Key"
+        ,"Status" AS "Status"
+        ,"Status Reason" AS "Status Reason"
+        ,"Time Zone Rule Version Number" AS "Time Zone Rule Version Number"
+        ,"UTC Conversion Time Zone Code" AS "UTC Conversion Time Zone Code"
+        ,"Version Number" AS "Version Number"
+        ,"Visitor Entity" AS "Visitor Entity"
+    FROM BOS_DB.CRM_RAW."crm_cdi_formcapture"
 )
 
 SELECT *

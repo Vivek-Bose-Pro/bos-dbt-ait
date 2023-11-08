@@ -1,8 +1,44 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
-    FROM BOS_DB.CRM_RAW.
+        "Form Capture Field" AS "Form Capture Field"
+        ,"Created By (Delegate)_Id" AS "Created By Delegate ID"
+        ,"Created By (Delegate)_LogicalName" AS "Created By Delegate Logical Name"
+        ,"Created By (Delegate)_Name" AS "Created By Delegate Name"
+        ,"Created By_Id" AS "Created By ID"
+        ,"Created By_LogicalName" AS "Created By Logical Name"
+        ,"Created By_Name" AS "Created By Name"
+        ,"Created On" AS "Created On"
+        ,"Form Capture_Id" AS "Form Capture ID"
+        ,"Form Capture_LogicalName" AS "Form Capture Logical Name"
+        ,"Form Capture_Name" AS "Form Capture Name"
+        ,"Form Field_Id" AS "Form Field ID"
+        ,"Form Field_LogicalName" AS "Form Field Logical Name"
+        ,"Form Field_Name" AS "Form Field Name"
+        ,"Import Sequence Number" AS "Import Sequence Number"
+        ,"Label" AS "Label"
+        ,"Modified By (Delegate)_Id" AS "Modified By Delegate ID"
+        ,"Modified By (Delegate)_LogicalName" AS "Modified By Delegate Logical Name"
+        ,"Modified By (Delegate)_Name" AS "Modified By Delegate Name"
+        ,"Modified By_Id" AS "Modified By ID"
+        ,"Modified By_LogicalName" AS "Modified By Logical Name"
+        ,"Modified By_Name" AS "Modified By Name"
+        ,"Modified On" AS "Modified On"
+        ,"Organization Id_Id" AS "Organization ID ID"
+        ,"Organization Id_LogicalName" AS "Organization ID Logical Name"
+        ,"Organization Id_Name" AS "Organization ID Name"
+        ,"Override in CRM" AS "Override In CRM"
+        ,"Partition Key" AS "Partition Key"
+        ,"Record Created On" AS "Record Created On"
+        ,"Required" AS "Required"
+        ,"Row Key" AS "Row Key"
+        ,"Status" AS "Status"
+        ,"Status Reason" AS "Status Reason"
+        ,"Time Zone Rule Version Number" AS "Time Zone Rule Version Number"
+        ,"UTC Conversion Time Zone Code" AS "UTC Conversion Time Zone Code"
+        ,"Version Number" AS "Version Number"
+    FROM BOS_DB.CRM_RAW."crm_cdi_formcapturefield"
 )
 
 SELECT *
