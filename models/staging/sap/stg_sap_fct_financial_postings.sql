@@ -81,7 +81,7 @@ WITH source AS (
         ,Z_BKTXT AS "Z BKTXT"
         ,MGMT_AMT_LOCAL AS "Management Amount Local"
         ,ZERZET AS "Document Entry Time"
-        ,ZMTYPE AS "Management Reporting Type"
+        ,ZMTYPE AS "Management Reporting Type 2"
         ,ZTXJCD AS "ZTXJCD"
         ,IS_RETURN AS "Is Return"
         ,FUNC_AREA_DESC AS "Functional Area Description"

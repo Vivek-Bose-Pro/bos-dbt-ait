@@ -293,7 +293,7 @@ WITH source AS (
         ,"Quota 2019 (Base)" AS "Quota 2019 (Base)"
         ,"Recent Registration Date" AS "Recent Registration Date"
         ,"Record Created On" AS "Record Created On"
-        ,"regid" AS "Registration ID"
+        ,"regid" AS "Reg ID"
         ,"Registration Id" AS "Registration ID"
         ,"Registrations(Approved Status)%" AS "Registrations (Approved Status Percentage)"
         ,"Regmap" AS "Regmap"
