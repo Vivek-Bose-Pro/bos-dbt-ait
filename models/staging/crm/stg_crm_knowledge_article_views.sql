@@ -1,8 +1,47 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
-    FROM BOS_DB.CRM_RAW.
+        "View" AS "View"
+        ,"Created By (Delegate)_Id" AS "Created By Delegate ID"
+        ,"Created By (Delegate)_LogicalName" AS "Created By Delegate Logical Name"
+        ,"Created By (Delegate)_Name" AS "Created By Delegate Name"
+        ,"Created By_Id" AS "Created By ID"
+        ,"Created By_LogicalName" AS "Created By Logical Name"
+        ,"Created By_Name" AS "Created By Name"
+        ,"Created On" AS "Created On"
+        ,"Currency_Id" AS "Currency ID"
+        ,"Currency_LogicalName" AS "Currency Logical Name"
+        ,"Currency_Name" AS "Currency Name"
+        ,"Day" AS "Day"
+        ,"Domain Name" AS "Domain Name"
+        ,"Exchange Rate" AS "Exchange Rate"
+        ,"Import Sequence Number" AS "Import Sequence Number"
+        ,"Knowledge Article_Id" AS "Knowledge Article ID"
+        ,"Knowledge Article_LogicalName" AS "Knowledge Article Logical Name"
+        ,"Knowledge Article_Name" AS "Knowledge Article Name"
+        ,"Location" AS "Location"
+        ,"Modified By (Delegate)_Id" AS "Modified By Delegate ID"
+        ,"Modified By (Delegate)_LogicalName" AS "Modified By Delegate Logical Name"
+        ,"Modified By (Delegate)_Name" AS "Modified By Delegate Name"
+        ,"Modified By_Id" AS "Modified By ID"
+        ,"Modified By_LogicalName" AS "Modified By Logical Name"
+        ,"Modified By_Name" AS "Modified By Name"
+        ,"Modified On" AS "Modified On"
+        ,"Owner_Id" AS "Owner ID"
+        ,"Owner_LogicalName" AS "Owner Logical Name"
+        ,"Owner_Name" AS "Owner Name"
+        ,"Owning Business Unit" AS "Owning Business Unit"
+        ,"Owning User" AS "Owning User"
+        ,"Record Created On" AS "Record Created On"
+        ,"Referrer" AS "Referrer"
+        ,"Status" AS "Status"
+        ,"Status Reason" AS "Status Reason"
+        ,"Time Zone Rule Version Number" AS "Time Zone Rule Version Number"
+        ,"UTC Conversion Time Zone Code" AS "UTC Conversion Time Zone Code"
+        ,"VersionNumber" AS "Version Number"
+        ,"View Count" AS "View Count"
+    FROM BOS_DB.CRM_RAW."crm_KnowledgeArticleViews"
 )
 
 SELECT *
