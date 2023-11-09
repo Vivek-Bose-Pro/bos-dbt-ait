@@ -1,8 +1,50 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
-    FROM BOS_DB.CRM_RAW.
+        "KnowledgeArticle Incident" AS "Knowledge Article Incident"
+        ,"Created By (Delegate)_Id" AS "Created By Delegate ID"
+        ,"Created By (Delegate)_LogicalName" AS "Created By Delegate Logical Name"
+        ,"Created By (Delegate)_Name" AS "Created By Delegate Name"
+        ,"Created By_Id" AS "Created By ID"
+        ,"Created By_LogicalName" AS "Created By Logical Name"
+        ,"Created By_Name" AS "Created By Name"
+        ,"Created On" AS "Created On"
+        ,"Currency_Id" AS "Currency ID"
+        ,"Currency_LogicalName" AS "Currency Logical Name"
+        ,"Currency_Name" AS "Currency Name"
+        ,"Exchange Rate" AS "Exchange Rate"
+        ,"Import Sequence Number" AS "Import Sequence Number"
+        ,"Incident_Id" AS "Incident ID"
+        ,"Incident_LogicalName" AS "Incident Logical Name"
+        ,"Incident_Name" AS "Incident Name"
+        ,"Knowledge Article_Id" AS "Knowledge Article ID"
+        ,"Knowledge Article_LogicalName" AS "Knowledge Article Logical Name"
+        ,"Knowledge Article_Name" AS "Knowledge Article Name"
+        ,"Knowledge Usage " AS "Knowledge Usage"
+        ,"Modified By (Delegate)_Id" AS "Modified By Delegate ID"
+        ,"Modified By (Delegate)_LogicalName" AS "Modified By Delegate Logical Name"
+        ,"Modified By (Delegate)_Name" AS "Modified By Delegate Name"
+        ,"Modified By_Id" AS "Modified By ID"
+        ,"Modified By_LogicalName" AS "Modified By Logical Name"
+        ,"Modified By_Name" AS "Modified By Name"
+        ,"Modified On" AS "Modified On"
+        ,"Owner_Id" AS "Owner ID"
+        ,"Owner_LogicalName" AS "Owner Logical Name"
+        ,"Owner_Name" AS "Owner Name"
+        ,"Owning Business Unit" AS "Owning Business Unit"
+        ,"Owning Team_Id" AS "Owning Team ID"
+        ,"Owning Team_LogicalName" AS "Owning Team Logical Name"
+        ,"Owning Team_Name" AS "Owning Team Name"
+        ,"Owning User" AS "Owning User"
+        ,"Record Created On" AS "Record Created On"
+        ,"Sent To Customer" AS "Sent To Customer"
+        ,"Status" AS "Status"
+        ,"Status Reason" AS "Status Reason"
+        ,"Time Zone Rule Version Number" AS "Time Zone Rule Version Number"
+        ,"UTC Conversion Time Zone Code" AS "UTC Conversion Time Zone Code"
+        ,"VersionNumber" AS "Version Number"
+    FROM BOS_DB.CRM_RAW."crm_KnowledgeArticleIncident"
 )
 
 SELECT *
