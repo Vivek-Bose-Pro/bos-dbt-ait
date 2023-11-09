@@ -1,8 +1,12 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
-    FROM BOS_DB.CRM_RAW.
+        "TeamMembershipId" AS "Team Membership ID"
+        ,"SystemUserId" AS "System User ID"
+        ,"TeamId" AS "Team ID"
+        ,"VersionNumber" AS "Version Number"
+    FROM BOS_DB.CRM_RAW."crm_TeamMembership"
 )
 
 SELECT *
