@@ -14,7 +14,7 @@ WITH source AS (
         ,"Created On" AS "Created On"
         ,"Customizable" AS "Customizable"
         ,"Description" AS "Description"
-        ,"Import Sequence Number" AS "Import Sequence Number"
+        --,"Import Sequence Number" AS "Import Sequence Number"
         ,"Introduced Version" AS "Introduced Version"
         ,"Modified By (Delegate)_Id" AS "Modified By Delegate ID"
         ,"Modified By (Delegate)_LogicalName" AS "Modified By Delegate Logical Name"

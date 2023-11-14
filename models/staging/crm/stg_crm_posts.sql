@@ -25,15 +25,15 @@ WITH source AS (
         ,"Owner_Name" AS "Owner Name"
         ,"Regarding object owning Business Unit_Id" AS "Regarding Object Owning Business Unit ID"
         ,"Regarding object owning Business Unit_LogicalName" AS "Regarding Object Owning Business Unit Logical Name"
-        ,"Regarding object owning Business Unit_Name" AS "Regarding Object Owning Business Unit Name"
+        --,"Regarding object owning Business Unit_Name" AS "Regarding Object Owning Business Unit Name"
         ,"Regarding_Id" AS "Regarding ID"
         ,"Regarding_LogicalName" AS "Regarding Logical Name"
         ,"Regarding_Name" AS "Regarding Name"
         ,"Source" AS "Source"
         ,"Text" AS "Text"
-        ,"Time Zone Rule Version Number" AS "Time Zone Rule Version Number"
+        --,"Time Zone Rule Version Number" AS "Time Zone Rule Version Number"
         ,"Type" AS "Type"
-        ,"UTC Conversion Time Zone Code" AS "UTC Conversion Time Zone Code"
+        --,"UTC Conversion Time Zone Code" AS "UTC Conversion Time Zone Code"
     FROM BOS_DB.CRM_RAW."crm_Post"
 )
 
