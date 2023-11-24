@@ -67,7 +67,7 @@ WITH source AS (
         ,SPL_KEY AS "Special Purpose Ledger Key"
         ,SPL_LINE AS "Special Purpose Ledger Line Item Number"
         ,STATIC_PROD_CAT AS "Static Product Category"
-        ,STATICMRA AS "Static Management Reporting Amount"
+        ,STATICMRA AS "Static Management Reporting Account"
         ,STATICMRE AS "Static Management Reporting Entity"
         ,TCODE AS "SAP Transaction Code"
         ,TRADE_PART AS "Trade Part"
