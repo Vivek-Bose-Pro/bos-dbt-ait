@@ -1,4 +1,4 @@
-{{config(enabled=true,schema='STAGING')}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
