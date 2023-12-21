@@ -1,0 +1,50 @@
+{{ config(schema="STAGING", enabled=true) }}
+
+WITH
+    source AS (
+        SELECT 
+            "CHANNEL" AS "Channel"
+            ,"IG_ID" AS "IG ID"
+            ,"POST_ID" AS "Post ID"
+            ,"OWNER_ID" AS "Owner ID"
+            ,"ACCOUNT_ID" AS "Account ID"
+            ,"ACCOUNT_NAME" AS "Account Name"
+            ,"MEDIA_URL" AS "Media URL"
+            ,"PERMALINK" AS "Permalink"
+            ,"MEDIA_TYPE" AS "Media Type"
+            ,"POST_DESCRIPTION" AS "Post Description"
+            ,"POST_TITLE" AS "Post Title"
+            ,"DATE" AS "Date"
+            ,"CREATED_DATE" AS "Created Date"
+            ,"TITLE_CAPTION" AS "Title Caption"
+            ,"VIDEO_VIEWS" AS "Video Views"
+            ,"LIKES" AS "Likes"
+            ,"COMMENTS" AS "Comments"
+            ,"SAVED" AS "Saved"
+            ,"REACH" AS "Reach"
+            ,"SHARES" AS "Shares"
+            ,"IMPRESSIONS" AS "Impressions"
+            ,"ENGAGEMENT" AS "Engagement"
+            ,"IS_HIDDEN" AS "Is Hidden"
+            ,"IS_PUBLISHED" AS "Is Published"
+            ,"OTHER_CLICKS" AS "Other Clicks"
+            ,"PHOTO_VIEW" AS "Photo View"
+            ,"LINK_CLICKS" AS "Link Clicks"
+            ,"VIDEO_PLAY_CLICKS" AS "Video Play Clicks"
+            ,"FAVORITE_COUNT" AS "Favorite Count"
+            ,"RETWEETS" AS "Retweets"
+            ,"PAGE_FAN_ADDS" AS "Page Fan Adds"
+            ,"PAGE_FAN_COUNT" AS "Page Fan Count"
+            ,"PAGE_FAN_REMOVES" AS "Page Fan Removes"
+            ,"PAGE_VIEWS" AS "Page Views"
+            ,"PAGE_CONSUMPTIONS" AS "Page Consumptions"
+            ,"PAGE_ENGAGED_USERS" AS "Page Engaged Users"
+            ,"TOTAL_FOLLOWERS" AS "Total Followers"
+            ,"FOLLOWS" AS "Follows"
+            ,"PAGE_IMPRESSIONS" AS "Page Impressions"
+            ,"PAGE_REACH" AS "Page Reach"
+            ,"PAGE_FAN_COUNT_TODAY" AS "Page Fan Count Today"
+        FROM bos_db.raw.fact_social
+    )
+    SELECT *
+    FROM source
