@@ -25,7 +25,7 @@ WITH
             ,"_TIMEZONE_NAME" AS "Timezone Name"
             ,"_OWNER" AS "Owner"
             ,"_HAS_MIGRATED_PERMISSIONS" AS "Has Migrated Permissions"
-            ,"_BUSINESS_NAME" AS "Business Name"
+            ,"_BUSINESS_NAME" AS "Business Name Short"
             ,"_AMOUNT_SPENT" AS "Amount Spent"
             ,"_BUSINESS_COUNTRY_CODE" AS "Business Country Code"
             ,"_TAX_ID_TYPE" AS "Tax ID Type"

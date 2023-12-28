@@ -66,7 +66,6 @@ WITH
             "_LINK" AS "Link",
             "_CREATIVE_ID" AS "Creative ID",
             "_CREATIVE_NAME" AS "Creative Name",
-            "_VIDEO_ID" AS "Video ID",
             "_AUTHORIZATION_CATEGORY" AS "Authorization Category",
             "POST_OBJECT_ID" AS "Post Object ID",
             "VIDEO_CONTENT_CATEGORY" AS "Video Content Category",

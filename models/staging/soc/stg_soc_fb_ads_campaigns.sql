@@ -20,7 +20,6 @@ WITH
             ,"_CONFIGURED_STATUS" AS "Configured Status"
             ,"_BUYING_TYPE" AS "Buying Type"
             ,"_BUDGET_REBALANCE_FLAG" AS "Budget Rebalance Flag"
-            ,"_SOURCE_CAMPAIGN_ID" AS "Source Campaign ID"
             ,"_SOURCE_CAMPAIGN__ID" AS "Source Campaign ID"
             ,"_EFFECTIVE_STATUS" AS "Effective Status"
             ,"_CAMPAGIN_NAME" AS "Campaign Name"
