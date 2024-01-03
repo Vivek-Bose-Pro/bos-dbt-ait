@@ -33,3 +33,4 @@ WITH
     )
     SELECT *
     FROM source
+    ORDER BY "Stop Time" DESC

@@ -3,7 +3,7 @@
 WITH Channel AS(
         SELECT DISTINCT
             "Account Name"
-            ,"Account Number" AS "Account ID"
+            ,TO_VARCHAR("Account ID") AS "Account ID"
             ,UPPER("Account Status") AS "Account Status"
             , 'Bing' AS "Channel"
         FROM {{ref('stg_soc_fact_bing_ads_performance')}}

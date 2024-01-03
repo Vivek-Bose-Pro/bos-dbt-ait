@@ -37,7 +37,7 @@ WITH
             ,"NAME" AS "Name"
             ,"OFFSITEDELIVERYENABLED" AS "Offsite Delivery Enabled"
             ,"ID" AS "ID"
-            ,"ACCOUNT" AS "Account"
+            ,RIGHT("ACCOUNT", 9) AS "Account ID"
             ,"AUDIENCEEXPANSIONENABLED" AS "Audience Expansion Enabled"
             ,"STATUS" AS "Status"
             ,"OPTIMIZATIONTARGETTYPE" AS "Optimization Target Type"
