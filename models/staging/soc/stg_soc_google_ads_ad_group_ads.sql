@@ -33,7 +33,6 @@ WITH
             ,"ADGROUPAD_AD_VIDEOAD_MEDIAFILE" AS "Ad Group Ad Video Ad Media File"
             ,"ADGROUPAD_AD_VIDEORESPONSIVEAD_VIDEOS" AS "Ad Group Ad Video Responsive Ad Videos"
             ,"ADGROUPAD_LABELS" AS "Ad Group Ad Labels"
-            ,"ADGROUPAD_RESOURCENAME" AS "Ad Group Ad Resource Name"
             ,"ADGROUPAD_STATUS" AS "Ad Group Ad Status"
             ,"ADGROUP_ID" AS "Ad Group ID"
             ,"CUSTOMER_DESCRIPTIVENAME" AS "Customer Descriptive Name"
