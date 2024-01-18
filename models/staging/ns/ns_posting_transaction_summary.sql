@@ -14,10 +14,10 @@ WITH source AS (
         ,"Book_InternalId" AS "Book Internal ID"
         ,"OriginalAmount" AS "Original Amount"
         ,"OriginalCurrency" AS "Original Currency"
-        ,"ConvertedAmount" AS "Converted Amount"
-        ,"ConvertedCurrency" AS "Converted Currency"
-        ,"ConvertToSubsidiary" AS "Convert To Subsidiary"
-        ,"ConvertToRateType" AS "Convert To Rate Type"
+        --,"ConvertedAmount" AS "Converted Amount"
+        --,"ConvertedCurrency" AS "Converted Currency"
+        --,"ConvertToSubsidiary" AS "Convert To Subsidiary"
+        --,"ConvertToRateType" AS "Convert To Rate Type"
     FROM BOS_DB.RAW."ns_PostingTransactionSummary"
 )
 
