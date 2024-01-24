@@ -3,6 +3,8 @@
 WITH marketing_spend AS(
         SELECT 
             TO_VARCHAR("Account ID") AS "Account ID"
+            ,"Campaign ID"
+            ,"Campaign Name"
             ,CAST("Time Period" AS DATE) AS "Date" 
             ,SUM("Spend") AS "Marketing Spend"
         FROM {{ref('stg_soc_fact_bing_ads_performance')}}
