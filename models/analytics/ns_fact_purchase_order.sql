@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_ns_sales_order') }}
+    FROM {{ ref('stg_ns_purchase_order_item_list') }}
 )
 
 SELECT *
