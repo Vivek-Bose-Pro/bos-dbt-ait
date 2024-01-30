@@ -1,4 +1,4 @@
-    {{config(schema='STAGING',enabled=true)}}
+    {{config(schema='STAGING',enabled=false)}}
 
 WITH marketing_spend AS(
         SELECT 
