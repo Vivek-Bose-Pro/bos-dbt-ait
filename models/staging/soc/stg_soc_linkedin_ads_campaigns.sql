@@ -1,0 +1,52 @@
+{{ config(schema="STAGING", enabled=true) }}
+
+WITH
+    source AS (
+        SELECT 
+            "TEST" AS "Test"
+            ,"STORYDELIVERYENABLED" AS "Story Delivery Enabled"
+            ,"FORMAT" AS "Format"
+            ,"TARGETINGCRITERIA_INCLUDE_AND" AS "Targeting Criteria Include And"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_PROFILELOCATIONS" AS "Targeting Facet Profile Locations"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_TITLES" AS "Targeting Facet Titles"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_SENIORITIES" AS "Targeting Facet Seniorities"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_AUDIENCEMATCHINGSEGMENTS" AS "Targeting Facet Audience Matching Segments"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_STAFFCOUNTRANGES" AS "Targeting Facet Staff Count Ranges"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_EMPLOYERS" AS "Targeting Facet Employers"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_JOBFUNCTIONS" AS "Targeting Facet Job Functions"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_MEMBERBEHAVIORS" AS "Targeting Facet Member Behaviors"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_INDUSTRIES" AS "Targeting Facet Industries"
+            ,"TARGETINGCRITERIA_EXCLUDE_OR_URN_LI_ADTARGETINGFACET_SKILLS" AS "Targeting Facet Skills"
+            ,"SERVINGSTATUSES" AS "Serving Statuses"
+            ,"LOCALE_COUNTRY" AS "Locale Country"
+            ,"LOCALE_LANGUAGE" AS "Locale Language"
+            ,"TYPE" AS "Type"
+            ,"VERSION_VERSIONTAG" AS "Version Tag"
+            ,"ASSOCIATEDENTITY" AS "Associated Entity"
+            ,"RUNSCHEDULE_START" AS "Run Schedule Start"
+            ,"RUNSCHEDULE_END" AS "Run Schedule End"
+            ,"CAMPAIGNGROUP" AS "Campaign Group"
+            ,"CHANGEAUDITSTAMPS_CREATED_TIME" AS "Change Audit Stamps Created Time"
+            ,"CHANGEAUDITSTAMPS_LASTMODIFIED_TIME" AS "Change Audit Stamps Last Modified Time"
+            ,"DAILYBUDGET_CURRENCYCODE" AS "Daily Budget Currency Code"
+            ,"DAILYBUDGET_AMOUNT" AS "Daily Budget Amount"
+            ,"UNITCOST_CURRENCYCODE" AS "Unit Cost Currency Code"
+            ,"UNITCOST_AMOUNT" AS "Unit Cost Amount"
+            ,"CREATIVESELECTION" AS "Creative Selection"
+            ,"COSTTYPE" AS "Cost Type"
+            ,"NAME" AS "Name"
+            ,"OFFSITEDELIVERYENABLED" AS "Offsite Delivery Enabled"
+            ,"ID" AS "ID"
+            ,RIGHT("ACCOUNT", 9) AS "Account ID"
+            ,"AUDIENCEEXPANSIONENABLED" AS "Audience Expansion Enabled"
+            ,"STATUS" AS "Status"
+            ,"OPTIMIZATIONTARGETTYPE" AS "Optimization Target Type"
+            ,"TOTALBUDGET_CURRENCYCODE" AS "Total Budget Currency Code"
+            ,"TOTALBUDGET_AMOUNT" AS "Total Budget Amount"
+            ,"OBJECTIVETYPE" AS "Objective Type"
+            ,"OFFSITEPREFERENCES_IABCATEGORIES_EXCLUDE" AS "Offsite Preferences IAB Categories Exclude"
+            ,"PACINGSTRATEGY" AS "Pacing Strategy"
+        FROM bos_db.raw.linkedin_ads_campaigns
+    )
+    SELECT *
+    FROM source

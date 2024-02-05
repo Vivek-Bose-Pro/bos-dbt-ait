@@ -1,0 +1,16 @@
+{{config(schema='STAGING',enabled=true)}}
+
+WITH source AS (
+    SELECT
+        "InternalId" AS "Internal ID"
+        ,"Discountpct" AS "Discount Percentage"
+        ,"ExternalId" AS "External ID"
+        ,"IsInactive" AS "Is Inactive"
+        ,"IsOnline" AS "Is Online"
+        ,"Name" AS "Name"
+        ,"UpdateExistingPrices" AS "Update Existing Prices"
+    FROM BOS_DB.RAW."ns_PriceLevel"
+)
+
+SELECT *
+FROM source

@@ -1,0 +1,51 @@
+{{ config(schema="STAGING", enabled=true) }}
+
+WITH
+    source AS (
+        SELECT 
+            "TIMEPERIOD" AS "Time Period"
+            ,"ACCOUNTID" AS "Account ID"
+            ,"ACCOUNTNAME" AS "Account Name"
+            ,"ACCOUNTNUMBER" AS "Account Number"
+            ,"ACCOUNTSTATUS" AS "Account Status"
+            ,"CAMPAIGNID" AS "Campaign ID"
+            ,"CAMPAIGNNAME" AS "Campaign Name"
+            ,"CAMPAIGNSTATUS" AS "Campaign Status"
+            ,"ADGROUPID" AS "Ad Group ID"
+            ,"ADGROUPNAME" AS "Ad Group Name"
+            ,"ADGROUPSTATUS" AS "Ad Group Status"
+            ,"ADID" AS "Ad ID"
+            ,"ADTITLE" AS "Ad Title"
+            ,"ADLABELS" AS "Ad Labels"
+            ,"ADDESCRIPTION" AS "Ad Description"
+            ,"ADTYPE" AS "Ad Type"
+            ,"ADSTATUS" AS "Ad Status"
+            ,"CURRENCYCODE" AS "Currency Code"
+            ,"DESTINATIONURL" AS "Destination URL"
+            ,"DISPLAYURL" AS "Display URL"
+            ,"FINALURL" AS "Final URL"
+            ,"FINALMOBILEURL" AS "Final Mobile URL"
+            ,"FINALAPPURL" AS "Final App URL"
+            ,"TITLEPART1" AS "Title Part 1"
+            ,"TITLEPART2" AS "Title Part 2"
+            ,"PATH1" AS "Path 1"
+            ,"PATH2" AS "Path 2"
+            ,"IMPRESSIONS" AS "Impressions"
+            ,"CLICKS" AS "Clicks"
+            ,"CTR" AS "CTR"
+            ,"AVERAGECPC" AS "Average Cost Per Click"
+            ,"SPEND" AS "Spend"
+            ,"AVERAGEPOSITION" AS "Average Position"
+            ,"CONVERSIONS" AS "Conversions"
+            ,"CONVERSIONRATE" AS "Conversion Rate"
+            ,"COSTPERCONVERSION" AS "Cost Per Conversion"
+            ,"ASSISTS" AS "Assists"
+            ,"REVENUE" AS "Revenue"
+            ,"RETURNONADSPEND" AS "Return on Ad Spend"
+            ,"COSTPERASSIST" AS "Cost Per Assist"
+            ,"REVENUEPERCONVERSION" AS "Revenue Per Conversion"
+            ,"REVENUEPERASSIST" AS "Revenue Per Assist"
+        FROM bos_db.raw.fact_bing_ads_performance
+    )
+    SELECT *
+    FROM source
