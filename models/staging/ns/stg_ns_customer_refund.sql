@@ -101,7 +101,7 @@ WITH source AS (
         --,"VoidJournal_Name" AS "Void Journal Name"
         ,"Yes" AS "Yes"
         ,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."ns_CustomerRefund"
+    FROM BOS_DB.RAW."nssb_CustomerRefund"
 )
 
 SELECT *
