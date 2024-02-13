@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Accounting Period Internal ID"
         --,"AllLocked" AS "All Locked"
         ,"AllowNonGLChanges" AS "Allow Non-GL Changes"
         --,"ApLocked" AS "AP Locked"

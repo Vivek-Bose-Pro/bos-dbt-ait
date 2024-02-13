@@ -2,8 +2,8 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
-        ,"ListId" AS "List ID"
+        "InternalId" AS "Customer Group Pricing List Internal ID"
+        ,"ListId" AS "Customer Group Pricing List ID"
         ,"Accept Trading Partner Prices" AS "Accept Trading Partner Prices"
         ,"AccessRole_InternalId" AS "Access Role Internal ID"
         ,"AccessRole_Name" AS "Access Role Name"

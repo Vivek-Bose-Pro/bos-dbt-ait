@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Department Internal ID"
         ,"Department Planning Category" AS "Department Planning Category"
         ,"Department Planning Category_InternalId" AS "Department Planning Category Internal ID"
         ,"Dept #" AS "Department Number"

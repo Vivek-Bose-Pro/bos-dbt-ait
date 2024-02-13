@@ -1,8 +1,8 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Item Receipt Item List Internal ID"
         ,"ListId" AS "List ID"
         --,"Claim Number" AS "Claim Number"
         --,"Claim Number_InternalId" AS "Claim Number Internal ID"

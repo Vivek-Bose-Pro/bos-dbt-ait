@@ -1,8 +1,8 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "item Pricing Matrix Internal ID"
         ,"ListId" AS "List ID"
         --,"AlternateDemandSourceItem_InternalId" AS "Alternate Demand Source Item Internal ID"
         --,"AlternateDemandSourceItem_Name" AS "Alternate Demand Source Item Name"

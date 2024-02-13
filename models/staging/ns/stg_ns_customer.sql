@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Customer Internal ID"
         ,"Accept Trading Partner Prices" AS "Accept Trading Partner Prices"
         ,"AccessRole_InternalId" AS "Access Role Internal ID"
         ,"AccessRole_Name" AS "Access Role Name"

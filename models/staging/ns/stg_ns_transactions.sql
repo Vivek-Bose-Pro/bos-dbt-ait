@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Transaction Internal ID"
         ,"Type" AS "Type"
         ,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
@@ -55,7 +55,7 @@ WITH source AS (
         ,"Terms_Name" AS "Terms Name"
         --,"Title" AS "Title"
         ,"Total" AS "Total"
-        ,"TranDate" AS "Tran Date"
+        ,CAST("TranDate" AS DATE) AS "Tran Date"
         ,"TranId" AS "Tran Id"
         ,"TransactionNumber" AS "Transaction Number"
         ,"UserTotal" AS "User Total"

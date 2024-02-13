@@ -1,8 +1,8 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Item Fulfillment Item List Internal ID"
         ,"ListId" AS "List ID"
         --,"AccessibilityTypeFedEx" AS "Accessibility Type FedEx"
         --,"Actual Delivery Date" AS "Actual Delivery Date"

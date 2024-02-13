@@ -2,8 +2,8 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
-        ,"ListId" AS "List ID"
+        "InternalId" AS "Account Subsidiary Internal ID"
+        ,"ListId" AS "Account Subsidiary List ID"
         ,"AcctName" AS "Account Name"
         ,"AcctNumber" AS "Account Number"
         ,"AcctType" AS "Account Type"
