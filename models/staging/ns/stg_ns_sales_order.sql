@@ -1,8 +1,8 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Sales Order Internal ID"
         --,"Accessorials" AS "Accessorials"
         --,"Accessorials_InternalIds" AS "Accessorials Internal IDs"
         --,"Acknowledgement Status" AS "Acknowledgement Status"

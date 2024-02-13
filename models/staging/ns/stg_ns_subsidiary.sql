@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Subsidiary Internal ID"
         --,"AddrLanguage" AS "Address Language"
         --,"AllowPayroll" AS "Allow Payroll"
         ,"CheckLayout_InternalId" AS "Check Layout Internal ID"

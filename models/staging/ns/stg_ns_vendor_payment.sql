@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Vendor Payment Internal ID"
         ,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         --,"ApAcct_InternalId" AS "AP Account Internal ID"
