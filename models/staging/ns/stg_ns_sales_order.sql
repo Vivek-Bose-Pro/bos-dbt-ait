@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -544,7 +544,7 @@ WITH source AS (
         --,"VsoeAutoCalc" AS "Vsoe Auto Calc"
         ,"Yes" AS "Yes"
         ,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."ns_SalesOrder"
+    FROM BOS_DB.RAW."nssb_SalesOrder"
 )
 
 SELECT *

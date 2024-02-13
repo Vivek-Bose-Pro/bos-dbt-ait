@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -108,7 +108,7 @@ WITH source AS (
         ,"EmailTransactions" AS "Email Transactions"
         ,"Enable Unit of Measure Conversion" AS "Enable Unit of Measure Conversion"
         --,"EndDate" AS "End Date"
-        ,"English Translated Company Name" AS "English Translated Company Name"
+        --,"English Translated Company Name" AS "English Translated Company Name"
         ,"EntityId" AS "Entity ID"
         --,"EntityStatus_InternalId" AS "Entity Status Internal ID"
         --,"EntityStatus_Name" AS "Entity Status Name"
@@ -246,7 +246,7 @@ WITH source AS (
         --,"WebLead" AS "Web Lead"
         --,"Item Rule Set" AS "Item Rule Set"
         --,"Item Rule Set_InternalIds" AS "Item Rule Set Internal IDs"
-    FROM BOS_DB.RAW."ns_Customer_groupPricingList"
+    FROM BOS_DB.RAW."nssb_Customer_groupPricingList"
 )
 
 SELECT *

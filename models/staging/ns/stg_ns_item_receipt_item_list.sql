@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -76,7 +76,7 @@ WITH source AS (
         ,"TranId" AS "Transaction ID"
         ,"Yes" AS "Yes"
         ,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."ns_ItemReceipt_itemList"
+    FROM BOS_DB.RAW."nssb_ItemReceipt_itemList"
 )
 
 SELECT *

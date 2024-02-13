@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -65,7 +65,7 @@ WITH source AS (
         --,"Carrier PRO Number" AS "Carrier PRO Number"
         --,"Carrier Routing Description" AS "Carrier Routing Description"
         --,"Carrier Transportation Method Code" AS "Carrier Transportation Method Code"
-        ,"Case Number" AS "Case Number"
+        --,"Case Number" AS "Case Number"
         --,"CcApproved" AS "Credit Card Approved"
         --,"CcExpireDate" AS "Credit Card Expiry Date"
         --,"CcName" AS "Credit Card Name"
@@ -475,7 +475,7 @@ WITH source AS (
         --,"VsoeAutoCalc" AS "VSOE Auto Calculation"
         ,"Yes" AS "Yes"
         ,"Yes_InternalId" AS "Yes_InternalId"
-    FROM BOS_DB.RAW."ns_ReturnAuthorization"
+    FROM BOS_DB.RAW."nssb_ReturnAuthorization"
 )
 
 SELECT *

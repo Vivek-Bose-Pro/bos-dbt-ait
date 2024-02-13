@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -66,7 +66,7 @@ WITH source AS (
         --,"TotalShippingCapacity" AS "Total Shipping Capacity"
         --,"TranPrefix" AS "Transaction Prefix"
         --,"UseBins" AS "Use Bins"
-    FROM BOS_DB.RAW."ns_Location"
+    FROM BOS_DB.RAW."nssb_Location"
 )
 
 SELECT *
