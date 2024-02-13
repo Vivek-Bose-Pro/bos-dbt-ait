@@ -59,7 +59,7 @@ WITH source AS (
         ,"TranId" AS "Tran Id"
         ,"TransactionNumber" AS "Transaction Number"
         ,"UserTotal" AS "User Total"
-    FROM BOS_DB.RAW."ns_Transactions"
+    FROM BOS_DB.RAW."nssb_Transactions"
 )
 
 SELECT *
