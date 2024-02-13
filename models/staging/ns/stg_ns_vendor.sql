@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -112,7 +112,7 @@ WITH source AS (
         --,"Vendor Planning Category_InternalId" AS "Vendor Planning Category Internal ID"
         --,"WorkCalendar_InternalId" AS "Work Calendar Internal ID"
         --,"WorkCalendar_Name" AS "Work Calendar Name"
-    FROM BOS_DB.RAW."ns_Vendor"
+    FROM BOS_DB.RAW."nssb_Vendor"
 )
 
 SELECT *

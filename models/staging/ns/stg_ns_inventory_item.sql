@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -243,8 +243,8 @@ WITH source AS (
         ,"PricingGroup_Name" AS "Pricing Group Name"
         --,"Print Item Name/Number" AS "Print Item Name/Number"
         ,"Producer" AS "Producer"
-        ,"Product Type" AS "Product Type"
-        ,"Product Type_InternalId" AS "Product Type Internal ID"
+        --,"Product Type" AS "Product Type"
+        --,"Product Type_InternalId" AS "Product Type Internal ID"
         ,"PurchaseDescription" AS "Purchase Description"
         --,"PurchaseOrderAmount" AS "Purchase Order Amount"
         --,"PurchaseOrderQuantity" AS "Purchase Order Quantity"
@@ -411,7 +411,7 @@ WITH source AS (
         ,"Weight" AS "Weight"
         ,"WeightUnit" AS "Weight Unit"
         ,"WeightUnits" AS "Weight Units"
-    FROM BOS_DB.RAW."ns_InventoryItem"
+    FROM BOS_DB.RAW."nssb_InventoryItem"
 )
 
 SELECT *

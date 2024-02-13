@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -150,7 +150,7 @@ WITH source AS (
         --,"Vendor Terms" AS "Vendor Terms"
         ,"Yes" AS "Yes"
         ,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."ns_PurchaseOrder"
+    FROM BOS_DB.RAW."nssb_PurchaseOrder"
 )
 
 SELECT *
