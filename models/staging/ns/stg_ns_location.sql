@@ -1,8 +1,8 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Locations Internal ID"
         --,"AllowStorePickup" AS "Allow Store Pickup"
         --,"AutoAssignmentRegionSetting" AS "Auto Assignment Region Setting"
         --,"BufferStock" AS "Buffer Stock"
