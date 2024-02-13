@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Price Level Internal ID"
         ,"Discountpct" AS "Discount Percentage"
         ,"ExternalId" AS "External ID"
         ,"IsInactive" AS "Is Inactive"

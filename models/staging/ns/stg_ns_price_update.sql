@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Price Updates Internal ID"
         --,"Customer" AS "Customer"
         --,"Customer Group" AS "Customer Group"
         --,"Customer Group_InternalId" AS "Customer Group Internal ID"

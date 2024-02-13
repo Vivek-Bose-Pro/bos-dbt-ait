@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Price Detial Update Internal ID"
         --,"Category Price % Increase" AS "Category Price Percentage Increase"
         --,"Currencies Allowed" AS "Currencies Allowed"
         ,"Currency" AS "Currency"

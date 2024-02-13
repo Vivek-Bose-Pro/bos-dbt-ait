@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Work Order Internal ID"
         --,"ActualProductionEndDate" AS "Actual Production End Date"
         --,"ActualProductionStartDate" AS "Actual Production Start Date"
         ,"AssemblyItem_InternalId" AS "Assembly Item Internal ID"

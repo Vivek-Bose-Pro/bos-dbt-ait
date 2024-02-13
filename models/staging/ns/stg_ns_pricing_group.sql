@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Pricing Group Internal ID"
         ,"ExternalId" AS "External ID"
         ,"IsInactive" AS "Is Inactive"
         ,"Name" AS "Name"

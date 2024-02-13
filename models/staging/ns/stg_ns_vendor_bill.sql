@@ -1,8 +1,8 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Vendor Bill Internal ID"
         ,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         --,"Acknowledgment Date" AS "Acknowledgment Date"
