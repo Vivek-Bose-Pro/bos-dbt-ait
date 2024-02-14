@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Return Authorization Item List Inventory Detail Internal ID"
-        ,"ListId" AS "List ID"
+        ,"ListId" AS "Return Authorization Item List ID"
         --,"Accessorials" AS "Accessorials"
         --,"Accessorials_InternalIds" AS "Accessorials Internal IDs"
         --,"Acknowledgement Status" AS "Acknowledgement Status"

@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Item Receipt Item List Internal ID"
-        ,"ListId" AS "List ID"
+        ,"ListId" AS "Item Receipt Item List ID"
         --,"Claim Number" AS "Claim Number"
         --,"Claim Number_InternalId" AS "Claim Number Internal ID"
         ,"CreatedDate" AS "Created Date"

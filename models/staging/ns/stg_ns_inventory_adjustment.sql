@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
+        "InternalId" AS "Inventory Adjustment Internal ID"
         ,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         ,"AdjLocation_InternalId" AS "Adjustment Location Internal ID"

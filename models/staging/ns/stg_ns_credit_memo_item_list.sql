@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Credit Memo Item List Internal ID"
-        ,"ListId" AS "List ID"
+        ,"ListId" AS "Credit Memo Item List ID"
         --,"Accessorials" AS "Accessorials"
         --,"Accessorials_InternalIds" AS "Accessorials Internal IDs"
         ,"Account_InternalId" AS "Account Internal ID"

@@ -4,7 +4,7 @@ WITH source AS (
     SELECT
         "InternalId" AS "Price Level Internal ID"
         ,"Discountpct" AS "Discount Percentage"
-        ,"ExternalId" AS "External ID"
+        ,"ExternalId" AS "Price Level External ID"
         ,"IsInactive" AS "Is Inactive"
         ,"IsOnline" AS "Is Online"
         ,"Name" AS "Name"

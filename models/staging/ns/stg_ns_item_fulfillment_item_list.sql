@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Item Fulfillment Item List Internal ID"
-        ,"ListId" AS "List ID"
+        ,"ListId" AS "Item Fulfillment Item List ID"
         --,"AccessibilityTypeFedEx" AS "Accessibility Type FedEx"
         --,"Actual Delivery Date" AS "Actual Delivery Date"
         --,"ACTUAL SHIPPING COST" AS "Actual Shipping Cost"

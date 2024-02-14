@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Sales Order Item List Internal ID"
-        ,"ListId" AS "List ID"
+        ,"ListId" AS "Sales Order Item List ID"
         --,"Accessorials" AS "Accessorials"
         --,"Accessorials_InternalIds" AS "Accessorials Internal IDs"
         --,"Acknowledgement Status" AS "Acknowledgement Status"
