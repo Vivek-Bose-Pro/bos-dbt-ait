@@ -2,8 +2,8 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
-        ,"ScriptId" AS "Script ID"
+        "InternalId" AS "Custom Transactions Internal ID"
+        ,"ScriptId" AS "Custom Transcations Script ID"
         ,"Name" AS "Name"
     FROM BOS_DB.RAW."ns_CustomTransactions"
 )

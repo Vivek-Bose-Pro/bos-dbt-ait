@@ -2,8 +2,8 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Internal ID"
-        ,"ListId" AS "List ID"
+        "InternalId" AS "Inventory Adjustment Inventory List Detail Internal ID"
+        ,"ListId" AS "Inventory Adjustment Inventory List ID"
         ,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         ,"AdjLocation_InternalId" AS "Adjustment Location Internal ID"

@@ -2,8 +2,8 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Invoice Item Internal ID"
-        ,"ListId" AS "List ID"
+        "InternalId" AS "Invoice Item List Internal ID"
+        ,"ListId" AS "Invoice Item List ID"
         --,"Accessorials" AS "Accessorials"
         --,"Accessorials_InternalIds" AS "Accessorials Internal IDs"
         ,"Account_InternalId" AS "Account Internal ID"

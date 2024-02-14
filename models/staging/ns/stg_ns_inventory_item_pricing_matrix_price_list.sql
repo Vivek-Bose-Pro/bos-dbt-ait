@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Inventory Item Pricing Matrix Price List Internal ID"
-        ,"ListId" AS "List ID"
+        ,"ListId" AS "Inventory Item Pricing Matrix Price List ID"
         --,"AlternateDemandSourceItem_InternalId" AS "Alternate Demand Source Item Internal ID"
         --,"AlternateDemandSourceItem_Name" AS "Alternate Demand Source Item Name"
         ,"Approved" AS "Approved"
