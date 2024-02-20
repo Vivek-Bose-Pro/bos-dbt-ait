@@ -2,10 +2,10 @@
 
 WITH source AS (
     SELECT
-        "ValueId" AS "Value ID"
+        "ValueId" AS "Billing Type Value ID"
         ,"Abbreviation" AS "Abbreviation"
         ,"IsInactive" AS "Is Inactive"
-        ,"Value" AS "Value"
+        ,"Value" AS "Billing Type Value"
     FROM BOS_DB.RAW."ns_Billing Type"
 )
 

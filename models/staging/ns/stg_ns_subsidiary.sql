@@ -38,7 +38,7 @@ WITH source AS (
         ,"MainAddress_Override" AS "Main Address Override"
         ,"MainAddress_State" AS "Main Address State"
         ,"MainAddress_Zip" AS "Main Address ZIP"
-        ,"Name" AS "Name"
+        ,"Name" AS "Subsidiary Name"
         ,"PageLogo_InternalId" AS "Page Logo Internal ID"
         ,"PageLogo_Name" AS "Page Logo Name"
         ,"Parent_InternalId" AS "Parent Internal ID"

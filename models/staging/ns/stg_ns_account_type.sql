@@ -2,10 +2,10 @@
 
 WITH source AS (
     SELECT
-        "ValueId" AS "Value ID"
-        ,"Abbreviation" AS "Abbreviation"
+        "ValueId" AS "Account Type Value ID"
+        ,"Abbreviation" AS "Account Type Abbreviation"
         ,"IsInactive" AS "Is Inactive"
-        ,"Value" AS "Value"
+        ,"Value" AS "Account Type Value"
     FROM BOS_DB.RAW."ns_Account Type"
 )
 

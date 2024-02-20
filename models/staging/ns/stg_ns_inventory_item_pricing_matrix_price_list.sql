@@ -100,7 +100,7 @@ WITH source AS (
         --,"ExpenseAccount_InternalId" AS "Expense Account Internal ID"
         --,"ExpenseAccount_Name" AS "Expense Account Name"
         ,"External Item Images" AS "External Item Images"
-        ,"ExternalId" AS "External ID"
+        ,"ExternalId" AS "Inventory Item Pricing Matrix Price List External ID"
         --,"FeaturedDescription" AS "Featured Description"
         ,"First Use (E-Waste)" AS "First Use (E-Waste)"
         --,"FixedLotSize" AS "Fixed Lot Size"
