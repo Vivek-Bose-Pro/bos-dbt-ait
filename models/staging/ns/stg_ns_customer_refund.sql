@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Costomer Refund Internal ID"
-        ,"Account_InternalId" AS "Account Internal ID"
+        --,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         ,"ArAcct_InternalId" AS "Accounts Receivable Account Internal ID"
         ,"ArAcct_Name" AS "Accounts Receivable Account Name"
@@ -54,8 +54,8 @@ WITH source AS (
         --,"Location_InternalId" AS "Location Internal ID"
         --,"Location_Name" AS "Location Name"
         ,"Memo" AS "Memo"
-        ,"No" AS "No"
-        ,"No_InternalId" AS "No Internal ID"
+        --,"No" AS "No"
+        --,"No_InternalId" AS "No Internal ID"
         --,"OutputAuthCode" AS "Output Authorization Code"
         --,"OutputReferenceCode" AS "Output Reference Code"
         --,"PayeeAddress_Addr1" AS "Payee Address Line 1"
@@ -99,8 +99,8 @@ WITH source AS (
         --,"ValidFrom" AS "Valid From"
         --,"VoidJournal_InternalId" AS "Void Journal Internal ID"
         --,"VoidJournal_Name" AS "Void Journal Name"
-        ,"Yes" AS "Yes"
-        ,"Yes_InternalId" AS "Yes Internal ID"
+        --,"Yes" AS "Yes"
+        --,"Yes_InternalId" AS "Yes Internal ID"
     FROM BOS_DB.RAW."nssb_CustomerRefund"
 )
 

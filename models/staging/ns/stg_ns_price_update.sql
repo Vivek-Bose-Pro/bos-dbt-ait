@@ -10,7 +10,7 @@ WITH source AS (
         --,"CustomForm_InternalId" AS "Custom Form Internal ID"
         --,"CustomForm_Name" AS "Custom Form Name"
         --,"End Date" AS "End Date"
-        ,"ExternalId" AS "Price Updates External ID"
+        ,"ExternalId" AS "Price Update External ID"
         --,"IsInactive" AS "Is Inactive"
         ,"Item" AS "Item"
         --,"Item Category" AS "Item Category"

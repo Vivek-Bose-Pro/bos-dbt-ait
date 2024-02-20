@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Customer Payments Internal ID"
-        ,"Account_InternalId" AS "Account Internal ID"
+        --,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         ,"Applied" AS "Applied"
         ,"ArAcct_InternalId" AS "AR Account Internal ID"
@@ -64,8 +64,8 @@ WITH source AS (
         --,"Location_InternalId" AS "Location Internal ID"
         --,"Location_Name" AS "Location Name"
         --,"Memo" AS "Memo"
-        ,"No" AS "No"
-        ,"No_InternalId" AS "No Internal ID"
+        --,"No" AS "No"
+        --,"No_InternalId" AS "No Internal ID"
         --,"OutputAuthCode" AS "Output Authorization Code"
         --,"OutputReferenceCode" AS "Output Reference Code"
         ,"Payment" AS "Payment"
@@ -95,8 +95,8 @@ WITH source AS (
         ,"Unapplied" AS "Unapplied"
         --,"UndepFunds" AS "Undeposited Funds"
         --,"ValidFrom" AS "Valid From"
-        ,"Yes" AS "Yes"
-        ,"Yes_InternalId" AS "Yes Internal ID"
+        --,"Yes" AS "Yes"
+        --,"Yes_InternalId" AS "Yes Internal ID"
     FROM BOS_DB.RAW."nssb_CustomerPayment"
 )
 

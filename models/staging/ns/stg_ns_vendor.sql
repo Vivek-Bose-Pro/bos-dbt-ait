@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Vendor Internal ID"
-        --,"AccountNumber" AS "Account Number"
+        ,"AccountNumber" AS "Account Number"
         --,"AltEmail" AS "Alternate Email"
         --,"AltName" AS "Alternate Name"
         --,"AltPhone" AS "Alternate Phone"
@@ -41,7 +41,7 @@ WITH source AS (
         ,"EntityId" AS "Entity ID"
         ,"ExpenseAccount_InternalId" AS "Expense Account Internal ID"
         ,"ExpenseAccount_Name" AS "Expense Account Name"
-        ,"ExternalId" AS "External ID"
+        ,"ExternalId" AS "Vendor External ID"
         --,"Fax" AS "Fax"
         ,"FaxTransactions" AS "Fax Transactions"
         --,"FirstName" AS "First Name"
@@ -97,7 +97,7 @@ WITH source AS (
         --,"TaxItem_Name" AS "Tax Item Name"
         ,"Terms_InternalId" AS "Terms Internal ID"
         ,"Terms_Name" AS "Terms Name"
-        --,"Title" AS "Title"
+        --,"Title" AS "Vendor Title"
         --,"UEN" AS "UEN"
         --,"UnbilledOrders" AS "Unbilled Orders"
         ,"UnbilledOrdersPrimary" AS "Primary Unbilled Orders"

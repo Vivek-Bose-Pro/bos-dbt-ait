@@ -7,7 +7,7 @@ WITH source AS (
         ,"ExternalId" AS "Price Level External ID"
         ,"IsInactive" AS "Is Inactive"
         ,"IsOnline" AS "Is Online"
-        ,"Name" AS "Name"
+        ,"Name" AS "Price Level Name"
         ,"UpdateExistingPrices" AS "Update Existing Prices"
     FROM BOS_DB.RAW."ns_PriceLevel"
 )

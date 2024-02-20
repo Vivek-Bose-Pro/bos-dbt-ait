@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Price Detial Update Internal ID"
+        "InternalId" AS "Price Detail Update Internal ID"
         --,"Category Price % Increase" AS "Category Price Percentage Increase"
         --,"Currencies Allowed" AS "Currencies Allowed"
         ,"Currency" AS "Currency"
@@ -13,7 +13,7 @@ WITH source AS (
         --,"Customer_InternalId" AS "Customer Internal ID"
         --,"CustomForm_InternalId" AS "Custom Form Internal ID"
         --,"CustomForm_Name" AS "Custom Form Name"
-        ,"ExternalId" AS "External ID"
+        ,"ExternalId" AS "Price Detail Update External ID"
         --,"IsInactive" AS "Is Inactive"
         ,"Item" AS "Item"
         --,"Item Category" AS "Item Category"
