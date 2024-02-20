@@ -242,7 +242,7 @@ WITH source AS (
         --,"Web Sales Region_InternalIds" AS "Web Sales Region Internal IDs"
         --,"Item Rule Set" AS "Item Rule Set"
         --,"Item Rule Set_InternalIds" AS "Item Rule Set Internal IDs"
-    FROM BOS_DB.RAW."nssb_Customer"
+    FROM BOS_DB.RAW."ns_Customer"
 )
 
 SELECT *

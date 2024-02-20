@@ -418,7 +418,7 @@ WITH source AS (
         ,"Weight" AS "Weight"
         ,"WeightUnit" AS "Weight Unit"
         ,"WeightUnits" AS "Weight Units"
-    FROM BOS_DB.RAW."nssb_InventoryItem_pricingMatrix"
+    FROM BOS_DB.RAW."ns_InventoryItem_pricingMatrix"
 )
 
 SELECT *

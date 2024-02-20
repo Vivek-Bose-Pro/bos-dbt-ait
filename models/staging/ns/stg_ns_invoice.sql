@@ -537,7 +537,7 @@ WITH source AS (
         --,"VsoeAutoCalc" AS "Vsoe Auto Calc"
         --,"Yes" AS "Yes"
         --,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."nssb_Invoice"
+    FROM BOS_DB.RAW."ns_Invoice"
 )
 
 SELECT *

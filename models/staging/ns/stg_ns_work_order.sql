@@ -60,7 +60,7 @@ WITH source AS (
         ,"TranId" AS "Transaction ID"
         ,"Units_InternalId" AS "Units Internal ID"
         ,"Units_Name" AS "Units Name"
-    FROM BOS_DB.RAW."nssb_WorkOrder"
+    FROM BOS_DB.RAW."ns_WorkOrder"
 )
 
 SELECT *

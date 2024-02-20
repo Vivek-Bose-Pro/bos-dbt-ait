@@ -475,7 +475,7 @@ WITH source AS (
         --,"VsoeAutoCalc" AS "VSOE Auto Calculation"
         --,"Yes" AS "Yes"
         --,"Yes_InternalId" AS "Yes_InternalId"
-    FROM BOS_DB.RAW."nssb_ReturnAuthorization"
+    FROM BOS_DB.RAW."ns_ReturnAuthorization"
 )
 
 SELECT *

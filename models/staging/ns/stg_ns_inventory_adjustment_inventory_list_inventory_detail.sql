@@ -61,7 +61,7 @@ WITH source AS (
         ,"TranId" AS "Transaction ID"
         --,"Yes" AS "Yes"
         --,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."nssb_InventoryAdjustment_inventoryList_inventoryDetail"
+    FROM BOS_DB.RAW."ns_InventoryAdjustment_inventoryList_inventoryDetail"
 )
 
 SELECT *

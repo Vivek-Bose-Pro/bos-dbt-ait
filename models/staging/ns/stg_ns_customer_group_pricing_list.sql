@@ -246,7 +246,7 @@ WITH source AS (
         --,"WebLead" AS "Web Lead"
         --,"Item Rule Set" AS "Item Rule Set"
         --,"Item Rule Set_InternalIds" AS "Item Rule Set Internal IDs"
-    FROM BOS_DB.RAW."nssb_Customer_groupPricingList"
+    FROM BOS_DB.RAW."ns_Customer_groupPricingList"
 )
 
 SELECT *

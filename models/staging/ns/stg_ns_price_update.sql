@@ -26,7 +26,7 @@ WITH source AS (
         --,"Test Mode" AS "Test Mode"
         ,"Update Type" AS "Update Type"
         ,"Update Type_InternalId" AS "Update Type Internal ID"
-    FROM BOS_DB.RAW."nssb_Price Update"
+    FROM BOS_DB.RAW."ns_Price Update"
 )
 
 SELECT *

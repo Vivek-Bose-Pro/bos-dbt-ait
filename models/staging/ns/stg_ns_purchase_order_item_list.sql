@@ -261,7 +261,7 @@ WITH source AS (
         --,"Vendor Terms" AS "Vendor Terms"
         ,"Yes" AS "Yes"
         ,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."nssb_PurchaseOrder_itemList"
+    FROM BOS_DB.RAW."ns_PurchaseOrder_itemList"
 )
 
 SELECT *

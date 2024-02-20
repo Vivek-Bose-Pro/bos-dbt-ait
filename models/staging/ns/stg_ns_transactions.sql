@@ -63,7 +63,7 @@ WITH Transactions AS (
             WHEN "Custpay"."Customer Internal ID" = NULL THEN "Custref"."Customer Internal ID"
             ELSE "Custpay"."Customer Internal ID"
         END AS "Customer Internal ID"
-    FROM BOS_DB.RAW."nssb_Transactions" "Trans"
+    FROM BOS_DB.RAW."ns_Transactions" "Trans"
     LEFT JOIN {{ ref('stg_ns_customer_payment') }} "Custpay"
     ON "Trans"."TranId" = "Custpay"."Transaction ID"
     LEFT JOIN {{ ref('stg_ns_customer_refund') }} "Custref"
