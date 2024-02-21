@@ -35,7 +35,7 @@ WITH source AS (
         ,"Round to .99" AS "Round to .99"
         ,"Status" AS "Status"
         ,"Status_InternalId" AS "Status Internal ID"
-    FROM BOS_DB.RAW."nssb_Price Detail Update"
+    FROM BOS_DB.RAW."ns_Price Detail Update"
 )
 
 SELECT *

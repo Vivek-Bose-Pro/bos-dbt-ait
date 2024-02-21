@@ -540,7 +540,7 @@ WITH source AS (
         --,"VsoeAutoCalc" AS "VSOE Auto Calculation"
         --,"Yes" AS "Yes"
         --,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."nssb_ReturnAuthorization_itemList_inventoryDetail"
+    FROM BOS_DB.RAW."ns_ReturnAuthorization_itemList_inventoryDetail"
 )
 
 SELECT *

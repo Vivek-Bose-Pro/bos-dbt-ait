@@ -820,7 +820,7 @@ WITH source AS (
         --,"VsoeAutoCalc" AS "VSOE Auto Calculation"
         --,"Yes" AS "Yes"
         --,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."nssb_Invoice_itemList"
+    FROM BOS_DB.RAW."ns_Invoice_itemList"
 )
 
 SELECT *

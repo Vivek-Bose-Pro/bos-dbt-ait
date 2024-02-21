@@ -393,7 +393,7 @@ WITH source AS (
         --,"Vendor Number" AS "Vendor Number"
         --,"Yes" AS "Yes"
         --,"Yes_InternalId" AS "Yes Internal ID"
-    FROM BOS_DB.RAW."nssb_ItemFulfillment_itemList"
+    FROM BOS_DB.RAW."ns_ItemFulfillment_itemList"
 )
 
 SELECT *
