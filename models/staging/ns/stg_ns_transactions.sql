@@ -45,7 +45,7 @@ WITH Transactions AS (
         --,"ProjectedAmount" AS "Projected Amount"
         ,"PromoCode_InternalId" AS "Promo Code Internal ID"
         --,"PromoCode_Name" AS "Promo Code Name"
-        --,"SalesEffectiveDate" AS "Sales Effective Date"
+        ,"SalesEffectiveDate" AS "Sales Effective Date"
         ,"SalesRep_InternalId" AS "Sales Rep Internal ID"
         ,"SalesRep_Name" AS "Sales Rep Name"
         ,"Source" AS "Source"
