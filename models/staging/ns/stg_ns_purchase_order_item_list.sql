@@ -60,7 +60,7 @@ WITH source AS (
         --,"EntityTaxRegNum_InternalId" AS "Entity Tax Registration Number Internal ID"
         --,"EntityTaxRegNum_Name" AS "Entity Tax Registration Number Name"
         ,"ExchangeRate" AS "Exchange Rate"
-        ,"ExternalId" AS "External ID"
+        ,"ExternalId" AS "Purchase Order Item List External ID"
         --,"Fax" AS "Fax"
         --,"Fob" AS "FOB"
         ,"Incoterm_InternalId" AS "Incoterm Internal ID"

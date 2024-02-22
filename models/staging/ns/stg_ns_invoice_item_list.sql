@@ -177,7 +177,7 @@ WITH source AS (
         --,"ExpCostTaxCode_Name" AS "Expense Cost Tax Code Name"
         --,"ExpCostTaxRate1" AS "Expense Cost Tax Rate 1"
         --,"ExpCostTaxRate2" AS "Expense Cost Tax Rate 2"
-        ,"ExternalId" AS "External ID"
+        ,"ExternalId" AS "Invoice Item List External ID"
         --,"Fax" AS "Fax"
         --,"Fob" AS "FOB"
         --,"FOB Description" AS "FOB Description"

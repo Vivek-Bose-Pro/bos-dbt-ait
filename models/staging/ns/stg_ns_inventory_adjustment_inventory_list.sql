@@ -18,7 +18,7 @@ WITH source AS (
         --,"Department_InternalId" AS "Department Internal ID"
         --,"Department_Name" AS "Department Name"
         ,"EstimatedTotalValue" AS "Estimated Total Value"
-        ,"ExternalId" AS "External ID"
+        ,"ExternalId" AS "Inventory Adjustment Inventory List External ID"
         ,"Inventory Adjustment Reason" AS "Inventory Adjustment Reason"
         ,"Inventory Adjustment Reason_InternalId" AS "Inventory Adjustment Reason Internal ID"
         ,"InventoryList_AdjustQtyBy" AS "Inventory List Adjust Quantity By"

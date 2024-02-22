@@ -114,7 +114,7 @@ WITH source AS (
         --,"EntityStatus_Name" AS "Entity Status Name"
         --,"EstimatedBudget" AS "Estimated Budget"
         ,"Exemption Certificate No" AS "Exemption Certificate Number"
-        ,"ExternalId" AS "External ID"
+        ,"ExternalId" AS "Customer External ID"
         ,"Fax" AS "Fax"
         ,"FaxTransactions" AS "Fax Transactions"
         ,"FirstName" AS "First Name"
