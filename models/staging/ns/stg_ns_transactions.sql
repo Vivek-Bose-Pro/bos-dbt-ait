@@ -48,7 +48,7 @@ WITH Transactions AS (
         ,"SalesEffectiveDate" AS "Sales Effective Date"
         ,"SalesRep_InternalId" AS "Sales Rep Internal ID"
         ,"SalesRep_Name" AS "Sales Rep Name"
-        ,"Source" AS "Source"
+        ,"Trans"."Source" AS "Source"
         ,"StartDate" AS "Start Date"
         ,"Trans"."Status" AS "Status"
         ,"Terms_InternalId" AS "Terms Internal ID"
@@ -63,12 +63,14 @@ WITH Transactions AS (
             WHEN "Custpay"."Customer Internal ID" = NULL THEN "Custref"."Customer Internal ID"
             ELSE "Custpay"."Customer Internal ID"
         END AS "Customer Internal ID"
+        ,"Inv"."Customer Entity ID" AS "Customer Entity ID"
     FROM BOS_DB.RAW."ns_Transactions" "Trans"
     LEFT JOIN {{ ref('stg_ns_customer_payment') }} "Custpay"
     ON "Trans"."TranId" = "Custpay"."Transaction ID"
     LEFT JOIN {{ ref('stg_ns_customer_refund') }} "Custref"
     ON "Trans"."TranId" = "Custref"."Transaction ID"
-
+    LEFT JOIN {{ ref('stg_ns_invoice_item_list') }} "Inv"
+    ON "Trans"."TranId" = "Inv"."Transaction ID"
 )
 SELECT *
 FROM transactions
