@@ -38,7 +38,7 @@ WITH source AS (
         ,"Email Address for Payment Notification" AS "Email Address for Payment Notification"
         ,"EmailPreference" AS "Email Preference"
         ,"EmailTransactions" AS "Email Transactions"
-        ,"EntityId" AS "Entity ID"
+        ,"EntityId" AS "Vendor Entity ID"
         ,"ExpenseAccount_InternalId" AS "Expense Account Internal ID"
         ,"ExpenseAccount_Name" AS "Expense Account Name"
         ,"ExternalId" AS "Vendor External ID"
