@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Classification Class Translation List Internal ID"
-        ,"ListId" AS "List ID"
+        ,"ListId" AS "Classification Classs Translation List ID"
         --,"Class Planning Category" AS "Class Planning Category"
         --,"Class Planning Category_InternalId" AS "Class Planning Category Internal ID"
         ,"ClassTranslationList_Language" AS "Class Translation List Language"

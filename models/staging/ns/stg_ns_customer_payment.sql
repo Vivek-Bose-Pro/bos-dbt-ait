@@ -53,7 +53,7 @@ WITH source AS (
         --,"Entity Bank (Customer)_InternalId" AS "Entity Bank (Customer) Internal ID"
         --,"Entity Bank Details" AS "Entity Bank Details"
         ,"ExchangeRate" AS "Exchange Rate"
-        "ExternalId" AS " Customer Payment External ID"
+        ,"ExternalId" AS " Customer Payment External ID"
         ,"For Electronic Bank Payment (Direct Debit)" AS "For Electronic Bank Payment (Direct Debit)"
         --,"HandlingMode" AS "Handling Mode"
         --,"IgnoreAvs" AS "Ignore AVS"
