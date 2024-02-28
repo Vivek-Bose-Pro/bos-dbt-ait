@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_ns_credit_memo_apply_list') }}
+    FROM {{ ref('stg_ns_customer_deposit') }}
 )
 
 SELECT *

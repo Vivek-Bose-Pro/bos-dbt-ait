@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Credit Memo Apply List Internal ID"
+        "InternalId" AS "Credit Memo Apply Internal ID"
         ,"ListId" AS "Credit Memo Apply List ID"
         --,"Accessorials" AS "Accessorials"
         --,"Accessorials_InternalIds" AS "Accessorials Internal IDs"

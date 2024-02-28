@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Account Subsidiary Internal ID"
+        "InternalId" AS "Account Internal ID"
         ,"ListId" AS "Account Subsidiary List ID"
         ,"AcctName" AS "Account Name"
         ,"AcctNumber" AS "Account Number"

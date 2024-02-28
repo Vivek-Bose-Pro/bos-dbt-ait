@@ -63,7 +63,10 @@ WITH Transactions AS (
             WHEN "Custpay"."Customer Internal ID" = NULL THEN "Custref"."Customer Internal ID"
             ELSE "Custpay"."Customer Internal ID"
         END AS "Customer Internal ID"
-        ,"Inv"."Customer Entity ID" AS "Customer Entity ID"
+        ,CASE 
+            WHEN "Inv"."Customer Entity ID" = NULL THEN "Credmemo"."Customer Entity ID"
+            ELSE "Inv"."Customer Entity ID"
+        END AS "Customer Entity ID"
     FROM BOS_DB.RAW."ns_Transactions" "Trans"
     LEFT JOIN {{ ref('stg_ns_customer_payment') }} "Custpay"
     ON "Trans"."TranId" = "Custpay"."Transaction ID"
@@ -71,6 +74,8 @@ WITH Transactions AS (
     ON "Trans"."TranId" = "Custref"."Transaction ID"
     LEFT JOIN {{ ref('stg_ns_invoice_item_list') }} "Inv"
     ON "Trans"."TranId" = "Inv"."Transaction ID"
+    LEFT JOIN {{ ref('stg_ns_credit_memo_item_list') }} "Credmemo"
+    ON "Trans"."TranId" = "Credmemo"."Transaction ID"
 )
 SELECT *
 FROM transactions
