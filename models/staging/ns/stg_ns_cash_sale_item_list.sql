@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Cash Sale item List Internal ID"
+        "InternalId" AS "Cash Sale Internal ID"
         ,"ListId" AS "Cash Sale item List ID"
         --,"Accessorials" AS "Accessorials"
         --,"Accessorials_InternalIds" AS "Accessorials Internal IDs"

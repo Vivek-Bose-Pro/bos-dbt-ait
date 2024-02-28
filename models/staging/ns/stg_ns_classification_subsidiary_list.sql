@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT
-        "InternalId" AS "Classification Subsidiary List Internal ID"
+        "InternalId" AS "Classification Internal ID"
         ,"ListId" AS "Classification Subsidiary List ID"
         --,"Class Planning Category" AS "Class Planning Category"
         --,"Class Planning Category_InternalId" AS "Class Planning Category Internal ID"
