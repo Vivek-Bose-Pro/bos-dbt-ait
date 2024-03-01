@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Customer Payments Internal ID"
-        --,"Account_InternalId" AS "Account Internal ID"
+        ,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         ,"Applied" AS "Applied"
         ,"ArAcct_InternalId" AS "AR Account Internal ID"
@@ -63,7 +63,7 @@ WITH source AS (
         ,"LastModifiedDate" AS "Last Modified Date"
         --,"Location_InternalId" AS "Location Internal ID"
         --,"Location_Name" AS "Location Name"
-        --,"Memo" AS "Memo"
+        ,"Memo" AS "Memo"
         --,"No" AS "No"
         --,"No_InternalId" AS "No Internal ID"
         --,"OutputAuthCode" AS "Output Authorization Code"
@@ -88,7 +88,7 @@ WITH source AS (
         ,"Status" AS "Status"
         ,"Subsidiary_InternalId" AS "Subsidiary Internal ID"
         ,"Subsidiary_Name" AS "Subsidiary Name"
-        --,"ThreeDStatusCode" AS "3D Status Code"
+        ,"ThreeDStatusCode" AS "3D Status Code"
         --,"Total" AS "Total"
         ,"TranDate" AS "Transaction Date"
         ,"TranId" AS "Transaction ID"
