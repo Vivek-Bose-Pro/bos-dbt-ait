@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Vendor Bill Internal ID"
-        --,"Account_InternalId" AS "Account Internal ID"
+        ,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         --,"Acknowledgment Date" AS "Acknowledgment Date"
         --,"Acknowledgment Memo" AS "Acknowledgment Memo"
@@ -107,7 +107,7 @@ WITH source AS (
         ,"Terms_Name" AS "Terms Name"
         ,"TranDate" AS "Transaction Date"
         ,"TranId" AS "Transaction ID"
-        --,"TransactionNumber" AS "Transaction Number"
+        ,"TransactionNumber" AS "Transaction Number"
         --,"Transport" AS "Transport"
         --,"Transport_InternalId" AS "Transport Internal ID"
         ,"UserTotal" AS "User Total"
