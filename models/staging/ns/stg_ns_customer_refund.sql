@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "InternalId" AS "Costomer Refund Internal ID"
-        --,"Account_InternalId" AS "Account Internal ID"
+        ,"Account_InternalId" AS "Account Internal ID"
         ,"Account_Name" AS "Account Name"
         ,"ArAcct_InternalId" AS "Accounts Receivable Account Internal ID"
         ,"ArAcct_Name" AS "Accounts Receivable Account Name"
@@ -88,7 +88,7 @@ WITH source AS (
         ,"PostingPeriod_Name" AS "Posting Period Name"
         --,"Preferred Entity Bank" AS "Preferred Entity Bank"
         --,"Preferred Entity Bank_InternalId" AS "Preferred Entity Bank Internal ID"
-        --,"Status" AS "Status"
+        ,"Status" AS "Status"
         ,"Subsidiary_InternalId" AS "Subsidiary Internal ID"
         ,"Subsidiary_Name" AS "Subsidiary Name"
         ,"ToBePrinted" AS "To Be Printed"
