@@ -464,3 +464,4 @@ SELECT
 
 SELECT *
 FROM source
+WHERE NOT "Item List Item Name"  IN ('Subtotal', 'SUBTOTAL')
