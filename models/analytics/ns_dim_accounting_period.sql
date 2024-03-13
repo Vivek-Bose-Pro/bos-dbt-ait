@@ -7,3 +7,4 @@ WITH source AS (
 
 SELECT *
 FROM source
+ORDER BY "Start Date" ASC
