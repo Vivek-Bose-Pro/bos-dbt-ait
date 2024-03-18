@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT 
         "Classification Internal ID"
-        "Classification External ID"
+        ,"Classification External ID"
         ,"Include Children"
         ,"Is Inactive"
         ,"Name"
