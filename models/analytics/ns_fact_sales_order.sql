@@ -251,13 +251,21 @@ WITH source AS (
     ,cmi."Transaction ID" AS "Credit Memo Invoices Trans ID"
     ,ra."Transaction ID" AS "Return Authorization Trans ID"
     FROM {{ ref('stg_ns_sales_order_item_list') }} so
-    LEFT JOIN {{ ref('stg_ns_item_fulfillment_item_list_inventory_detail') }} i
+    LEFT JOIN
+        (SELECT DISTINCT "Created From Internal ID", "Transaction ID" FROM
+     {{ ref('stg_ns_item_fulfillment_item_list_inventory_detail') }}) AS i
     ON so."Sales Order Item List Internal ID" = i."Created From Internal ID"
-    LEFT JOIN {{ ref('ns_fact_consolidated_customer_transactions') }} ct 
+    LEFT JOIN 
+        (SELECT DISTINCT "Sales Order Internal ID", "Transaction ID" FROM 
+        {{ ref('ns_fact_consolidated_customer_transactions') }}) AS  ct 
     ON so."Sales Order Item List Internal ID" = ct."Sales Order Internal ID"
-    LEFT JOIN {{ ref('ns_fact_consolidated_credit_memo_invoices') }} cmi 
+    LEFT JOIN 
+        (SELECT DISTINCT "Created From Internal ID", "Transaction ID" FROM 
+        {{ ref('ns_fact_consolidated_credit_memo_invoices') }}) AS cmi 
     ON so."Sales Order Item List Internal ID" = cmi."Created From Internal ID"
-    LEFT JOIN {{ ref('stg_ns_return_authorization_item_list_inventory_detail') }} ra 
+    LEFT JOIN 
+        (SELECT "Return Authorization Item List Inventory Detail Internal ID", "Transaction ID" FROM
+        {{ ref('stg_ns_return_authorization_item_list_inventory_detail') }}) AS ra 
     ON so."Item List Linked RMA Internal ID" = ra."Return Authorization Item List Inventory Detail Internal ID"
 )
 
