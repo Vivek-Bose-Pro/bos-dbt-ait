@@ -15,7 +15,7 @@ WITH source AS (
         ,"Class Internal ID"
         ,"Class Name"
         ,CASE 
-            WHEN "Line List Credit" IS NULL THEN ("Line List Debit" * -1)
+            WHEN "Line List Credit" IS NULL THEN "Line List Debit"
             ELSE "Line List Credit"
             END AS "Journal Entry Amount"
         ,"Department Internal ID"
