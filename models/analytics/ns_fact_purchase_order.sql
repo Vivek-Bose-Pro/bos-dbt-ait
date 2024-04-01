@@ -102,13 +102,8 @@ WITH source AS (
         ,po."Transaction ID"
         ,po."Yes Internal ID"
         ,po."Yes"
-        ,ir."Transaction ID" AS "Item Receipt Trans ID"
     FROM {{ ref('stg_ns_purchase_order_item_list') }} po
-    LEFT JOIN 
-        (SELECT
-         DISTINCT "Transaction ID" 
-         , "Created From Internal ID" FROM {{ ref('stg_ns_item_receipt_item_list') }}) AS ir 
-    ON po."Purchase Order Item List Internal ID" = ir."Created From Internal ID"
+
 )
 
 SELECT *
