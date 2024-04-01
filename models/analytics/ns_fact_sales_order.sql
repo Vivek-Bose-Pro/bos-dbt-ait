@@ -246,29 +246,10 @@ WITH source AS (
     ,so."Use Bill To Address For Tax Calculation"
     ,so."Yes Internal ID"
     ,so."Yes"
-    ,i."Transaction ID" AS "Inventory Detail Trans ID"
-    ,ct."Transaction ID" AS "Customer Transaction Trans ID"
-    ,cmi."Transaction ID" AS "Credit Memo Invoices Trans ID"
-    ,ra."Transaction ID" AS "Return Authorization Trans ID"
     FROM {{ ref('stg_ns_sales_order_item_list') }} so
-    LEFT JOIN
-        (SELECT DISTINCT "Created From Internal ID", "Transaction ID" FROM
-     {{ ref('stg_ns_item_fulfillment_item_list_inventory_detail') }}) AS i
-    ON so."Sales Order Item List Internal ID" = i."Created From Internal ID"
-    LEFT JOIN 
-        (SELECT DISTINCT "Sales Order Internal ID", "Transaction ID" FROM 
-        {{ ref('ns_fact_consolidated_customer_transactions') }}) AS  ct 
-    ON so."Sales Order Item List Internal ID" = ct."Sales Order Internal ID"
-    LEFT JOIN 
-        (SELECT DISTINCT "Created From Internal ID", "Transaction ID" FROM 
-        {{ ref('ns_fact_consolidated_credit_memo_invoices') }}) AS cmi 
-    ON so."Sales Order Item List Internal ID" = cmi."Created From Internal ID"
-    LEFT JOIN 
-        (SELECT "Return Authorization Item List Inventory Detail Internal ID", "Transaction ID" FROM
-        {{ ref('stg_ns_return_authorization_item_list_inventory_detail') }}) AS ra 
-    ON so."Item List Linked RMA Internal ID" = ra."Return Authorization Item List Inventory Detail Internal ID"
 )
 
 SELECT *
 FROM source
 WHERE NOT "Item List Item Name"  IN ('Subtotal', 'SUBTOTAL')
+ORDER BY "Sales Order Item List Internal ID" ASC
