@@ -204,7 +204,7 @@ WITH source AS (
         --,"Predictive Score_Name" AS "Predictive Score Name"
         ,"Preferred Method of Contact" AS "Preferred Method of Contact"
         ,"Priority" AS "Priority"
-        ,"Process" AS "Process"
+        --,"Process" AS "Process"
         ,"Process Stage" AS "Process Stage"
         ,"Project Name" AS "Project Name"
         ,"Purchase Process" AS "Purchase Process"
