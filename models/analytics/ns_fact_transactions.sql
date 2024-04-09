@@ -7,3 +7,4 @@ WITH source AS (
 
 SELECT *
 FROM source
+WHERE NOT "Transaction Type"  IN ('_salesOrder', 'purchaseOrder')
