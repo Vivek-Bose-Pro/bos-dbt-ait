@@ -1,0 +1,53 @@
+{{config(schema='STAGING',enabled=true)}}
+
+WITH source AS (
+    SELECT
+        "COUNTRY_SUBSIDIARY" AS "Country Subsidiary"
+        ,"CURRENCY_SUBSIDIARY" AS "Currency Subsidiary"
+        ,"CUSTRECORD_ALF_MARK_COPY_OR_DUPLICATE_SUBSIDIARY" AS "Custrecord Alf Mark Copy Or Duplicate Subsidiary"
+        ,"CUSTRECORD_ALF_SUB_DEFAULT_INVOICE_LANG_SUBSIDIARY" AS "Custrecord Alf Sub Default Invoice Lang Subsidiary"
+        ,"CUSTRECORD_ALF_SUB_HIDE_SERVICE_PERIODS_SUBSIDIARY" AS "Custrecord Alf Sub Hide Service Periods Subsidiary"
+        ,"CUSTRECORD_ALF_SUB_HIDE_TOTAL_VAT_SUBSIDIARY" AS "Custrecord Alf Sub Hide Total Vat Subsidiary"
+        ,"CUSTRECORD_ALF_SUB_LOCK_INVOICE_SUBSIDIARY" AS "Custrecord Alf Sub Lock Invoice Subsidiary"
+        ,"CUSTRECORD_ALF_SUB_LOGO_HEIGHT_SUBSIDIARY" AS "Custrecord Alf Sub Logo Height Subsidiary"
+        ,"CUSTRECORD_ALF_SUB_LOGO_WIDTH_SUBSIDIARY" AS "Custrecord Alf Sub Logo Width Subsidiary"
+        ,"CUSTRECORD_ALF_SUB_NOTE_NO_PAY_DIS_SUBSIDIARY" AS "Custrecord Alf Sub Note No Pay Dis Subsidiary"
+        ,"CUSTRECORD_ALF_SUB_PRINT_BILL_TO_RIGHT_SUBSIDIARY" AS "Custrecord Alf Sub Print Bill To Right Subsidiary"
+        ,"CUSTRECORD_ALF_TAX_TYPE_SUBSIDIARY" AS "Custrecord Alf Tax Type Subsidiary"
+        ,"CUSTRECORD_ALF_VAT_SUMMARY_IN_BASE_CURR_SUBSIDIARY" AS "Custrecord Alf Vat Summary In Base Curr Subsidiary"
+        ,"CUSTRECORD_ATLAS_FINWB_TRANSLATIONS_SUBSIDIARY" AS "Custrecord Atlas Finwb Translations Subsidiary"
+        ,"CUSTRECORD_ATLAS_PROWB_TRANSLATIONS_SUBSIDIARY" AS "Custrecord Atlas Prowb Translations Subsidiary"
+        ,"CUSTRECORD_IMPBUNDLE_COMPANY_SHORTNAME_SUBSIDIARY" AS "Custrecord Impbundle Company Shortname Subsidiary"
+        ,"CUSTRECORD_PSG_LC_TEST_MODE_SUBSIDIARY" AS "Custrecord Psg Lc Test Mode Subsidiary"
+        ,"DROPDOWNSTATE_SUBSIDIARY" AS "Dropdownstate Subsidiary"
+        ,"EDITION_SUBSIDIARY" AS "Edition Subsidiary"
+        ,"EMAIL_SUBSIDIARY" AS "Email Subsidiary"
+        ,"FEDERALIDNUMBER_SUBSIDIARY" AS "Federalidnumber Subsidiary"
+        ,"FISCALCALENDAR_SUBSIDIARY" AS "Fiscalcalendar Subsidiary"
+        ,"FULLNAME_SUBSIDIARY" AS "Fullname Subsidiary"
+        ,"GLIMPACTLOCKING_SUBSIDIARY" AS "Glimpactlocking Subsidiary"
+        ,"ID_SUBSIDIARY" AS "Id Subsidiary"
+        ,"ISELIMINATION_SUBSIDIARY" AS "Iselimination Subsidiary"
+        ,"ISINACTIVE_SUBSIDIARY" AS "Isinactive Subsidiary"
+        ,"LANGUAGELOCALE_SUBSIDIARY" AS "Languagelocale Subsidiary"
+        ,"LASTMODIFIEDDATE_SUBSIDIARY" AS "Lastmodifieddate Subsidiary"
+        ,"LEGALNAME_SUBSIDIARY" AS "Legalname Subsidiary"
+        ,"MAINADDRESS_SUBSIDIARY" AS "Mainaddress Subsidiary"
+        ,"NAME_SUBSIDIARY" AS "Name Subsidiary"
+        ,"PARENT_SUBSIDIARY" AS "Parent Subsidiary"
+        ,"PRECOG_DELTA_KEY_SUBSIDIARY" AS "Precog Delta Key Subsidiary"
+        ,"PRECOG_DELTA_VERSION_SUBSIDIARY" AS "Precog Delta Version Subsidiary"
+        ,"REPRESENTINGCUSTOMER_SUBSIDIARY" AS "Representingcustomer Subsidiary"
+        ,"REPRESENTINGVENDOR_SUBSIDIARY" AS "Representingvendor Subsidiary"
+        ,"RETURNADDRESS_SUBSIDIARY" AS "Returnaddress Subsidiary"
+        ,"SHIPPINGADDRESS_SUBSIDIARY" AS "Shippingaddress Subsidiary"
+        ,"SHOWSUBSIDIARYNAME_SUBSIDIARY" AS "Showsubsid...aryname Subsidiary"
+        ,"STATE1TAXNUMBER_SUBSIDIARY" AS "State1taxnumber Subsidiary"
+        ,"STATE_SUBSIDIARY" AS "State Subsidiary"
+        ,"SUBSIDIARY_PRECOG_KEY" AS "Subsidiary Precog Key"
+        ,"URL_SUBSIDIARY" AS "Url Subsidiary"
+    FROM BOS_DB.BOS_NET_SUITE_SUITE_ANALYTICS_CONNECT_9101344.SUBSIDIARY 
+)
+
+SELECT *
+FROM source
