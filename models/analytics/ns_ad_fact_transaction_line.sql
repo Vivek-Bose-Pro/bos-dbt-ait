@@ -149,7 +149,6 @@ WITH source AS (
         ,"Transfer Order Item Line ID"
         ,"Unique Key"
         ,"Units"
-    FROM BOS_DB.BOS_NET_SUITE_SUITE_ANALYTICS_CONNECT_9101344.TRANSACTIONLINE
     FROM {{ ref('stg_ns_ad_transaction_line') }}
 )
 
