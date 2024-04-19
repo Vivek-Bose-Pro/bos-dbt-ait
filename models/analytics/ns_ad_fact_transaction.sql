@@ -100,7 +100,17 @@ WITH source AS (
         ,t."Voided Transaction"
         ,t."Website Transaction"
     FROM {{ ref('stg_ns_ad_transaction') }} t
-    LEFT JOIN {{ ref('ns_ad_dim_exchange_rate') }} e
+    LEFT JOIN (
+        SELECT
+            "From Currency Consolidated Exchange Rate"
+            ,"Posting Period Consolidated Exchange Rate"
+            ,"Average Rate Consolidated Exchange Rate"
+        FROM {{ ref('ns_ad_dim_exchange_rate') }}
+        GROUP BY
+             "From Currency Consolidated Exchange Rate"
+            ,"Posting Period Consolidated Exchange Rate"
+            ,"Average Rate Consolidated Exchange Rate"
+             ) e
     ON t."Currency Transaction" = e."From Currency Consolidated Exchange Rate"
     AND t."Postingperiod Transaction" = e."Posting Period Consolidated Exchange Rate"
 )
