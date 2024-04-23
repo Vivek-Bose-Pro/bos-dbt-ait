@@ -40,10 +40,10 @@ WITH source AS (
         ,t."Foreignpaymentamountunused Transaction" AS "Foreign Payment Amount Unused"
         ,t."Foreignpaymentamountused Transaction" AS "Foreign Payment Amount Used"
         ,t."Foreigntotal Transaction" AS "Foreign Total"
-        ,t."Id Transaction" AS "Transaction ID"
+        ,t."Id Transaction" AS "Fact Transaction ID"
         ,t."Includeinforecast Transaction" AS "Include In Forecast"
-        ,t."Incoterm Transaction" AS "Incoterm"
-        ,t."Intercotransaction Transaction"AS 
+        ,t."Incoterm Transaction" AS "Incocompany term"
+        ,t."Intercotransaction Transaction" AS "Intercompany"
         ,t."Isactualprodenddateenteredmanually Transaction" AS "Is Actual Prod End Date Entered Manually"
         ,t."Isactualprodstartdateenteredmanually Transaction" AS "Is Actual Prod Start Date Entered Manually"
         ,t."Isfinchrg Transaction" AS "Is Finance Charge"
