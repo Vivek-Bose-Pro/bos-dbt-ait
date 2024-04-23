@@ -2,10 +2,10 @@
 
 WITH source AS (
     SELECT 
-        t."Abbrevtype Transaction"
-        ,t."Accountbasednumber Transaction"
-        ,t."Actualproductionenddate Transaction"
-        ,t."Actualproductionstartdate Transaction"
+        t."Abbrevtype Transaction" AS "Abbrev Type Transaction"
+        ,t."Accountbasednumber Transaction" AS "Account Based Number"
+        ,t."Actualproductionenddate Transaction" AS "Actual Production End Date"
+        ,t."Actualproductionstartdate Transaction" AS ""
         ,t."Actualshipdate Transaction"
         ,t."Approvalstatus Transaction"
         ,t."Balsegstatus Transaction"
@@ -31,7 +31,8 @@ WITH source AS (
         ,t."Estgrossprofit Transaction"
         ,t."Estgrossprofitpercent Transaction"
         ,t."Exchangerate Transaction"
-        ,e."Average Rate Consolidated Exchange Rate"
+        ,e."Average Rate"
+        ,e."Current Rate"
         ,t."Externalid Transaction"
         ,t."Firmed Transaction"
         ,t."Foreignamountpaid Transaction"
@@ -102,17 +103,19 @@ WITH source AS (
     FROM {{ ref('stg_ns_ad_transaction') }} t
     LEFT JOIN (
         SELECT
-            "From Currency Consolidated Exchange Rate"
-            ,"Posting Period Consolidated Exchange Rate"
-            ,"Average Rate Consolidated Exchange Rate"
+            "From Currency"
+            ,"Posting Period"
+            ,"Average Rate"
+            ,"Current Rate"
         FROM {{ ref('ns_ad_dim_exchange_rate') }}
         GROUP BY
-             "From Currency Consolidated Exchange Rate"
-            ,"Posting Period Consolidated Exchange Rate"
-            ,"Average Rate Consolidated Exchange Rate"
+             "From Currency"
+            ,"Posting Period"
+            ,"Average Rate"
+            ,"Current Rate"
              ) e
-    ON t."Currency Transaction" = e."From Currency Consolidated Exchange Rate"
-    AND t."Postingperiod Transaction" = e."Posting Period Consolidated Exchange Rate"
+    ON t."Currency Transaction" = e."From Currency"
+    AND t."Postingperiod Transaction" = e."Posting Period"
 )
 
 SELECT *

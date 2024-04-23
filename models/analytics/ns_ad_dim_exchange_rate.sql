@@ -7,4 +7,4 @@ WITH source AS (
 
 SELECT *
 FROM source
-WHERE "To Currency Consolidated Exchange Rate" = '1'
+WHERE "To Currency" = '1'
