@@ -5,7 +5,7 @@ WITH source AS (
         t."Abbrevtype Transaction" AS "Abbrev Type Transaction"
         ,t."Accountbasednumber Transaction" AS "Account Based Number"
         ,t."Actualproductionenddate Transaction" AS "Actual Production End Date"
-        ,t."Actualproductionstartdate Transaction" AS ""
+        ,t."Actualproductionstartdate Transaction" AS "Actual Production Start Date"
         ,t."Actualshipdate Transaction"
         ,t."Approvalstatus Transaction"
         ,t."Balsegstatus Transaction"
