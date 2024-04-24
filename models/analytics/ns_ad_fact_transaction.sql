@@ -21,6 +21,7 @@ WITH source AS (
         ,t."Cseg Bpro Region Transaction" AS "Cset Bpro Region"
         ,t."Customform Transaction" AS "Custom Form"
         ,t."Customtype Transaction" AS "Custom Type"
+        ,t."Currency Transaction" AS "Currency"
         ,t."Daysopen Transaction" AS "Days Open"
         ,t."Daysoverduesearch Transaction" AS "Days Over Due Search"
         ,t."Duedate Transaction" AS "Due Date"
