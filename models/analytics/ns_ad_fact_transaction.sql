@@ -32,8 +32,6 @@ WITH source AS (
         ,t."Estgrossprofit Transaction" AS "Est Gross Profit"
         ,t."Estgrossprofitpercent Transaction" AS "Est Gross Profit Percent"
         ,t."Exchangerate Transaction" AS "Exchange Rate"
-        ,e."Average Rate" 
-        ,e."Current Rate"
         ,t."Externalid Transaction" AS "External ID"
         ,t."Firmed Transaction" AS "Firmed"
         ,t."Foreignamountpaid Transaction" AS "Foreign Amount Paid"
@@ -102,21 +100,6 @@ WITH source AS (
         ,t."Voided Transaction" AS "Voided"
         ,t."Website Transaction" AS "Website"
     FROM {{ ref('stg_ns_ad_transaction') }} t
-    LEFT JOIN (
-        SELECT
-            "From Currency"
-            ,"Posting Period"
-            ,"Average Rate"
-            ,"Current Rate"
-        FROM {{ ref('ns_ad_dim_exchange_rate') }}
-        GROUP BY
-             "From Currency"
-            ,"Posting Period"
-            ,"Average Rate"
-            ,"Current Rate"
-             ) e
-    ON t."Currency Transaction" = e."From Currency"
-    AND t."Postingperiod Transaction" = e."Posting Period"
 )
 
 SELECT *

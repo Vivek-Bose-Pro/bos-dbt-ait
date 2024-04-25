@@ -8,3 +8,4 @@ WITH source AS (
 SELECT *
 FROM source
 WHERE "To Currency" = '1'
+GROUP BY ALL
