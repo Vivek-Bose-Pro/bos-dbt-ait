@@ -93,6 +93,7 @@ WITH source AS (
         ,l."Subsidiary"
         ,l."Tax Line"
         ,l."Transaction"
+        ,CONCAT(l."Transaction",':::',l."Line Sequence Number") AS "Transaction Accounting Line PreCog Key"
         ,l."Transaction Discount"
         ,l."Transaction Line PreCog Key"
         ,l."Transaction Line Type"
