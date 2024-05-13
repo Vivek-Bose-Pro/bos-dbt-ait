@@ -42,6 +42,7 @@ WITH source AS (
         ,t."Id Transaction" AS "Fact Transaction ID"
         ,t."Includeinforecast Transaction" AS "Include In Forecast"
         ,t."Incoterm Transaction" AS "Incocompany term"
+        ,t."Custbodyintegrationstatus Transaction" AS "Integration Status"
         ,t."Intercotransaction Transaction" AS "Intercompany"
         ,t."Isactualprodenddateenteredmanually Transaction" AS "Is Actual Prod End Date Entered Manually"
         ,t."Isactualprodstartdateenteredmanually Transaction" AS "Is Actual Prod Start Date Entered Manually"
