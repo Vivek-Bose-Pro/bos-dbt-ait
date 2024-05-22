@@ -105,13 +105,24 @@ WITH source AS (
         ,e."Current Rate"
         ,e."Average Rate"
     FROM {{ ref('stg_ns_ad_transaction_line') }} l
-    LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t
-    ON l."Transaction" = t."Precog Delta Key Transaction"
-     LEFT JOIN {{ ref('ns_ad_dim_exchange_rate') }} e
-     ON l."Subsidiary" = e."From Subsidiary"
-     AND t."Posting Period" = e."Posting Period"
+    LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t ON l."Transaction" = t."Precog Delta Key Transaction"
+    LEFT JOIN {{ ref('ns_ad_dim_exchange_rate') }} e ON l."Subsidiary" = e."From Subsidiary"
+        AND t."Posting Period" = e."Posting Period"
+),
+
+dupe_filter AS (
+    SELECT *
+    FROM (
+        SELECT
+            *
+            ,ROW_NUMBER() OVER (PARTITION BY "Line Sequence Number" ORDER BY "Transaction", "Line Last Modified Date" DESC) AS "Line Sequence Number Count"
+        FROM source
+    ) AS tbl
+    WHERE "Line Sequence Number Count" = 1
 )
 
 SELECT *
-FROM source
-GROUP BY ALL
+EXCLUDE "Line Sequence Number"
+FROM dupe_filter
+--GROUP BY ALL
+ORDER BY "Transaction","Line Sequence Number"
