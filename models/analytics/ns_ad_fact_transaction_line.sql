@@ -110,18 +110,23 @@ WITH source AS (
         AND t."Posting Period" = e."Posting Period"
 ),
 
+group_by AS (
+    SELECT *
+    FROM source
+    GROUP BY ALL
+),
+
 dupe_filter AS (
     SELECT *
     FROM (
         SELECT
             *
-            ,ROW_NUMBER() OVER (PARTITION BY "Line Sequence Number" ORDER BY "Transaction", "Line Last Modified Date" DESC) AS "Line Sequence Number Count"
-        FROM source
+            ,ROW_NUMBER() OVER (PARTITION BY "Transaction", "Line Sequence Number" ORDER BY "Transaction", "Line Sequence Number", "Line Last Modified Date" DESC) AS "Line Sequence Number Count"
+        FROM group_by
     ) AS tbl
     WHERE "Line Sequence Number Count" = 1
 )
 
 SELECT *
 FROM dupe_filter
---GROUP BY ALL
 ORDER BY "Transaction","Line Sequence Number"
