@@ -24,15 +24,16 @@ WITH source AS (
         ,a."Processed By Revenue Commit"
         ,l."Subsidiary"
         ,a."Transaction"
+        ,CONCAT(a."Transaction",'.',a."Transaction Line") AS "Transaction.Transaction Line"
         ,a."Transaction Accounting Line PreCog Key"
         ,a."Transaction Line"
         ,e."Current Rate"
         ,e."Average Rate"
     FROM {{ ref('stg_ns_ad_transaction_accounting_line') }} a
     LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t
-     ON a."Transaction" = t."Precog Delta Key Transaction"
+     ON a."Transaction" = t."Fact Transaction ID"
     LEFT JOIN {{ ref('ns_ad_fact_transaction_line') }} l
-    ON  a."Transaction Accounting Line PreCog Key" = l."Transaction Accounting Line PreCog Key"
+    ON  "Transaction.Transaction Line" = l."Transaction.Transaction Line"
     LEFT JOIN {{ ref('ns_ad_dim_exchange_rate') }} e
     ON l."Subsidiary" = e."From Subsidiary"
      AND t."Posting Period" = e."Posting Period"
