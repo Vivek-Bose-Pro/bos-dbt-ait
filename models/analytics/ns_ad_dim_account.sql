@@ -22,8 +22,16 @@ WITH source AS (
         ,a."Is Inactive Account"
         ,a."Is Summary Account"
         ,a."Last Modified Date Account"
-        ,a."Parent Account"
-        ,p."Account Search Display Name Account" AS "Parent Search Display Name Account"
+        ,CASE 
+            WHEN a."Parent Account" = NULL THEN a."Account Precog Key"
+            ELSE a."Parent Account"
+            END
+            AS "Parent Account"
+        ,CASE
+            WHEN p."Account Search Display Name Account" = NULL THEN  a."Account Search Display Name Account" 
+            ELSE p."Account Search Display Name Account"
+            END
+            AS "Parent Search Display Name Account"
         ,a."Precog Delta Key Account"
         ,a."Precog Delta Version Account"
         ,a."Reconcile With Matching Account"
