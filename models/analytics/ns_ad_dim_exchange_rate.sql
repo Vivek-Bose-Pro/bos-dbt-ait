@@ -8,4 +8,5 @@ WITH source AS (
 SELECT *
 FROM source
 WHERE "To Currency" = '1'
+AND "To Subsidiary" = '1'
 GROUP BY ALL
