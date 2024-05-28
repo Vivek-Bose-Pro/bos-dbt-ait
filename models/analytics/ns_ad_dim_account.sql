@@ -23,12 +23,12 @@ WITH source AS (
         ,a."Is Summary Account"
         ,a."Last Modified Date Account"
         ,CASE 
-            WHEN a."Parent Account" = NULL THEN a."Account Precog Key"
+            WHEN a."Parent Account" IS NULL THEN a."Account Precog Key"
             ELSE a."Parent Account"
             END
             AS "Parent Account"
         ,CASE
-            WHEN p."Account Search Display Name Account" = NULL THEN  a."Account Search Display Name Account" 
+            WHEN p."Account Search Display Name Account" IS NULL THEN  a."Account Search Display Name Account" 
             ELSE p."Account Search Display Name Account"
             END
             AS "Parent Search Display Name Account"
@@ -45,4 +45,5 @@ WITH source AS (
 
 SELECT *
 FROM source
+ORDER BY "Parent Account" ASC
 
