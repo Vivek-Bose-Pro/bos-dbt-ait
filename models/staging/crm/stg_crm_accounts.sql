@@ -308,7 +308,7 @@ WITH source AS (
         ,"SAP Customer Group" AS "SAP Customer Group"
         ,"SAP Customer Group Key" AS "SAP Customer Group Key"
         ,"SAP Customer Group Key - Old" AS "SAP Customer Group Key - Old"
-        ,"Sap Id" AS "SAP ID"
+        --,"Sap Id" AS "SAP ID"
         ,"Sap Value" AS "SAP Value"
         ,"Sap Value name_Id" AS "SAP Value Name ID"
         ,"Sap Value name_LogicalName" AS "SAP Value Name Logical Name"
