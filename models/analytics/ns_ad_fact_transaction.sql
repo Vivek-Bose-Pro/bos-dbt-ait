@@ -39,7 +39,7 @@ WITH source AS (
         ,t."Foreignpaymentamountunused Transaction" AS "Foreign Payment Amount Unused"
         ,t."Foreignpaymentamountused Transaction" AS "Foreign Payment Amount Used"
         ,t."Foreigntotal Transaction" AS "Foreign Total"
-        ,t."Id Transaction" AS "Fact Transaction ID"
+        ,t."ID Transaction"
         ,t."Includeinforecast Transaction" AS "Include In Forecast"
         ,t."Incoterm Transaction" AS "Incocompany term"
         ,t."Custbodyintegrationstatus Transaction" AS "Integration Status"
