@@ -83,11 +83,7 @@ WITH source AS (
     ,so."Item List Expected Ship Date"
     ,so."Item List First Use (E-Waste)"
     ,so."Item List Gross Amount"
-    ,CASE
-        WHEN so."Item List Item Internal ID" = '-5' THEN 'Purchase Price Variance'
-        WHEN so."Item List Item Internal ID" = '3609' THEN 'Warranty Cost'
-        ELSE so."Item List Income Account"
-        END AS "Item List Income Account"
+    ,so."Item List Income Account"
     ,so."Item List Inventory Location Internal ID"
     ,so."Item List Inventory Location Name"
     ,so."Item List Inventory Subsidiary Internal ID"
