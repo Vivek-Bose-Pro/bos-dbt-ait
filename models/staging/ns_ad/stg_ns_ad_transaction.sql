@@ -150,7 +150,7 @@ WITH source AS (
         ,"FOREIGNPAYMENTAMOUNTUNUSED_TRANSACTION" AS "Foreignpaymentamountunused Transaction"
         ,"FOREIGNPAYMENTAMOUNTUSED_TRANSACTION" AS "Foreignpaymentamountused Transaction"
         ,"FOREIGNTOTAL_TRANSACTION" AS "Foreigntotal Transaction"
-        ,"ID_TRANSACTION" AS "Id Transaction"
+        ,"ID_TRANSACTION" AS "ID Transaction"
         ,"INCLUDEINFORECAST_TRANSACTION" AS "Includeinforecast Transaction"
         ,"INCOTERM_TRANSACTION" AS "Incoterm Transaction"
         ,"INTERCOTRANSACTION_TRANSACTION" AS "Intercotransaction Transaction"

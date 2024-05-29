@@ -26,7 +26,7 @@ WITH source AS (
         ,"FISCALCALENDAR_SUBSIDIARY" AS "Fiscal Calendar"
         ,"FULLNAME_SUBSIDIARY" AS "Full Name"
         ,"GLIMPACTLOCKING_SUBSIDIARY" AS "Glimpact Locking"
-        ,"ID_SUBSIDIARY" AS "Id Subsidiary"
+        ,"ID_SUBSIDIARY" AS "ID Subsidiary"
         ,"ISELIMINATION_SUBSIDIARY" AS "Is Elimination"
         ,"ISINACTIVE_SUBSIDIARY" AS "Is Inactive"
         ,"LANGUAGELOCALE_SUBSIDIARY" AS "Language Locale"

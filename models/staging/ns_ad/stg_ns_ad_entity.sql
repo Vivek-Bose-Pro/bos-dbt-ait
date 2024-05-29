@@ -15,7 +15,7 @@ WITH source AS (
             ,"ENTITYTITLE_ENTITY" AS "Entity Title"
             ,"EXTERNALID_ENTITY" AS "External Id"
             ,"FIRSTNAME_ENTITY" AS "First Name"
-            ,"ID_ENTITY" AS "Id"
+            ,"ID_ENTITY" AS "ID Entity"
             ,"ISINACTIVE_ENTITY" AS "Is Inactive"
             ,"ISPERSON_ENTITY" AS "Is Person"
             ,"LASTMODIFIEDDATE_ENTITY" AS "Last Modified Date"
