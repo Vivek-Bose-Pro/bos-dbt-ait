@@ -112,6 +112,7 @@ WITH source AS (
         ,"Current FY Account Goal" AS "Current FY Account Goal"
         ,"Current FY Account(Base)" AS "Current FY Account Base"
         --,"Customer Priority" AS "Customer Priority"
+        ,"Customer Id" AS "Customer ID"
         ,"Customer Size" AS "Customer Size"
         --,"Datacom Key" AS "Datacom Key"
         ,"Dealer classification" AS "Dealer Classification"
