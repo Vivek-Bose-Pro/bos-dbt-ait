@@ -19,6 +19,7 @@ WITH source AS (
         ,t."Createdby Transaction" AS "Created By"
         ,t."Createddate Transaction" AS "Created Date"
         ,t."Cseg Bpro Region Transaction" AS "Cset Bpro Region"
+        ,t."Custbody Sps Date 037 Transaction" AS "Item Fulfillment Ship Date"
         ,t."Customform Transaction" AS "Custom Form"
         ,t."Customtype Transaction" AS "Custom Type"
         ,t."Currency Transaction" AS "Currency"
