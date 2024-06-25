@@ -68,6 +68,7 @@ WITH source AS (
         ,t."Paymentlink Transaction" AS "Payment Link"
         ,t."Paymentmethod Transaction" AS "Payment Method"
         ,t."Paymentoption Transaction" AS "Payment Option"
+        ,t."Cseg Bpro Region Transaction" AS "Planning Region"
         ,t."Posting Transaction"
         ,t."Postingperiod Transaction" AS "Posting Period"
         ,t."Precog Delta Key Transaction"
