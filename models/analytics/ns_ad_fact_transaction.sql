@@ -102,7 +102,11 @@ WITH source AS (
         ,t."Void Transaction" AS "Void"
         ,t."Voided Transaction" AS "Voided"
         ,t."Website Transaction" AS "Website"
+        ,d."Deleted Date"
     FROM {{ ref('stg_ns_ad_transaction') }} t
+    LEFT JOIN {{ ref('ns_ad_fact_deleted_record') }} d
+    ON t."ID Transaction" = d."Record ID"
+    WHERE d."Deleted Date" IS NULL
 )
 
 SELECT *
