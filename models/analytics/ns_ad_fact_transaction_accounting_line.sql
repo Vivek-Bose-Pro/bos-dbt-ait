@@ -10,6 +10,10 @@ WITH source AS (
         ,a."Amount Unpaid"
         ,a."Credit"
         ,a."Debit"
+        ,CASE
+            WHEN a."PreCog Delta Version" = t."Precog Delta Version Transaction" THEN FALSE 
+            ELSE TRUE 
+        END AS "Deleted"
         ,a."Exchange Rate"
         ,a."Last Modified Date"
         ,a."Line Last Modified Date"
@@ -26,6 +30,8 @@ WITH source AS (
         ,a."Transaction Accounting Line PreCog Key"
         ,a."Transaction Line"
     FROM {{ ref('stg_ns_ad_transaction_accounting_line') }} a
+        LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t 
+        ON a."Transaction" = t."Precog Delta Key Transaction"
 )
 
 SELECT *

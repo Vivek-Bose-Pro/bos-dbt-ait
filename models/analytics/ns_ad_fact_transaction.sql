@@ -119,4 +119,3 @@ WITH source AS (
 
 SELECT *
 FROM source
---WHERE NOT "Deleted Record ID" IS NULL

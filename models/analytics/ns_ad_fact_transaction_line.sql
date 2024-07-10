@@ -20,6 +20,10 @@ WITH source AS (
         ,l."CSEG BPRO Region"
         ,l."Days Late"
         ,l."Debit Foreign Amount"
+        ,CASE
+            WHEN l."PreCog Delta Version" = t."Precog Delta Version Transaction"  THEN FALSE 
+            ELSE TRUE 
+        END AS "Deleted"
         ,l."Department"
         ,l."Document Number"
         ,l."Do Not Display Line"
@@ -105,7 +109,8 @@ WITH source AS (
         ,e."Current Rate"
         ,e."Average Rate"
     FROM {{ ref('stg_ns_ad_transaction_line') }} l
-    LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t ON l."Transaction" = t."Precog Delta Key Transaction"
+    LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t 
+        ON l."Transaction" = t."Precog Delta Key Transaction"
     LEFT JOIN {{ ref('ns_ad_dim_exchange_rate') }} e ON l."Subsidiary" = e."From Subsidiary"
         AND t."Posting Period" = e."Posting Period"
 ),
