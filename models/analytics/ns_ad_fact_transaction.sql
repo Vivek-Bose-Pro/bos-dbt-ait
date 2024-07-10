@@ -102,14 +102,21 @@ WITH source AS (
         ,t."Void Transaction" AS "Void"
         ,t."Voided Transaction" AS "Voided"
         ,t."Website Transaction" AS "Website"
-        --,d."Deleted Date"
-        --,d."Type" AS "Deleted Record Type"
-        --,d."Name" AS "Deleted Record Name"
-        --,d."Record ID" AS "Deleted Record ID"
+        ,d."Deleted Date"
+        ,d."Record Type ID" AS "Deleted Record Type"
+        ,d."Name" AS "Deleted Record Name"
+        ,d."Record ID" AS "Deleted Record ID"
+        ,CASE
+         WHEN d."Name" = t."Trandisplayname Transaction" THEN TRUE 
+         ELSE FALSE 
+         END AS "Deleted"
     FROM {{ ref('stg_ns_ad_transaction') }} t
-    --LEFT JOIN {{ ref('ns_ad_fact_deleted_record') }} d
-    --ON t."ID Transaction" = d."Record ID"
+    LEFT JOIN {{ ref('ns_ad_fact_deleted_record') }} d
+    ON t."ID Transaction" = d."Record ID"
+    AND t."Recordtype Transaction" = d."Record Type ID"
 )
+
 
 SELECT *
 FROM source
+--WHERE NOT "Deleted Record ID" IS NULL
