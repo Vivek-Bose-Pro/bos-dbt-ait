@@ -180,7 +180,7 @@ WITH source AS (
         ,"POSTING_TRANSACTION" AS "Posting Transaction"
         ,"POSTINGPERIOD_TRANSACTION" AS "Postingperiod Transaction"
         ,"PRECOG_DELTA_KEY_TRANSACTION" AS "Precog Delta Key Transaction"
-        ,CAST("PRECOG_DELTA_VERSION_TRANSACTION" AS timestamp) AS "Precog Delta Version Transaction"
+        ,DATE_TRUNC( 'minute', CAST("PRECOG_DELTA_VERSION_TRANSACTION" AS timestamp) ) AS "Precog Delta Version Transaction"
         ,"PRINTEDPICKINGTICKET_TRANSACTION" AS "Printedpickingticket Transaction"
         ,"RECORDTYPE_TRANSACTION" AS "Recordtype Transaction"
         ,"REVERSAL_TRANSACTION" AS "Reversal Transaction"
