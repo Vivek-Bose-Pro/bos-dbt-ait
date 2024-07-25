@@ -10,10 +10,10 @@ WITH source AS (
         ,a."Amount Unpaid"
         ,a."Credit"
         ,a."Debit"
-        ,CASE
-            WHEN a."PreCog Delta Version" = t."Precog Delta Version Transaction" THEN FALSE 
-            ELSE TRUE 
-        END AS "Deleted"
+        --,CASE
+        --    WHEN a."PreCog Delta Version" = t."Precog Delta Version Transaction" THEN FALSE 
+        --    ELSE TRUE 
+        --END AS "Deleted"
         ,a."Exchange Rate"
         ,a."Last Modified Date"
         ,a."Line Last Modified Date"
