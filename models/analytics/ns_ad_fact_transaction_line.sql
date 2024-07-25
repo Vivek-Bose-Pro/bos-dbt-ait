@@ -20,10 +20,10 @@ WITH source AS (
         ,l."CSEG BPRO Region"
         ,l."Days Late"
         ,l."Debit Foreign Amount"
-        ,CASE
-            WHEN l."PreCog Delta Version" = t."Precog Delta Version Transaction"  THEN FALSE 
-            ELSE TRUE 
-        END AS "Deleted"
+        --,CASE
+        --    WHEN l."PreCog Delta Version" = t."Precog Delta Version Transaction"  THEN FALSE 
+        --    ELSE TRUE 
+        --END AS "Deleted"
         ,l."Department"
         ,l."Document Number"
         ,l."Do Not Display Line"
