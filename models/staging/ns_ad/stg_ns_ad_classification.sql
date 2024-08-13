@@ -6,7 +6,7 @@ WITH source AS (
             ,"CUSTRECORD_MHI_NSPB_ALIAS_CLASSIFICATION" AS "NSPB Alias"
             ,"EXTERNALID_CLASSIFICATION" AS "External ID"
             ,"FULLNAME_CLASSIFICATION" AS "Full Name"
-            ,"ID_CLASSIFICATION" AS "ID Classification"
+            ,"ID_CLASSIFICATION" AS "ID"
             ,"INCLUDECHILDREN_CLASSIFICATION" AS "Include Children"
             ,"ISINACTIVE_CLASSIFICATION" AS "Is Inactive"
             ,"LASTMODIFIEDDATE_CLASSIFICATION" AS "Last Modified Date"
