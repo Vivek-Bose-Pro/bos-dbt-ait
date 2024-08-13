@@ -3,47 +3,44 @@
 WITH source AS (
     SELECT 
         a."Account Precog Key"
-        ,a."Account Search Display Name Account"
-        ,a."Account Search Display Name Copy Account"
-        ,a."Account Number Account"
-        ,a."Account Type Account"
-        ,a."Cash Flow Rate Account"
-        ,a."Currency Account"
-        ,a."Custrecord Fam Account Showin Fixed Asset Account"
-        ,a."Description Account"
-        ,a."Display Name With Hierarchy Account"
-        ,a."Eliminate Account"
-        ,a."External ID Account"
-        ,a."Full Name Account"
-        ,a."General Rate Account"
-        ,a."ID Account"
-        ,a."Include Children Account"
-        ,a."Inventory Account"
-        ,a."Is Inactive Account"
-        ,a."Is Summary Account"
-        ,a."Last Modified Date Account"
+        ,a."Account Search Display Name"
+        ,a."Account Search Display Name Copy"
+        ,a."Account Number"
+        ,a."Account Type"
+        ,a."Cash Flow Rate"
+        ,a."Currency"
+        ,a."Custrecord Fam Account Showin Fixed Asset"
+        ,a."Description"
+        ,a."Display Name With Hierarchy"
+        ,a."Eliminate"
+        ,a."External ID"
+        ,a."Full Name"
+        ,a."General Rate"
+        ,a."ID"
+        ,a."Include Children"
+        ,a."Inventory"
+        ,a."Is Inactive"
+        ,a."Is Summary"
+        ,a."Last Modified Date"
         ,CASE 
-            WHEN a."Parent Account" IS NULL THEN a."Account Precog Key"
-            ELSE a."Parent Account"
-            END
-            AS "Parent Account"
+            WHEN a."Parent" IS NULL THEN a."Account Precog Key"
+            ELSE a."Parent"
+        END AS "Parent"
         ,CASE
-            WHEN p."Account Search Display Name Account" IS NULL THEN  a."Account Search Display Name Account" 
-            ELSE p."Account Search Display Name Account"
-            END
-            AS "Parent Search Display Name Account"
-        ,a."Precog Delta Key Account"
-        ,a."Precog Delta Version Account"
-        ,a."Reconcile With Matching Account"
-        ,a."Reval Account"
-        ,a."Sspecacct Account"
-        ,a."Subsidiary Account"
+            WHEN p."Account Search Display Name" IS NULL THEN  a."Account Search Display Name" 
+            ELSE p."Account Search Display Name"
+        END AS "Parent Search Display Name"
+        ,a."Precog Delta Key"
+        ,a."Precog Delta Version"
+        ,a."Reconcile With Matching"
+        ,a."Reval"
+        ,a."Sspecacct"
+        ,a."Subsidiary"
     FROM {{ ref('stg_ns_ad_account') }} a
-    LEFT JOIN {{ ref('stg_ns_ad_account') }} p
-    ON a."Parent Account" = p."Account Precog Key"
+    LEFT JOIN {{ ref('stg_ns_ad_account') }} p ON a."Parent" = p."Account Precog Key"
 )
 
 SELECT *
 FROM source
-ORDER BY "Parent Account" ASC
+ORDER BY "Parent" ASC
 
