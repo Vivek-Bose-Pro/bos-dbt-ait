@@ -1,0 +1,19 @@
+{{config(schema='STAGING',enabled=false)}}
+
+WITH source AS (
+    SELECT
+        "APPLICATIONS_APP_ROLES_PRECOG_KEY" AS "Applications App Roles Precog Key"
+        ,"APPLICATIONS_PRECOG_KEY" AS "Applications Precog Key"
+        ,"DESCRIPTION_APPLICATIONS_APP_ROLES" AS "Description"
+        ,"DISPLAY_NAME_APPLICATIONS_APP_ROLES" AS "Display Name"
+        ,"ID_APPLICATIONS_APP_ROLES" AS "ID"
+        ,"IS_ENABLED_APPLICATIONS_APP_ROLES" AS "Is Enabled"
+        ,"ORIGIN_APPLICATIONS_APP_ROLES" AS "Origin"
+        ,"PRECOG_DELTA_KEY_APPLICATIONS_APP_ROLES" AS "Precog Delta Key"
+        ,"VAL_APPLICATIONS_APP_ROLES" AS "Value"
+        ,"PRECOG_DELTA_VERSION_APPLICATIONS_APP_ROLES" AS "Precog Delta Version"
+    FROM BOS_DB.BOS_MICROSOFT_ACTIVE_DIRECTORY_BOS.APPLICATIONS_APP_ROLES
+)
+
+SELECT *
+FROM source
