@@ -47,16 +47,25 @@ WITH Item_Joins AS (
             WHEN 'T' THEN 'Yes'
             ELSE 'Not set'
         END AS "Available for Sale"
-        ,CAST(Items."Created On Date" AS Date)
-        ,CAST(Items."End of Life Date" AS Date)
-        ,CAST(Items."Scrap Date" AS Date)
+        ,CAST(Items."Created On Date" AS Date) AS "Created On Date"
+        ,CAST(Items."End of Life Date" AS Date) AS "End of Life Date"
+        ,CAST(Items."Scrap Date" AS Date) AS "Scrap Date"
         ,Items."Webstore Product Type ID"
         ,Items."Item Package Length" AS "Length"
         ,Items."Item Package Width" AS "Width"
         ,Items."Item Package Height" AS "Height"
         ,Items."Dimension Unit ID"
+        ,CASE
+            WHEN Items."Dimension Unit ID" = 3 THEN 'mm'
+            ELSE NULL
+        END AS "Dimension Unit"
         ,Items."Weight"
         ,Items."Weight Unit" AS "Weight Unit ID"
+        ,CASE 
+            WHEN Items."Weight Unit" = 3 THEN 'kg'
+            WHEN Items."Weight Unit" = 1 THEN 'lbs'
+            ELSE NULL 
+        END AS "Weight Unit"
         ,CASE 
             WHEN Items."Is Online" = 'T' THEN 'Yes'
             ELSE 'No'
@@ -84,8 +93,10 @@ WITH Item_Joins AS (
     LEFT JOIN {{ref('ns_ad_dim_classification')}} Classes ON Classes."ID" = Items."Class"
     LEFT JOIN {{ref('ns_ad_dim_account')}} AS IncomeAccounts ON IncomeAccounts."ID" = Items."Income Account" 
     LEFT JOIN {{ref('crm_products')}} AS OpportunityProducts ON OpportunityProducts."Product Code" = Items."Item ID"
+    --LEFT JOIN {{ref('ns_dim_inventory_item')}} AS InventoryItem ON InventoryItem."Item ID" = Items."Item ID"
 
 )
 
 SELECT *
 FROM Item_Joins
+WHERE "Weight Unit ID" = 1
