@@ -1,8 +1,46 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
-    FROM BOS_DB.CRM_RAW.
+        "CustomeProductPrice" AS "Custom Product Price"
+        --,"Created By (Delegate)_Id" AS "Created By Delegate ID"
+        --,"Created By (Delegate)_LogicalName" AS "Created By Delegate Logical Name"
+        --,"Created By (Delegate)_Name" AS "Created By Delegate Name"
+        ,"Created By_Id" AS "Created By ID"
+        ,"Created By_LogicalName" AS "Created By Logical Name"
+        ,"Created By_Name" AS "Created By Name"
+        ,"Created On" AS "Created On"
+        ,"Currency Code" AS "Currency Code"
+        ,"Custom Product Price Id" AS "Custom Product Price ID"
+        ,"Customer Id" AS "Customer ID"
+        --,"Import Sequence Number" AS "Import Sequence Number"
+        --,"Modified By (Delegate)_Id" AS "Modified By Delegate ID"
+        --,"Modified By (Delegate)_LogicalName" AS "Modified By Delegate Logical Name"
+        --,"Modified By (Delegate)_Name" AS "Modified By Delegate Name"
+        ,"Modified By_Id" AS "Modified By ID"
+        ,"Modified By_LogicalName" AS "Modified By Logical Name"
+        ,"Modified By_Name" AS "Modified By Name"
+        ,"Modified On" AS "Modified On"
+        --,"Name" AS "Name"
+        ,"NetSuite Currency Id" AS "NetSuite Currency ID"
+        ,"NetSuite Customer Id" AS "NetSuite Customer ID"
+        ,"NetSuite Item Id" AS "NetSuite Item ID"
+        ,"NetSuite Price Level" AS "NetSuite Price Level"
+        ,"NetSuite Price Level Id" AS "NetSuite Price Level ID"
+        ,"Organization Id_Id" AS "Organization ID"
+        ,"Organization Id_LogicalName" AS "Organization Logical Name"
+        ,"Organization Id_Name" AS "Organization Name"
+        ,"Product Number" AS "Product Number"
+        ,"Product Price" AS "Product Price"
+        --,"Record Created On" AS "Record Created On"
+        --,"Sales Office" AS "Sales Office"
+        --,"Sales Organization" AS "Sales Organization"
+        ,"Status" AS "Status"
+        ,"Status Reason" AS "Status Reason"
+        ,"Time Zone Rule Version Number" AS "Time Zone Rule Version Number"
+        ,"UTC Conversion Time Zone Code" AS "UTC Conversion Time Zone Code"
+        ,"Version Number" AS "Version Number"
+    FROM BOS_DB.CRM_RAW."crm_tcs_customeproductprice"
 )
 
 SELECT *
