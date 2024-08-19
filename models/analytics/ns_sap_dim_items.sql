@@ -1,19 +1,61 @@
-{{config(enabled=false)}}
+{{config(enabled=true)}}
 
 WITH source AS (
     SELECT
-        *,
-        'Installed' AS "Product Business"
-    FROM  {{ ref('stg_sap_csv_sales_orders_installed') }}
-
-        UNION ALL
-
-    SELECT
-        *,
-        'Portable' AS "Product Business"
-    FROM {{ ref('stg_sap_csv_sales_orders_portable') }}
+m."Product Code Clean" AS "ID"
+,m."Product Code Clean"  AS "Item"
+,m."Material Description" AS "Description"
+,m."Material Description" AS "Additional Description"
+,m."Product Code Clean" || ' - ' || m."Material Description" AS "Item With Description"
+,NULL AS "Class ID"
+,'Bose Professional' AS "Company"
+,m."Customer Market" AS "Product Market"
+,m."Business Unit" AS "Product Business"
+,m."Product Category" AS "Product Category"
+,m."Product Line" AS "Product Line"
+,m."Product Family" AS "Model Group"
+,m."Material Description" || '||' || m."Customer Market Code"|| '>' ||m."Business Code"|| '>' ||m."Category Code"|| '>' ||m."Product Line Code" AS "Class Alias"
+,NULL AS "Country of Manufacture"
+--,so."Plant - Key" AS "Country of Manufacture"
+,NULL AS "Country of Origin ID"
+--,so."Distribution Channel - Key" AS "Country of Origin ID"
+,NULL AS "EAN/UPC"
+--,sn."Serial Number" AS "EAN/UPC"
+,NULL AS "Planning Category ID"
+,'Not set' AS "Available for Planning"
+,'Not set' AS "Available for Procurement"
+,'Not set' AS "Available for Sale"
+,NULL AS "Created On Date"
+,NULL AS "End of Life Date"
+,NULL AS "Scrap Date"
+,NULL AS "Webstore Product Type ID"
+,NULL AS "Length"
+,NULL AS "Width"
+,NULL AS "Height"
+,NULL AS "Dimension Unit ID"
+,d."Volume"
+,d."VUN" AS "Volume Unit"
+,d."Gross Weight" AS "Weight"
+,d."WUN" AS "Weight Unit ID"
+,NULL AS "Display on Website"
+,NULL AS "Webstore Display Name"
+,m."Material Type Description" AS "Type"
+,NULL AS "Subtype"
+,NULL AS "Fulfillable"
+,NULL AS "Pricing Group ID"
+,'40100 Revenue : Gross Revenue' AS "Income Account"
+,'Bose Professional'|| ' :' ||m."Customer Market"|| ' :' ||m."Business Unit"|| ' :' ||m."Product Category"|| ' :' ||m."Product Line" AS "Fully Qualified Class Name"
+,NULL AS "External ID"
+,NULL AS "Status"
+,NULL AS "CRM ID"
+    FROM {{ ref('sap_dim_material_mstr_with_pc_hierarchy') }} m
+LEFT JOIN {{ ref('sap_csv_invoices') }} i ON i."Material - Key" = m."Product Code Clean"
+LEFT JOIN {{ ref('sap_csv_sales_orders') }} so ON so."Material - Key" = m."Product Code Clean"
+LEFT JOIN {{ ref('sap_csv_deliveries') }} d ON d."Material" = m."Product Code Clean"
+LEFT JOIN {{ ref('sap_csv_serial_numbers_installed') }} sn ON sn."Material" = m."Product Code Clean"
 )
 
 SELECT *
 FROM source
+GROUP BY ALL
 

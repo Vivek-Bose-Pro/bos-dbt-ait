@@ -47,14 +47,17 @@ WITH Item_Joins AS (
             WHEN 'T' THEN 'Yes'
             ELSE 'Not set'
         END AS "Available for Sale"
-        ,CAST(Items."Created On Date" AS Date)
-        ,CAST(Items."End of Life Date" AS Date)
-        ,CAST(Items."Scrap Date" AS Date)
+        ,CAST(Items."Created On Date" AS Date) AS "Created On Date"
+        ,CAST(Items."End of Life Date" AS Date) AS "End of Life Date"
+        ,CAST(Items."Scrap Date" AS Date) AS "Scrap date"
         ,Items."Webstore Product Type ID"
         ,Items."Item Package Length" AS "Length"
         ,Items."Item Package Width" AS "Width"
         ,Items."Item Package Height" AS "Height"
         ,Items."Dimension Unit ID"
+        ,NULL AS "Volume"
+        --,CAST(Items."Item Package Length"*Items."Item Package Width"*Items."Item Package Height" AS Number) AS "Volume"
+        ,NULL AS "Volume Unit"
         ,Items."Weight"
         ,Items."Weight Unit" AS "Weight Unit ID"
         ,CASE 
