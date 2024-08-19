@@ -55,6 +55,9 @@ WITH Item_Joins AS (
         ,Items."Item Package Width" AS "Width"
         ,Items."Item Package Height" AS "Height"
         ,Items."Dimension Unit ID"
+        ,NULL AS "Volume"
+        --,CAST(Items."Item Package Length"*Items."Item Package Width"*Items."Item Package Height" AS Number) AS "Volume"
+        ,NULL AS "Volume Unit"
         ,CASE
             WHEN Items."Dimension Unit ID" = 3 THEN 'mm'
             ELSE NULL
@@ -99,4 +102,3 @@ WITH Item_Joins AS (
 
 SELECT *
 FROM Item_Joins
-WHERE "Weight Unit ID" = 1
