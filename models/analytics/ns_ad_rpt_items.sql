@@ -49,25 +49,19 @@ WITH Item_Joins AS (
         END AS "Available for Sale"
         ,CAST(Items."Created On Date" AS Date) AS "Created On Date"
         ,CAST(Items."End of Life Date" AS Date) AS "End of Life Date"
-<<<<<<< HEAD
-=======
         ,CAST(Items."Scrap Date" AS Date) AS "Scrap Date"
->>>>>>> e928512e50bec7c92dc7cfbbfcca0652d0deba24
         ,Items."Webstore Product Type ID"
         ,Items."Item Package Length" AS "Length"
         ,Items."Item Package Width" AS "Width"
         ,Items."Item Package Height" AS "Height"
         ,Items."Dimension Unit ID"
-<<<<<<< HEAD
         ,NULL AS "Volume"
         --,CAST(Items."Item Package Length"*Items."Item Package Width"*Items."Item Package Height" AS Number) AS "Volume"
         ,NULL AS "Volume Unit"
-=======
         ,CASE
             WHEN Items."Dimension Unit ID" = 3 THEN 'mm'
             ELSE NULL
         END AS "Dimension Unit"
->>>>>>> e928512e50bec7c92dc7cfbbfcca0652d0deba24
         ,Items."Weight"
         ,Items."Weight Unit" AS "Weight Unit ID"
         ,CASE 
