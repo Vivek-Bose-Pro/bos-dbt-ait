@@ -1,8 +1,44 @@
-{{config(schema='STAGING',enabled=false)}}
+{{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
     SELECT
-    FROM BOS_DB.CRM_RAW.
+        "Marketing Program" AS "Marketing Program"
+        ,"Created By (Delegate)_Id" AS "Created By Delegate ID"
+        ,"Created By (Delegate)_LogicalName" AS "Created By Delegate Logical Name"
+        ,"Created By (Delegate)_Name" AS "Created By Delegate Name"
+        ,"Created By_Id" AS "Created By ID"
+        ,"Created By_LogicalName" AS "Created By Logical Name"
+        ,"Created By_Name" AS "Created By Name"
+        ,"Created On" AS "Created On"
+        ,"Description" AS "Description"
+        ,"Import Sequence Number" AS "Import Sequence Number"
+        ,"Modified By (Delegate)_Id" AS "Modified By Delegate ID"
+        ,"Modified By (Delegate)_LogicalName" AS "Modified By Delegate Logical Name"
+        ,"Modified By (Delegate)_Name" AS "Modified By Delegate Name"
+        ,"Modified By_Id" AS "Modified By ID"
+        ,"Modified By_LogicalName" AS "Modified By Logical Name"
+        ,"Modified By_Name" AS "Modified By Name"
+        ,"Modified On" AS "Modified On"
+        ,"Owner_Id" AS "Owner ID"
+        ,"Owner_LogicalName" AS "Owner Logical Name"
+        ,"Owner_Name" AS "Owner Name"
+        ,"Owning Business Unit_Id" AS "Owning Business Unit ID"
+        ,"Owning Business Unit_LogicalName" AS "Owning Business Unit Logical Name"
+        ,"Owning Business Unit_Name" AS "Owning Business Unit Name"
+        ,"Owning Team_Id" AS "Owning Team ID"
+        ,"Owning Team_LogicalName" AS "Owning Team Logical Name"
+        ,"Owning Team_Name" AS "Owning Team Name"
+        ,"Owning User_Id" AS "Owning User ID"
+        ,"Owning User_LogicalName" AS "Owning User Logical Name"
+        ,"Owning User_Name" AS "Owning User Name"
+        ,"Record Created On" AS "Record Created On"
+        ,"Status" AS "Status"
+        ,"Status Reason" AS "Status Reason"
+        ,"Time Zone Rule Version Number" AS "Time Zone Rule Version Number"
+        ,"UTC Conversion Time Zone Code" AS "UTC Conversion Time Zone Code"
+        ,"Version Number" AS "Version Number"
+        ,"name" AS "Name"
+    FROM BOS_DB.CRM_RAW."crm_tcs_MarketingProgram"
 )
 
 SELECT *
