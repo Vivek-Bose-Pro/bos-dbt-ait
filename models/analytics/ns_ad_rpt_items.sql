@@ -55,13 +55,13 @@ WITH Item_Joins AS (
         ,Items."Item Package Width" AS "Width"
         ,Items."Item Package Height" AS "Height"
         ,Items."Dimension Unit ID"
-        ,NULL AS "Volume"
-        --,CAST(Items."Item Package Length"*Items."Item Package Width"*Items."Item Package Height" AS Number) AS "Volume"
-        ,NULL AS "Volume Unit"
         ,CASE
             WHEN Items."Dimension Unit ID" = 3 THEN 'mm'
             ELSE NULL
-        END AS "Dimension Unit"
+         END AS "Dimension Unit"
+        ,NULL AS "Volume"
+        --,CAST(Items."Item Package Length"*Items."Item Package Width"*Items."Item Package Height" AS Number) AS "Volume"
+        ,NULL AS "Volume Unit"
         ,Items."Weight"
         ,Items."Weight Unit" AS "Weight Unit ID"
         ,CASE 
