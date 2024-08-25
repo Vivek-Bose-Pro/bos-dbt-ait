@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ref('')}}
+    FROM {{ref('stg_jra_issue_changelogs')}}
 )
 
 SELECT *
