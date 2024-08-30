@@ -4,7 +4,7 @@ WITH source AS (
     SELECT
         "Id" AS "ID"
         ,"Name" AS "Name"
-        ,"Distributor" AS "Distributor"a
+        ,"Distributor" AS "Distributor"
         ,"Details" AS "Details"
         ,"MSDCode" AS "MSD Code"
         ,"DbDateAdded" AS "DB Date Added"
