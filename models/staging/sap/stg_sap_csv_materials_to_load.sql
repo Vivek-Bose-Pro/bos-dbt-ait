@@ -32,7 +32,7 @@ WITH source AS (
         ,"Product Line (SAP)" AS "Product Line (SAP)"
         ,"Product Family (SAP)" AS "Product Family (SAP)"
         ,"Profit Center (SAP)" AS "Profit Center (SAP)"
-    FROM BOS_DB.SAP.SAP_MATERIALS_TO_LOAD_20240730_CSV
+    FROM BOS_DB.SAP.SAP_MATERIALS_TO_LOAD_20240911_CSV
 )
 
 SELECT *
