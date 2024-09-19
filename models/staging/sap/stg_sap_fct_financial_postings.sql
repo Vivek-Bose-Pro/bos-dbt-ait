@@ -69,6 +69,7 @@ WITH source AS (
         ,STATIC_PROD_CAT AS "Static Product Category"
         ,STATICMRA AS "Static Management Reporting Account"
         ,STATICMRE AS "Static Management Reporting Entity"
+        ,SOURCID AS "Source ID"
         ,TCODE AS "SAP Transaction Code"
         ,TRADE_PART AS "Trade Part"
         ,UC_REVREAS AS "UC Rev Reason"
