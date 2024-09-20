@@ -27,9 +27,9 @@ group_by AS (
     ,"Previous Line"
     ,"Previous Type"
     ,"Last Modified Date"
-)
+),
 
-/*dupe_filter AS (
+dupe_filter AS (
     SELECT *
     FROM (
         SELECT
@@ -38,8 +38,8 @@ group_by AS (
         FROM group_by
     ) AS tbl
     WHERE "Sort Order" = 1
-)*/
+)
 
 SELECT *
-FROM group_by
+FROM dupe_filter
 ORDER BY  "Previous Document" asc
