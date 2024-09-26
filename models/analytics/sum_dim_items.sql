@@ -5,6 +5,7 @@ SELECT
 *
 FROM {{ ref('ns_ad_rpt_items') }}
 
+
 UNION 
 
 SELECT
@@ -44,9 +45,9 @@ SELECT
     ,null AS "End of Life Date"
     ,null AS "Scrap Date"
     ,null AS "Webstore Product type ID"
-    ,m."Length"
-    ,m."Width"
-    ,m."Height"
+    ,TO_CHAR(m."Length") AS "Length"
+    ,TO_CHAR(m."Width") AS "Width"
+    ,TO_CHAR(m."Height") AS "Height"
     ,m."Dimension Unit ID"
     ,CASE
     WHEN m."Dimension Unit ID" = 3 THEN 'mm'
@@ -130,6 +131,7 @@ SELECT
     ,s."Status"
     ,null AS "CRM ID"
 FROM {{ ref('sap_csv_shipping_conditions') }} s
+
 
 
 )
