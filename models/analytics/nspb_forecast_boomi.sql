@@ -23,8 +23,7 @@ WITH source AS (
         --,"Tracker"
         --,"Item"
         ,"Item Internal ID" AS "NetSuite Item Internal ID"
-        ,"Dimension Unit ID" AS "NetSuite Dimension Unit of Measure Internal ID"
-        ,"Weight Unit ID" AS "NetSuite Weight Unit of Measure Internal ID"
+        ,1 AS "NetSuite Unit of Measure Internal ID"
         ,"First Date In Fiscal Week" AS "Week Start Date"
         ,CASE 
             WHEN DAYNAME(TO_DATE("Date")) = 'Mon' THEN 'Monday'
