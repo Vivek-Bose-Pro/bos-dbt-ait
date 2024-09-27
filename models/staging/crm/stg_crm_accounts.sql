@@ -244,7 +244,7 @@ WITH source AS (
         --,"Partner Currency" AS "Partner Currency"
         --,"Partner Email Domain" AS "Partner Email Domain"
         --,"Partner Email Domains" AS "Partner Email Domains"
-        --,"Partner Name" AS "Partner Name"
+        ,"Partner Name" AS "Partner"
         --,"Partner Phone Number" AS "Partner Phone Number"
         ,"Partner Portal Access" AS "Partner Portal Access"
         --,"Partner Portal Active Users Last 30" AS "Partner Portal Active Users Last 30"

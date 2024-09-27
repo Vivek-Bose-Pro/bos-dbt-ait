@@ -5,7 +5,8 @@ WITH source AS (
         c."Alcohol Recipient Type"
         ,c."Alt Name"
         ,c."Balance Search"
-        ,c."Category"
+        ,c."Category" AS "Category ID"
+        ,vc."Category"
         ,c."Clickstream"
         ,c."Comments"
         ,c."Company Name "
@@ -61,14 +62,17 @@ WITH source AS (
             ELSE p."Alt Name"
             END AS "Parent Alt Name"
         ,c."Partner"
+        ,c."Payment Terms"
         ,pr."Alt Name" AS "Partner Alt Name"
         ,c."Phone"
         ,c."Precog Delta Key"
         ,c."Precog Delta Version"
-        ,c."Price Level"
+        ,c."Price Level" AS "Price Level ID"
+        ,pl."Price Level"
         ,c."Print Transactions"
         ,c."Probability"
         ,c."Receivables Account"
+        ,c."Repair Provider"
         ,c."Representing Subsidiary"
         ,c."Resale Number"
         ,c."Sales Rep"
@@ -76,7 +80,6 @@ WITH source AS (
         ,c."Ship Complete"
         ,c."Shipping Carrier"
         ,c."Shipping Item"
-        ,c."Terms"
         ,c."Unbilled Orders Search"
         ,c."URL"
         ,c."Visits"
@@ -86,6 +89,10 @@ WITH source AS (
     ON c."Parent" = p."Customer Precog Key"
     LEFT JOIN {{ ref('stg_ns_ad_customer') }} pr
     ON c."Partner" = pr."Customer Precog Key"
+    LEFT JOIN {{ ref('stg_ns_price_level') }} pl 
+    ON c."Price Level" = pl."Price Level Internal ID"
+    LEFT JOIN {{ ref('stg_ns_ad_vendor_category') }} vc
+    ON c."Category" = vc."ID Vendor Category"
 )
 
 SELECT *
