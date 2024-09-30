@@ -6,7 +6,7 @@ WITH source AS (
         ,c."Alt Name"
         ,c."Balance Search"
         ,c."Category" AS "Category ID"
-        ,vc."Category"
+        ,cc."Category Name" AS "Category"
         ,c."Clickstream"
         ,c."Comments"
         ,c."Company Name "
@@ -62,7 +62,8 @@ WITH source AS (
             ELSE p."Alt Name"
             END AS "Parent Alt Name"
         ,c."Partner"
-        ,c."Payment Terms"
+        ,c."Payment Terms" as "Payment Terms ID"
+        ,nc."Terms Name" AS "Payment Terms"
         ,pr."Alt Name" AS "Partner Alt Name"
         ,c."Phone"
         ,c."Precog Delta Key"
@@ -91,10 +92,12 @@ WITH source AS (
     ON c."Partner" = pr."Customer Precog Key"
     LEFT JOIN {{ ref('stg_ns_price_level') }} pl 
     ON c."Price Level" = pl."Price Level Internal ID"
-    LEFT JOIN {{ ref('stg_ns_ad_vendor_category') }} vc
-    ON c."Category" = vc."ID Vendor Category"
+    LEFT JOIN {{ ref('stg_ns_customer') }} cc
+    ON c."Category" = cc."Category Internal ID"
+    LEFT JOIN {{ ref('stg_ns_customer') }} nc
+    ON c."Payment Terms" = nc."Terms Internal ID"
 )
 
 SELECT *
 FROM source
-
+GROUP BY ALL
