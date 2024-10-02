@@ -46,7 +46,7 @@ WITH RECURSIVE CustomerHierarchy
 SELECT
        Cast (Customers."ID Customer" AS VARCHAR)                    AS "Id",
        Coalesce (
-            Customers."External ID", 
+            CRM."Account", 
             'ERP.' || Customers."ID Customer"
        )                                                            AS "CRM Id",       
        Customers."Entity ID"                                        AS "Customer Id",
