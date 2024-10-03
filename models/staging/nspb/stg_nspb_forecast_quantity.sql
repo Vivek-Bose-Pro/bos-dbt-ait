@@ -100,36 +100,11 @@ WITH source AS (
 
 ,class_join AS (
     SELECT
-        tbl1."Class"
-        ,tbl1."Class ID"
+        tbl1.*
         ,tbl2."Product Market" AS "Class Name"
         ,tbl2."ID" AS "Item Internal ID"
         ,tbl2."Dimension Unit ID"
         ,tbl2."Weight Unit ID"
-        ,tbl1."Subsidiary"
-        ,tbl1."Subsidiary ID"
-        ,tbl1."Location"
-        ,tbl1."Location ID"
-        ,tbl1."Department"
-        ,tbl1."Tracker"
-        ,tbl1."Item"
-        ,tbl1."Item ID"
-        ,tbl1."Relationship"
-        ,tbl1."Relationship ID"
-        ,tbl1."Version"
-        ,tbl1."Scenario"
-        ,tbl1."Currency"
-        ,tbl1."Fiscal Year"
-        ,tbl1."Fiscal Month"
-        ,tbl1."Fiscal Month (Number)"
-        ,tbl1."Days In Fiscal Month"
-        ,tbl1."Date"
-        ,tbl1."First Date In Fiscal Week"
-        ,tbl1."Monthly Quantity"
-        ,tbl1."Daily Quantity"
-        ,tbl1."Account"
-        ,tbl1."File Name"
-        ,tbl1."Updated At"
     FROM daily_quantity_calculation tbl1
     LEFT JOIN {{ref('sum_dim_items')}} tbl2 ON tbl1."Item ID" = tbl2."Item"
 )
@@ -172,7 +147,7 @@ WITH source AS (
 
 
 SELECT *
-FROM table_unpivot--column_ordering
+FROM column_ordering--column_ordering
 --WHERE "Date" = '2025-05-09' AND "Item" = 'I_812862-3110' AND "Location" = 'LOC_21' AND "Subsidiary" = 'SUB_12'
 --WHERE "Class ID" = 235 --INSTALLED per ns_ad_dim_classification
 --WHERE "Class ID" = 236 --PORTABLE per ns_ad_dim_classification
