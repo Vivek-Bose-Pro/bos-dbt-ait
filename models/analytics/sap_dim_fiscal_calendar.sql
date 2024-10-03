@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_sap_dim_fiscal_calendar') }}
+    FROM BOS_DB.ANALYTICS_STAGING.STG_SAP_DIM_FISCAL_CALENDAR
 )
 
 SELECT *

@@ -48,7 +48,7 @@ WITH source AS (
         --,"Account"
         --,"File Name"
         --,"Updated At"
-    FROM {{ref('stg_nspb_forecast')}}
+    FROM {{ref('stg_nspb_forecast_quantity')}}
 )
 
 SELECT *

@@ -2,8 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_sap_dim_mre_h_prod') }}
-    
+    FROM BOS_DB.ANALYTICS_STAGING.STG_SAP_DIM_MRE_H_PROD
 )
 
 SELECT *

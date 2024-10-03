@@ -2,8 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_sap_dim_material_mstr_with_pc_hierarchy') }}
-    
+    FROM BOS_DB.ANALYTICS_STAGING.STG_SAP_DIM_MATERIAL_MSTR_WITH_PC_HIERARCHY
 )
 
 SELECT *

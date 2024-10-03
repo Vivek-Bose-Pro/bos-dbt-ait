@@ -2,8 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_sap_dim_prodcat_division') }}
-    
+    FROM BOS_DB.ANALYTICS_STAGING.STG_SAP_DIM_PRODCAT_DIVISION
 )
 
 SELECT *
