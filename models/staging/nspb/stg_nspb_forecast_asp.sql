@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
@@ -37,6 +37,7 @@ WITH source AS (
         ,"FILENAME" AS "File Name"
         ,"UPDATEDAT" AS "Updated At"
     FROM BOS_DB.RAW.BOS_NSPB_FORECAST
+    WHERE "Account" = 'SalesPriceInput'
 )
 
 
@@ -62,11 +63,11 @@ WITH source AS (
         ,"File Name"
         ,"Updated At"
         ,"Month"
-        ,"Monthly Quantity"
+        ,"Monthly Price"
     FROM 
         source
     UNPIVOT (
-        "Monthly Quantity" FOR "Month" IN ("TP1", "TP2", "TP3", "TP4", "TP5", "TP6", "TP7", "TP8", "TP9", "TP10", "TP11", "TP12")
+        "Monthly Price" FOR "Month" IN ("TP1", "TP2", "TP3", "TP4", "TP5", "TP6", "TP7", "TP8", "TP9", "TP10", "TP11", "TP12")
     )
 )
 
@@ -78,6 +79,9 @@ WITH source AS (
         ,tbl2."Days In Fiscal Month"
         ,tbl2."Date"
         ,tbl2."First Date In Fiscal Week"
+        ,tbl2."Fiscal Year (Number)"
+        ,tbl2."First Date In Fiscal Month"
+        ,tbl2."Fiscal Year And Period (Number)"
     FROM (
         SELECT
             *
@@ -88,48 +92,52 @@ WITH source AS (
 )
 
 
-,daily_quantity_calculation AS (
+,current_fiscal_year AS (
+    SELECT 
+        CASE 
+            WHEN MONTH(CURRENT_DATE) >= 4 THEN YEAR(CURRENT_DATE) + 1
+            ELSE YEAR(CURRENT_DATE)
+        END AS "Current Fiscal Year"
+)
+
+
+,daily_price_calculation AS (
     SELECT 
         *
-        ,"Monthly Quantity" / NULLIF("Days In Fiscal Month", 0) AS "Daily Quantity"
+        ,"Monthly Price" / NULLIF("Days In Fiscal Month", 0) AS "Daily Price"
     FROM fiscal_calendar_join
 )
 
 
 ,class_join AS (
     SELECT
-        tbl1."Class"
-        ,tbl1."Class ID"
+        tbl1.*
         ,tbl2."Product Market" AS "Class Name"
         ,tbl2."ID" AS "Item Internal ID"
         ,tbl2."Dimension Unit ID"
         ,tbl2."Weight Unit ID"
-        ,tbl1."Subsidiary"
-        ,tbl1."Subsidiary ID"
-        ,tbl1."Location"
-        ,tbl1."Location ID"
-        ,tbl1."Department"
-        ,tbl1."Tracker"
-        ,tbl1."Item"
-        ,tbl1."Item ID"
-        ,tbl1."Relationship"
-        ,tbl1."Relationship ID"
-        ,tbl1."Version"
-        ,tbl1."Scenario"
-        ,tbl1."Currency"
-        ,tbl1."Fiscal Year"
-        ,tbl1."Fiscal Month"
-        ,tbl1."Fiscal Month (Number)"
-        ,tbl1."Days In Fiscal Month"
-        ,tbl1."Date"
-        ,tbl1."First Date In Fiscal Week"
-        ,tbl1."Monthly Quantity"
-        ,tbl1."Daily Quantity"
-        ,tbl1."Account"
-        ,tbl1."File Name"
-        ,tbl1."Updated At"
-    FROM daily_quantity_calculation tbl1
+    FROM daily_price_calculation tbl1
     LEFT JOIN {{ref('sum_dim_items')}} tbl2 ON tbl1."Item ID" = tbl2."Item"
+)
+
+
+,exchange_rate_join AS (
+    SELECT 
+        tbl1.*
+        ,tbl2.*
+        ,tbl3."Rate"
+    FROM class_join tbl1
+    LEFT JOIN current_fiscal_year tbl2
+    LEFT JOIN {{ref('exchange_rates')}} tbl3 ON tbl2."Current Fiscal Year" = tbl3."Fiscal Year" AND tbl1."Currency" = tbl3."Currency"
+)
+
+
+,currency_conversion AS (
+    SELECT 
+        *
+        ,"Monthly Price"*"Rate" AS "Monthly Price USD"
+        ,"Daily Price"*"Rate" AS "Daily Price USD"
+    FROM exchange_rate_join
 )
 
 
@@ -153,23 +161,32 @@ WITH source AS (
         ,"Relationship ID"
         ,"Version"
         ,"Scenario"
-        ,"Currency"
         ,"Fiscal Year"
+        ,"Fiscal Year (Number)"
+        ,"Current Fiscal Year"
         ,"Fiscal Month"
         ,"Fiscal Month (Number)"
         ,"Days In Fiscal Month"
         ,"Date"
         ,"First Date In Fiscal Week"
-        ,"Monthly Quantity"
-        ,"Daily Quantity"
+        ,"First Date In Fiscal Month"
+        ,"Fiscal Year And Period (Number)"
+        ,"Monthly Price"
+        ,"Monthly Price USD"
+        ,"Daily Price"
+        ,"Daily Price USD"
+        ,"Currency"
+        ,"Rate"
         ,"Account"
         ,"File Name"
         ,"Updated At"
-    FROM class_join
+    FROM currency_conversion
 )
 
 
 SELECT *
 FROM column_ordering
+--WHERE "Fiscal Year" = 'FY27'
+--WHERE "Currency" <> 'USD'
 --WHERE "Class ID" = 235 --INSTALLED per ns_ad_dim_classification
 --WHERE "Class ID" = 236 --PORTABLE per ns_ad_dim_classification

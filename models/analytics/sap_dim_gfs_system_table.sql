@@ -2,8 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_sap_dim_gfs_system_table') }}
-    
+    FROM BOS_DB.ANALYTICS_STAGING.STG_SAP_DIM_GFS_SYSTEM_TABLE
 )
 
 SELECT *
