@@ -56,7 +56,7 @@ SELECT *
 FROM source
 GROUP BY ALL
 --WHERE "NetSuite Subsidiary Internal ID" <> 4
-ORDER BY "NetSuite Subsidiary Internal ID" DESC, "NetSuite Location Internal ID" DESC, "NetSuite Item Internal ID" DESC, "Week Start Date" ASC, "Day Of The Week" ASC
+ORDER BY "NetSuite Subsidiary Internal ID" ASC, "NetSuite Location Internal ID" ASC, "NetSuite Item Internal ID" ASC, "Week Start Date" ASC, "Day Of The Week" ASC
 --    "Class Name" = 'Installed' 
 --    AND "Subsidiary" = 'SUB_13' 
 --    AND "Relationship ID" = 'TReg'
