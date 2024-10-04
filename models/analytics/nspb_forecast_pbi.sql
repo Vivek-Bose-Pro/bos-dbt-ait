@@ -104,7 +104,7 @@ WITH source AS (
 
 SELECT *
 FROM column_ordering
-WHERE "Subsidiary ID" = 4 AND "First Date in Fiscal Month" > CURRENT_DATE
+--WHERE "Subsidiary ID" = 4 AND "First Date in Fiscal Month" > CURRENT_DATE
 GROUP BY ALL
 ORDER BY "Subsidiary ID" ASC, "Location ID" ASC, "First Date in Fiscal Month" ASC, "Item ID" ASC, "Plan Name" ASC
 --GROUP BY ALL
