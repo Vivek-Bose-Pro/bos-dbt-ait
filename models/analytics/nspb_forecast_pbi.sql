@@ -1,4 +1,4 @@
-{{config(enabled=false)}}
+{{config(enabled=true)}}
 
 WITH source AS (
     SELECT
@@ -51,7 +51,7 @@ WITH source AS (
         ,"Currency"
         ,"Rate"
         ,"Account"
-        ,"File Name"
+        ,"File Name" AS "ASP File Name"
         ,"Updated At"
     FROM {{ref('stg_nspb_forecast_asp')}}
 )
@@ -61,6 +61,7 @@ WITH source AS (
         tbl1.*
         ,tbl2."Monthly Quantity" AS "Forecasted Units"
         ,tbl2."Daily Quantity"
+        ,tbl2."File Name" AS "Quantity File Name"
     FROM source tbl1
     LEFT JOIN {{ref('stg_nspb_forecast_quantity')}} tbl2 
         ON tbl1."Date" = tbl2."Date"
@@ -78,7 +79,10 @@ WITH source AS (
     FROM (
         SELECT
             *
-            ,TO_CHAR(TO_DATE(RIGHT(SUBSTRING("File Name", 1, LENGTH("File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD') AS "File Name Date"
+            ,CASE 
+                WHEN "Quantity File Name" IS NULL THEN TO_CHAR(TO_DATE(RIGHT(SUBSTRING("ASP File Name", 1, LENGTH("ASP File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD')
+                WHEN "Quantity File Name" IS NOT NULL THEN TO_CHAR(TO_DATE(RIGHT(SUBSTRING("Quantity File Name", 1, LENGTH("Quantity File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD') 
+            END AS "File Name Date"
         FROM quantity_join
     ) tbl1
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."File Name Date" = tbl2."Date"
@@ -99,9 +103,12 @@ WITH source AS (
 )
 
 SELECT *
-FROM plan_name_generation
+FROM column_ordering
+WHERE "Subsidiary ID" = 4 AND "First Date in Fiscal Month" > CURRENT_DATE
+GROUP BY ALL
+ORDER BY "Subsidiary ID" ASC, "Location ID" ASC, "First Date in Fiscal Month" ASC, "Item ID" ASC, "Plan Name" ASC
 --GROUP BY ALL
-ORDER BY "Planning Region ID" ASC, "Subsidiary" ASC, "Location" ASC, "Item" ASC, "Date" ASC
+--ORDER BY "Planning Region ID" ASC, "Subsidiary" ASC, "Location" ASC, "Item" ASC, "Date" ASC
 --ORDER BY "NetSuite Subsidiary Internal ID" DESC, "NetSuite Location Internal ID" DESC, "NetSuite Item Internal ID" DESC, "Week Start Date" DESC
 --WHERE 
 --    "Class Name" = 'Installed' 

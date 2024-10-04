@@ -13,10 +13,7 @@ WITH source AS (
         ,"ITEM" AS "Item"
         ,SUBSTRING("ITEM", 3) AS "Item ID"
         ,"RELATIONSHIP" AS "Relationship"
-        ,CASE
-            WHEN "RELATIONSHIP" = 'TReg' THEN "RELATIONSHIP"
-            ELSE SUBSTRING("RELATIONSHIP", 4)
-        END AS "Relationship ID"
+        ,SUBSTRING("RELATIONSHIP", 4) AS "Relationship ID"
         ,"VERSION" AS "Version"
         ,"SCENARIO" AS "Scenario"
         ,"CURRENCY" AS "Currency"
@@ -98,13 +95,14 @@ WITH source AS (
 )
 
 
-,class_join AS (
+,class_join_and_row_numbering AS (
     SELECT
         tbl1.*
         ,tbl2."Product Market" AS "Class Name"
         ,tbl2."ID" AS "Item Internal ID"
         ,tbl2."Dimension Unit ID"
         ,tbl2."Weight Unit ID"
+        ,ROW_NUMBER() OVER (PARTITION BY tbl1."Location", tbl1."Subsidiary", tbl1."Date", tbl1."Item" ORDER BY tbl1."Updated At" DESC) AS "Row Number"
     FROM daily_quantity_calculation tbl1
     LEFT JOIN {{ref('sum_dim_items')}} tbl2 ON tbl1."Item ID" = tbl2."Item"
 )
@@ -142,12 +140,14 @@ WITH source AS (
         ,"Account"
         ,"File Name"
         ,"Updated At"
-    FROM class_join
+        ,"Row Number"
+    FROM class_join_and_row_numbering
 )
 
 
 SELECT *
 FROM column_ordering--column_ordering
---WHERE "Date" = '2025-05-09' AND "Item" = 'I_812862-3110' AND "Location" = 'LOC_21' AND "Subsidiary" = 'SUB_12'
---WHERE "Class ID" = 235 --INSTALLED per ns_ad_dim_classification
+--WHERE "Location" = 'LOC_17' AND "Subsidiary" = 'SUB_4' AND "Date" = '2026-03-01' --AND "Item Internal ID" = '504'
+--ORDER BY "Item Internal ID" ASC
+--WHERE "Class ID" = 235 --INSTALLED per ns_ad_dim_classification 
 --WHERE "Class ID" = 236 --PORTABLE per ns_ad_dim_classification
