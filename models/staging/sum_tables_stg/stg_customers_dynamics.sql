@@ -48,7 +48,7 @@ SELECT
        NULL                                                                AS "Customer Salesperson Id",
        NULL                                                                AS "Customer Salesperson",
        CRM."Owner ID"                                                      AS "CRM Account Owner Id",
-       CRM."Owning User Name"                                              AS "CRM Account Owner",
+       CRM."Owner Name"                                              AS "CRM Account Owner",
        NULL                                                                AS "Customer Partner Id",
        CRM."Partner"                                         AS "Customer Partner",
        NULL                                                                AS "Planning Region Id",
