@@ -18,7 +18,7 @@ WITH source AS (
         ,TYPE AS "Type"
         ,INCOME_ACCOUNT AS "Income Account"
         ,"Shipping Condition (SAP)" AS "Shipping Condition (SAP)"
-    FROM BOS_DB.SAP.SAP_SHIPPING_CONDITIONS_20240731_CSV
+    FROM BOS_DB.SAP.SAP_SHIPPING_CONDITIONS_20241001_CSV
 )
 
 SELECT *
