@@ -5,6 +5,8 @@
 
 
 -- Hierarchy built with all customers from NetSuite and SAP
+{{config(schema='STAGING',enabled=true)}}
+
 WITH RECURSIVE CustomerHierarchy
      ("Hierarchy", "ID Customer", "Depth") AS
      

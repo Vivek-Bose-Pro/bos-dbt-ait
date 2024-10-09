@@ -86,6 +86,7 @@ WITH source AS (
         ,t."Startdate Transaction" AS "Start Date"
         ,t."Status Transaction" AS "Status"
         ,t."Terms Transaction" AS "Terms Transaction"
+        ,tt."Terms Name"
         ,t."Tobeprinted Transaction" AS "To Be Printed"
         ,t."Totalcostestimate Transaction" AS "Total Cost Estimate"
         ,t."Trackingnumberlist Transaction" AS "Tracking Number List"
@@ -114,8 +115,11 @@ WITH source AS (
     LEFT JOIN {{ ref('ns_ad_fact_deleted_record') }} d
     ON t."ID Transaction" = d."Record ID"
     AND t."Recordtype Transaction" = d."Record Type ID"
+    LEFT JOIN {{ ref('stg_ns_transactions') }} tt
+    ON t."Terms Transaction" = tt."Terms Internal ID"
 )
 
 
 SELECT *
 FROM source
+GROUP BY ALL

@@ -4,6 +4,7 @@
  * Then, it should be unioned with the output of Customers - All ERP.sql
  *
  * */
+{{config(schema='STAGING',enabled=true)}}
 
 WITH RECURSIVE CustomerHierarchy
      ("Hierarchy", "CRM Id", "Depth") AS
