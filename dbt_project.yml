@@ -35,3 +35,7 @@ models:
   dbt_bose_project:
     # Applies to all files under models/example/
     materialized: table
+    analytics:
+      nspb_forecast_boomi:
+        post-hook: 
+          - "GRANT SELECT ON TABLE {{ this }} TO ROLE BOS_BOOMI_ROLE"
