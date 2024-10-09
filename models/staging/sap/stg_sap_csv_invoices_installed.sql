@@ -83,3 +83,4 @@ WITH source AS (
 
 SELECT *
 FROM source
+WHERE "Billing Date - Key" >= '2023-04-01'
