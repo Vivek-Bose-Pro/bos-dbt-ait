@@ -88,6 +88,13 @@ WITH source AS (
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."File Name Date" = tbl2."Date"
 )
 
+,lag_column_generation AS (
+    SELECT
+        *
+        ,(DENSE_RANK() OVER (ORDER BY "File Name Date" DESC)) - 1 AS "Lag"
+    FROM plan_name_generation
+)
+
 ,column_ordering AS (
     SELECT
         "Plan Name"
@@ -98,15 +105,17 @@ WITH source AS (
         ,"First Date in Fiscal Month"
         ,"Fiscal Year and Period"
         ,"Forecasted Units"
-        ,"Forecasted Revenue USD"
-    FROM plan_name_generation
+        ,ROUND(("Forecasted Revenue USD" * "Forecasted Units"),2) AS "Forecasted Revenue USD"
+        ,"Lag"
+    FROM lag_column_generation
 )
 
 SELECT *
 FROM column_ordering
+WHERE "Forecasted Units" > 0
 --WHERE "Subsidiary ID" = 4 AND "First Date in Fiscal Month" > CURRENT_DATE
 GROUP BY ALL
-ORDER BY "Subsidiary ID" ASC, "Location ID" ASC, "First Date in Fiscal Month" ASC, "Item ID" ASC, "Plan Name" ASC
+ORDER BY "Subsidiary ID" ASC, "Location ID" ASC, "Item ID" ASC, "First Date in Fiscal Month" ASC, "Plan Name" ASC
 --GROUP BY ALL
 --ORDER BY "Planning Region ID" ASC, "Subsidiary" ASC, "Location" ASC, "Item" ASC, "Date" ASC
 --ORDER BY "NetSuite Subsidiary Internal ID" DESC, "NetSuite Location Internal ID" DESC, "NetSuite Item Internal ID" DESC, "Week Start Date" DESC
