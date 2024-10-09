@@ -24,7 +24,6 @@ clean-targets:         # directories to be removed by `dbt clean`
   - "target"
   - "dbt_packages"
 
-
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
@@ -33,8 +32,9 @@ clean-targets:         # directories to be removed by `dbt clean`
 # using the `{{ config(...) }}` macro.
 models:
   dbt_bose_project:
-    # Applies to all files under models/example/
+    # Applies to all files under models/
     materialized: table
+    # apply permissions to teh NSPB_FORECAST_BOOMI model in models/analytics/
     analytics:
       nspb_forecast_boomi:
         post-hook: 
