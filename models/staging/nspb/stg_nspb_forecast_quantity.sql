@@ -77,6 +77,9 @@ WITH source AS (
         ,tbl2."Days In Fiscal Month"
         ,tbl2."Date"
         ,tbl2."First Date In Fiscal Week"
+        ,tbl2."Fiscal Year (Number)"
+        ,tbl2."First Date In Fiscal Month"
+        ,tbl2."Fiscal Year And Period (Number)"
     FROM (
         SELECT
             *
@@ -86,6 +89,13 @@ WITH source AS (
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Fiscal Year" = tbl2."Fiscal Year" AND tbl1."Fiscal Month (Number)" = tbl2."Fiscal Month (Number)"
 )
 
+,current_fiscal_year AS (
+    SELECT 
+        CASE 
+            WHEN MONTH(CURRENT_DATE) >= 4 THEN YEAR(CURRENT_DATE) + 1
+            ELSE YEAR(CURRENT_DATE)
+        END AS "Current Fiscal Year"
+)
 
 ,daily_quantity_calculation AS (
     SELECT 
@@ -132,9 +142,11 @@ WITH source AS (
         ,"Fiscal Year"
         ,"Fiscal Month"
         ,"Fiscal Month (Number)"
+        ,"Fiscal Year And Period (Number)"
         ,"Days In Fiscal Month"
         ,"Date"
         ,"First Date In Fiscal Week"
+        ,"First Date In Fiscal Month"
         ,"Monthly Quantity"
         ,"Daily Quantity"
         ,"Account"
