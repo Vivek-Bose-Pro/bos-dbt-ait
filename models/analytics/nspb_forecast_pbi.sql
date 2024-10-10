@@ -39,31 +39,31 @@ WITH source AS (
         ,"Fiscal Year"
         ,"Fiscal Month"
         ,"Fiscal Month (Number)"
+        ,"Fiscal Year And Period (Number)" AS "Fiscal Year and Period"
+        ,"First Date In Fiscal Month" AS "First Date in Fiscal Month"
         ,"Days In Fiscal Month"
         ,"Date"
+        ,"Monthly Quantity" AS "Forecasted Units"
+        ,"Daily Quantity"
+        ,"File Name" AS "Quantity File Name"
         ,"First Date In Fiscal Week"
-        ,"First Date In Fiscal Month" AS "First Date in Fiscal Month"
-        ,"Fiscal Year And Period (Number)" AS "Fiscal Year and Period"
-        ,"Monthly Price"
-        ,"Monthly Price USD" AS "Forecasted Revenue USD"
-        ,"Daily Price"
-        ,"Daily Price USD"
-        ,"Currency"
-        ,"Rate"
         ,"Account"
-        ,"File Name" AS "ASP File Name"
         ,"Updated At"
-    FROM {{ref('stg_nspb_forecast_asp')}}
+    FROM {{ref('stg_nspb_forecast_quantity')}}
 )
 
 ,quantity_join AS (
     SELECT 
         tbl1.*
-        ,tbl2."Monthly Quantity" AS "Forecasted Units"
-        ,tbl2."Daily Quantity"
-        ,tbl2."File Name" AS "Quantity File Name"
+        ,tbl2."Monthly Price"
+        ,tbl2."Monthly Price USD" AS "Forecasted Revenue USD"
+        ,tbl2."Daily Price"
+        ,tbl2."Daily Price USD"
+        ,tbl2."Currency"
+        ,tbl2."Rate"
+        ,tbl2."File Name" AS "ASP File Name"
     FROM source tbl1
-    LEFT JOIN {{ref('stg_nspb_forecast_quantity')}} tbl2 
+    LEFT JOIN {{ref('stg_nspb_forecast_asp')}} tbl2 
         ON tbl1."Date" = tbl2."Date"
         AND tbl1."Class" = tbl2."Class"
         AND tbl1."Item" = tbl2."Item"
@@ -101,6 +101,9 @@ WITH source AS (
         ,"NetSuite Subsidiary Internal ID" AS "Subsidiary ID"
         ,"Planning Region ID"
         ,"NetSuite Location Internal ID" AS "Location ID"
+        --,"Item"
+        --,"Class ID"
+        --,"Fiscal Year"
         ,"Item ID"
         ,"First Date in Fiscal Month"
         ,"Fiscal Year and Period"
@@ -112,14 +115,6 @@ WITH source AS (
 
 SELECT *
 FROM column_ordering
-WHERE "Forecasted Units" > 0
---WHERE "Subsidiary ID" = 4 AND "First Date in Fiscal Month" > CURRENT_DATE
+WHERE "Forecasted Units" > 0 --AND ("Item" = 'I_876599-0200' AND "Subsidiary ID" = 4 AND "Location ID" = 15 AND "Class ID" = 535 AND "Plan Name" = 'FY25 07-Oct' AND "Fiscal Year" = 'FY25')
 GROUP BY ALL
-ORDER BY "Subsidiary ID" ASC, "Location ID" ASC, "Item ID" ASC, "First Date in Fiscal Month" ASC, "Plan Name" ASC
---GROUP BY ALL
---ORDER BY "Planning Region ID" ASC, "Subsidiary" ASC, "Location" ASC, "Item" ASC, "Date" ASC
---ORDER BY "NetSuite Subsidiary Internal ID" DESC, "NetSuite Location Internal ID" DESC, "NetSuite Item Internal ID" DESC, "Week Start Date" DESC
---WHERE 
---    "Class Name" = 'Installed' 
---    AND "Subsidiary" = 'SUB_13' 
---    AND "Relationship ID" = 'TReg'
+--ORDER BY "Subsidiary ID" ASC, "Location ID" ASC, "Item ID" ASC, "First Date in Fiscal Month" ASC, "Plan Name" ASC
