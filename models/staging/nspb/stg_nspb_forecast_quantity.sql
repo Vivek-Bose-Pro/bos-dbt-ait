@@ -31,10 +31,11 @@ WITH source AS (
         ,"TP10" AS "TP10"
         ,"TP11" AS "TP11"
         ,"TP12" AS "TP12"
+        ,TO_DECIMAL("TP1"+"TP2"+"TP3"+"TP4"+"TP5"+"TP6"+"TP7"+"TP8"+"TP9"+"TP10"+"TP11"+"TP12") AS "Time Period Sum"
         ,"FILENAME" AS "File Name"
         ,"UPDATEDAT" AS "Updated At"
     FROM BOS_DB.RAW.BOS_NSPB_FORECAST
-    WHERE "Account" <> 'SalesPriceInput'
+    WHERE "Account" <> 'SalesPriceInput' AND "Time Period Sum" > 0
 )
 
 
