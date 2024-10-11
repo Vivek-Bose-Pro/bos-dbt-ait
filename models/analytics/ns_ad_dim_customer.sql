@@ -63,7 +63,7 @@ WITH source AS (
             END AS "Parent Alt Name"
         ,c."Partner"
         ,c."Payment Terms" as "Payment Terms ID"
-        ,nc."Terms Name" AS "Payment Terms"
+        ,pt."Terms Name" AS "Payment Terms"
         ,pr."Alt Name" AS "Partner Alt Name"
         ,c."Phone"
         ,c."Precog Delta Key"
@@ -94,8 +94,8 @@ WITH source AS (
     ON c."Price Level" = pl."Price Level Internal ID"
     LEFT JOIN {{ ref('stg_ns_customer') }} cc
     ON c."Category" = cc."Category Internal ID"
-    LEFT JOIN {{ ref('stg_ns_customer') }} nc
-    ON c."Payment Terms" = nc."Terms Internal ID"
+    LEFT JOIN {{ ref('ns_dim_payment_terms') }} pt
+    ON c."Payment Terms" = pt."Terms Internal ID"
 )
 
 SELECT *
