@@ -45,8 +45,8 @@ SELECT
                  THEN 'Past Requested Date'
                  ELSE 'Future Requested Date'
         END                                                                 AS "Open Order Status",
-       Transactions."Integration Status"                                    AS "Integration Status Id",
-       'Placeholder - Integration Status'                                   AS "Integration Status",
+       Transactions."Integration Status ID"                                 AS "Integration Status Id",
+       Transactions."Integration Status"                                    AS "Integration Status",
        Transactions."ID Transaction" || '.' || TransactionLines."ID"        AS "Line Key",
        TransactionLines."Line Sequence Number"                              AS "Line Sequence Number",
        Currencies."Name Currency"                                           AS "Transaction Currency",
