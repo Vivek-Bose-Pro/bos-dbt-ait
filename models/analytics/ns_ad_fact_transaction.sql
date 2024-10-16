@@ -44,7 +44,8 @@ WITH source AS (
         ,t."ID Transaction"
         ,t."Includeinforecast Transaction" AS "Include In Forecast"
         ,t."Incoterm Transaction" AS "Incocompany term"
-        ,t."Custbodyintegrationstatus Transaction" AS "Integration Status"
+        ,t."Custbodyintegrationstatus Transaction" AS "Integration Status ID"
+        ,i."Value" AS "Integration Status"
         ,t."Intercotransaction Transaction" AS "Intercompany"
         ,t."Isactualprodenddateenteredmanually Transaction" AS "Is Actual Prod End Date Entered Manually"
         ,t."Isactualprodstartdateenteredmanually Transaction" AS "Is Actual Prod Start Date Entered Manually"
@@ -118,6 +119,8 @@ WITH source AS (
     AND t."Recordtype Transaction" = d."Record Type ID"
     LEFT JOIN {{ ref('ns_dim_payment_terms') }} pt
     ON t."Terms Transaction" = pt."Terms Internal ID"
+    LEFT JOIN {{ ref('ns_dim_integration_statuses') }} i
+    ON t."Custbodyintegrationstatus Transaction" = i."Value ID"
 )
 
 
