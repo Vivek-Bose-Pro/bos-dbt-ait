@@ -169,7 +169,7 @@ WITH source AS (
 )
 
 
-SELECT DISTINCT("Fiscal Year And Period (Number)")--*
+SELECT *
 FROM column_ordering--column_ordering
 --WHERE "Location" = 'LOC_17' AND "Subsidiary" = 'SUB_4' AND "Date" = '2026-03-01' --AND "Item Internal ID" = '504'
 --ORDER BY "Item Internal ID" ASC
