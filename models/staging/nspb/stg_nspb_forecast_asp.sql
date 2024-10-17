@@ -34,10 +34,22 @@ WITH source AS (
         ,"TP10" AS "TP10"
         ,"TP11" AS "TP11"
         ,"TP12" AS "TP12"
+        ,(COALESCE("TP1", 0) + 
+            COALESCE("TP2", 0) + 
+            COALESCE("TP3", 0) + 
+            COALESCE("TP4", 0) + 
+            COALESCE("TP5", 0) + 
+            COALESCE("TP6", 0) + 
+            COALESCE("TP7", 0) + 
+            COALESCE("TP8", 0) + 
+            COALESCE("TP9", 0) + 
+            COALESCE("TP10", 0) + 
+            COALESCE("TP11", 0) + 
+            COALESCE("TP12", 0)) AS "Time Period Sum"
         ,"FILENAME" AS "File Name"
         ,"UPDATEDAT" AS "Updated At"
     FROM BOS_DB.RAW.BOS_NSPB_FORECAST
-    WHERE "Account" = 'SalesPriceInput'
+    WHERE "Account" = 'SalesPriceInput' AND "Time Period Sum" <> 0
 )
 
 
