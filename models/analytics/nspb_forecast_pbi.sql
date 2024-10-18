@@ -21,6 +21,7 @@ WITH source AS (
         ,"Tracker"
         ,"Item"
         ,"Item Internal ID" AS "Item ID"
+        ,"Item External ID"
         ,1 AS "NetSuite Unit of Measure Internal ID"
         ,"First Date In Fiscal Week" AS "Week Start Date"
         ,CASE 
@@ -65,7 +66,7 @@ WITH source AS (
     FROM source tbl1
     LEFT JOIN {{ref('stg_nspb_forecast_asp')}} tbl2 
         ON tbl1."Date" = tbl2."Date"
-        AND tbl1."Class" = tbl2."Class"
+        --AND tbl1."Class" = tbl2."Class"
         AND tbl1."Item" = tbl2."Item"
         AND tbl1."Subsidiary" = tbl2."Subsidiary"
         AND tbl1."Location" = tbl2."Location"
@@ -101,7 +102,7 @@ WITH source AS (
         ,"NetSuite Subsidiary Internal ID" AS "Subsidiary ID"
         ,"Planning Region ID"
         ,"NetSuite Location Internal ID" AS "Location ID"
-        --,"Item"
+        --,"Item External ID"
         --,"Class ID"
         --,"Fiscal Year"
         ,"Item ID"
@@ -115,6 +116,6 @@ WITH source AS (
 
 SELECT *
 FROM column_ordering
-WHERE "Forecasted Units" > 0 --AND ("Item" = 'I_876599-0200' AND "Subsidiary ID" = 4 AND "Location ID" = 15 AND "Class ID" = 535 AND "Plan Name" = 'FY25 07-Oct' AND "Fiscal Year" = 'FY25')
+WHERE "Forecasted Units" > 0 --AND "Item External ID" = '889689-0100' AND "Subsidiary ID" = 4 AND "Location ID" = 15 --AND "Plan Name" = 'FY25 07-Oct' AND "Fiscal Year" = 'FY25')
 GROUP BY ALL
 --ORDER BY "Subsidiary ID" ASC, "Location ID" ASC, "Item ID" ASC, "First Date in Fiscal Month" ASC, "Plan Name" ASC
