@@ -49,7 +49,7 @@ WITH source AS (
         --,"File Name"
         --,"Updated At"
     FROM {{ref('stg_nspb_forecast_quantity')}}
-    WHERE "Row Number" = 1
+    WHERE "File Order" = 1
 )
 
 SELECT *
