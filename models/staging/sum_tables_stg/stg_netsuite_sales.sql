@@ -18,6 +18,7 @@ SELECT
           Transactions."Cset Bpro Region",
           Customers."Cseg Bpro Region"
        )                                                                   AS "Planning Region Id",
+       Null                                                                AS "Non-Pro Channel",
        Transactions."Transaction Entity"::VARCHAR                          AS "Customer Id",
        Transactions."Employee"                                             AS "Transaction Salesperson Id",
        Transactions."Partner"                                              AS "Transaction Partner Id",
