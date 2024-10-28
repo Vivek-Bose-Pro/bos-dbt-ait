@@ -9,6 +9,7 @@ WITH Sales
              Sales."Billing Date - Key"                                 AS "Transaction Date",
              Map.SUBSIDIARY_ID                                          AS "Subsidiary Id",
              Map.PLANNING_REGION_ID                                     AS "Planning Region Id",
+             Map.GCS                                                    AS "Non-Pro Channel",
              Relationships.CUSTOMER_UNIQUE_ID                           AS "Customer Id",
              -1                                                         AS "Transaction Salesperson Id",
              -1                                                         AS "Transaction Partner Id",
@@ -42,6 +43,9 @@ WITH Sales
              Sales."Document Currency - Key"                            AS "Transaction Currency",
              1                                                          AS "Exchange Rate to Local Currency",
              '4.100'                                                    AS "Consolidated Rate Key",
+             Items.ID                                                   AS "Item Id",
+             Items."Class ID"                                           AS "Class Id",
+             Items."Type"                                               AS "Item Type",
              'No'                                                       AS "Kit Component",
              NULL                                                       AS "Parent Kit Line Id",
              Sales."Quantity"                                           AS "Quantity",
@@ -82,6 +86,17 @@ WITH Sales
                AND Map.SALES_OFFICE       = Coalesce (Sales."Sales Office - Key", 'Default')
                AND Map.SALES_GROUP        = Coalesce (Sales."Sales Group - Key", 'Default')
                AND Map.COUNTRY            = Coalesce (Sales."Sold-to Party Country - Key", Sales."Country (Ship-to) Sales Order - Key")
+
+            LEFT JOIN {{ ref('sum_dim_items') }} AS Items
+                ON Items."Item" = Sales."Material - Key"
+
+              -- Build filter for customers who were transferred to Bose Corp for Portable purchases
+              LEFT JOIN {{ ref('stg_sap_portable_customer_filter') }} AS TransferredCustomers
+                ON TransferredCustomers."SAP Id" = Sales."Sold-To Party - Key"
+               AND Items."Product Market" = 'Portable'
+       WHERE 
+             -- filter out just the customers who were transferred AND bought portable
+             TransferredCustomers."SAP Id" IS NULL
      )
 
 SELECT 
@@ -92,6 +107,7 @@ SELECT
        Sales."Transaction Date"                                   AS "Posting Date",
        Sales."Subsidiary Id"                                      AS "Subsidiary Id",
        Sales."Planning Region Id"                                 AS "Planning Region Id",
+       Sales."Non-Pro Channel"                                    AS "Non-Pro Channel",
        Sales."Customer Id"                                        AS "Customer Id",
        Sales."Transaction Salesperson Id"                         AS "Transaction Salesperson Id",
        Sales."Transaction Partner Id"                             AS "Transaction Partner Id",
@@ -117,15 +133,15 @@ SELECT
         || Sales."Billing Item"                                   AS "Line Key",
        Sales."Line Sequence Number"                               AS "Line Sequence Number",
        Sales."Line Closed Status"                                 AS "Line Closed Status",
-       Items."Class ID"                                           AS "Class Id",
+       Sales."Class Id"                                           AS "Class Id",
        'INCOME'                                                   AS "Transaction Line Account Type",
        578                                                        AS "Account Id", // gross trade account
        Sales."Posting"                                            AS "Posting",
        Sales."Transaction Currency"                               AS "Transaction Currency",
        Sales."Exchange Rate to Local Currency"                    AS "Exchange Rate to Local Currency",
        Sales."Consolidated Rate Key"                              AS "Consolidated Rate Key",
-       Items.ID                                                   AS "Item Id",
-       Items."Type"                                               AS "Item Type",
+       Sales."Item Id"                                            AS "Item Id",
+       Sales."Item Type"                                          AS "Item Type",
        Sales."Kit Component"                                      AS "Kit Component",
        Sales."Parent Kit Line Id"                                 AS "Parent Kit Line Id",
        'Yes'                                                      AS "Fulfillable Item",
@@ -146,11 +162,8 @@ SELECT
             ELSE NULL
         END                                                       AS "Credit (LC)"
   FROM Sales
-     
-        LEFT JOIN BOS_DB.ANALYTICS.SUM_DIM_ITEMS AS Items
-          ON Items."Item" = Sales."Material - Key"
 
-        LEFT JOIN BOS_DB.ANALYTICS.SUM_DIM_LOCATIONS AS Locations
+        LEFT JOIN {{ ref('sum_dim_locations') }} AS Locations
           ON Locations."Location" = Sales."Plant - Key"
 
 UNION ALL 
@@ -163,6 +176,7 @@ SELECT
        Sales."Transaction Date"                                   AS "Posting Date",
        Sales."Subsidiary Id"                                      AS "Subsidiary Id",
        Sales."Planning Region Id"                                 AS "Planning Region Id",
+       Sales."Non-Pro Channel"                                    AS "Non-Pro Channel",
        Sales."Customer Id"                                        AS "Customer Id",
        Sales."Transaction Salesperson Id"                         AS "Transaction Salesperson Id",
        Sales."Transaction Partner Id"                             AS "Transaction Partner Id",
@@ -233,6 +247,7 @@ SELECT
        Sales."Transaction Date",
        Sales."Subsidiary Id",
        Sales."Planning Region Id",
+       Sales."Non-Pro Channel",
        Sales."Customer Id",
        Sales."Transaction Salesperson Id",
        Sales."Transaction Partner Id",
