@@ -35,7 +35,7 @@ WITH source AS (
             WHEN DAYNAME(TO_DATE("Date")) = 'Sun' THEN 'Sunday'
         END AS "Day Of The Week"
         --,"Relationship"
-        --,"Relationship ID"
+        ,"Relationship ID"
         --,"Version"
         --,"Scenario"
         --,"Currency"
