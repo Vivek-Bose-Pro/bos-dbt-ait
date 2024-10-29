@@ -101,6 +101,7 @@ WITH source AS (
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Fiscal Year" = tbl2."Fiscal Year" AND tbl1."Fiscal Month (Number)" = tbl2."Fiscal Month (Number)"
 )
 
+
 ,current_fiscal_year AS (
     SELECT 
         CASE 
@@ -108,6 +109,7 @@ WITH source AS (
             ELSE YEAR(CURRENT_DATE)
         END AS "Current Fiscal Year"
 )
+
 
 ,daily_quantity_calculation AS (
     SELECT 
@@ -124,9 +126,33 @@ WITH source AS (
         ,tbl2."ID" AS "Item Internal ID"
         ,tbl2."Dimension Unit ID"
         ,tbl2."Weight Unit ID"
-        ,ROW_NUMBER() OVER (PARTITION BY tbl1."Location", tbl1."Subsidiary", tbl1."Date", tbl1."Item" ORDER BY tbl1."Updated At" DESC) AS "Row Number"
+        --,ROW_NUMBER() OVER (PARTITION BY tbl1."Location", tbl1."Subsidiary", tbl1."Date", tbl1."Item" ORDER BY tbl1."Updated At" DESC) AS "Row Number"
     FROM daily_quantity_calculation tbl1
     LEFT JOIN {{ref('sum_dim_items')}} tbl2 ON tbl1."Item ID" = tbl2."Item"
+)
+
+
+,plan_name_generation AS (
+    SELECT 
+        tbl1.*
+        ,tbl2."Fiscal Year And Month" AS "Plan Name"
+    FROM (
+        SELECT
+            *
+            ,CASE 
+                WHEN "File Name" IS NOT NULL THEN TO_CHAR(TO_DATE(RIGHT(SUBSTRING("File Name", 1, LENGTH("File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD') 
+            END AS "File Name Date"
+        FROM class_join_and_row_numbering
+    ) tbl1
+    LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."File Name Date" = tbl2."Date"
+)
+
+
+,file_order_column_generation AS (
+    SELECT
+        *
+        ,(DENSE_RANK() OVER (ORDER BY "File Name Date" DESC)) AS "File Order"
+    FROM plan_name_generation
 )
 
 
@@ -164,14 +190,15 @@ WITH source AS (
         ,"Account"
         ,"File Name"
         ,"Updated At"
-        ,"Row Number"
-    FROM class_join_and_row_numbering
+        ,"File Name Date"
+        ,"File Order"
+    FROM file_order_column_generation
 )
 
 
 SELECT *
-FROM column_ordering--column_ordering
---WHERE "Location" = 'LOC_17' AND "Subsidiary" = 'SUB_4' AND "Date" = '2026-03-01' --AND "Item Internal ID" = '504'
+FROM column_ordering
+--column_ordering--AND "Item Internal ID" = '504'
 --ORDER BY "Item Internal ID" ASC
 --WHERE "Class ID" = 235 --INSTALLED per ns_ad_dim_classification 
 --WHERE "Class ID" = 236 --PORTABLE per ns_ad_dim_classification
