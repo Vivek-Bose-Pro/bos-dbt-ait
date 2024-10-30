@@ -35,7 +35,7 @@ WITH source AS (
             WHEN DAYNAME(TO_DATE("Date")) = 'Sun' THEN 'Sunday'
         END AS "Day Of The Week"
         --,"Relationship"
-        ,"Relationship ID"
+        --,"Relationship ID"
         --,"Version"
         --,"Scenario"
         --,"Currency"
@@ -54,7 +54,7 @@ WITH source AS (
 
 SELECT *
 FROM source
-GROUP BY ALL
+--GROUP BY ALL
 --WHERE "NetSuite Subsidiary Internal ID" <> 4
 ORDER BY "NetSuite Subsidiary Internal ID" ASC, "NetSuite Location Internal ID" ASC, "NetSuite Item Internal ID" ASC, "Week Start Date" ASC, "Day Of The Week" ASC
 --    "Class Name" = 'Installed' 
