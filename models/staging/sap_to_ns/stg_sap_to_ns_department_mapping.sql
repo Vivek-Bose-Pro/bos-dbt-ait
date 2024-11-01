@@ -1,7 +1,7 @@
 {{config(schema='STAGING',enabled=true)}}
 
 WITH source AS (
-    SELECT *
+    SELECT
         SAP_COST_CENTER AS "SAP Cost Center"
         ,SAP_COST_CENTER_DESCRIPTION AS "SAP Cost Center Description"
         ,NETSUITE_COST_CENTER AS "NetSuite Cost Center"
