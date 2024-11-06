@@ -79,10 +79,7 @@ SELECT
             WHEN 'T' THEN 'Yes'
             ELSE 'No'
         END                                                                AS "Fulfillable Item",
-       CASE Transactions."Record Type"
-            WHEN 'creditmemo' THEN NULL
-            ELSE -TransactionLines."Quantity"
-        END                                                                AS "Quantity",
+       -TransactionLines."Quantity"                                        AS "Quantity",
        TransactionLines."Rate Amount"                                      AS "Rate Amount (TC)",
        TransactionLines."Rate Percent"                                     AS "Rate Percent",
        -Cast (TransactionLines."Foreign Amount" AS Number (10, 2))         AS "Amount (TC)",
