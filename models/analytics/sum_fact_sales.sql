@@ -1,18 +1,28 @@
 {{config(enabled=true)}}
 
-WITH source AS (
-SELECT
-*
-FROM {{ ref('stg_sap_sales') }}
+WITH sap_sales AS (
+    SELECT 
+        *
+    FROM {{ ref('stg_sap_sales') }}
+)
 
-UNION 
+,ns_sales AS (
+    SELECT
+        *
+    FROM {{ ref('stg_netsuite_sales') }}
+)
 
-SELECT
-*
-FROM {{ ref('stg_netsuite_sales') }}
+,sales_union AS (
+    SELECT *
+    FROM sap_sales
+
+    UNION 
+
+    SELECT *
+    FROM ns_sales
 )
 
 SELECT *
-FROM source
+FROM sales_union
 
 
