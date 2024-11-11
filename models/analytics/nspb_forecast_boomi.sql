@@ -47,13 +47,32 @@ WITH source AS (
         ,"Daily Quantity" AS "Quantity"
         --,"Account"
         --,"File Name"
-        --,"Updated At"
+        ,"Updated At"
     FROM {{ref('stg_nspb_forecast_quantity')}}
     WHERE "File Order" = 1
 )
 
-SELECT *
-FROM source
+,most_recent_updated_at AS (
+    SELECT MAX("Updated At") AS "Max Updated At"
+    FROM source
+)
+
+,joins AS (
+    SELECT *
+    FROM source
+    LEFT JOIN most_recent_updated_at
+)
+
+SELECT
+    "NetSuite Subsidiary Internal ID"
+    ,"NetSuite Location Internal ID"
+    ,"NetSuite Item Internal ID"
+    ,"NetSuite Unit of Measure Internal ID"
+    ,"Week Start Date"
+    ,"Day Of The Week"
+    ,"Quantity"
+    ,"Max Updated At"
+FROM joins
 --GROUP BY ALL
 --WHERE "NetSuite Subsidiary Internal ID" <> 4
 ORDER BY "NetSuite Subsidiary Internal ID" ASC, "NetSuite Location Internal ID" ASC, "NetSuite Item Internal ID" ASC, "Week Start Date" ASC, "Day Of The Week" ASC
