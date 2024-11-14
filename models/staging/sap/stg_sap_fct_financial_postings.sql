@@ -38,7 +38,7 @@ WITH source AS (
         ,FPERIOD AS "Fiscal Period"
         ,FUNC_AREA AS "Functional Area"
         ,GFS_SYS_ID AS "GFS System ID"
-        ,GL_ACCOUNT AS "GL Account"
+        ,TO_CHAR(GL_ACCOUNT) AS "GL Account"
         ,GROSS_UNITS AS "Gross Units"
         ,HYP_ENTITY AS "Hyperion Entity"
         ,LINEITEM_DESC AS "Line Item Description"
