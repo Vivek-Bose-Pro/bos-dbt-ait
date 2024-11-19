@@ -49,7 +49,7 @@ WITH source AS (
         ,"FILENAME" AS "File Name"
         ,"UPDATEDAT" AS "Updated At"
     FROM BOS_DB.RAW.BOS_NSPB_FORECAST
-    WHERE "Account" = 'SalesPriceInput' AND "Time Period Sum" <> 0
+    WHERE "Account" = 'SalesPriceInput' AND "Time Period Sum" <> 0 AND "File Name" NOT LIKE '%Consolidated%'
 )
 
 
