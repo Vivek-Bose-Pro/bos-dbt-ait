@@ -49,7 +49,7 @@ WITH source AS (
         --,"File Name"
         ,"Updated At"
     FROM {{ref('stg_nspb_forecast_quantity')}}
-    WHERE "File Order" = 1
+    WHERE "File Order" = 1 AND "Relationship ID" <> 'g'
 )
 
 ,most_recent_updated_at AS (

@@ -1,9 +1,21 @@
 {{config(enabled=true)}}
 
 WITH source AS (
-    SELECT *
+    SELECT
+        "SAP Account"
+        ,"SAP Account Description"
+        ,"NetSuite Account"
+        --,"NetSuite Account Description"
     FROM {{ref('stg_sap_to_ns_gl_account_mapping')}}
 )
 
+,account_description_join AS (
+    SELECT 
+        tbl1.*
+        ,tbl2."Full Name"
+    FROM source tbl1
+    LEFT JOIN {{ref('ns_ad_dim_account')}} tbl2 ON tbl1."NetSuite Account" = tbl2."Account Number"
+)
+
 SELECT *
-FROM source
+FROM account_description_join
