@@ -8,15 +8,15 @@ WITH source AS (
         --,"Subsidiary"
         --,"Subsidiary ID" AS "Old Subsidiary ID"
         CASE
-            WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' AND "Relationship ID" = '364' THEN '4'
-            WHEN "Subsidiary ID" = '14' AND "Location ID" = '15' AND "Relationship ID" = '302' THEN '4'
-            WHEN "Subsidiary ID" = '15' AND "Location ID" = '15' AND "Relationship ID" = '358' THEN '4'
+            WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' THEN '4'
+            WHEN "Subsidiary ID" = '14' AND "Location ID" = '15' THEN '4'
+            WHEN "Subsidiary ID" = '15' AND "Location ID" = '15' THEN '4'
             ELSE "Subsidiary ID"
         END AS "NetSuite Subsidiary Internal ID"
         --,"Location"
         --,"Location ID" AS "Old Location ID"
         ,CASE
-            WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' AND "Relationship ID" = '364' THEN '16'
+            WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' THEN '16'
             ELSE "Location ID"
         END AS "NetSuite Location Internal ID"
         --,"Department"
@@ -49,7 +49,7 @@ WITH source AS (
         --,"File Name"
         ,"Updated At"
     FROM {{ref('stg_nspb_forecast_quantity')}}
-    WHERE "File Order" = 1 AND "Relationship ID" <> 'g'
+    WHERE "File Order" = 1
 )
 
 ,most_recent_updated_at AS (
