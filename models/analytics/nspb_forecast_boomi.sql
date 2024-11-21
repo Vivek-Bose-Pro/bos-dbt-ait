@@ -50,7 +50,6 @@ WITH source AS (
         ,"Updated At"
     FROM {{ref('stg_nspb_forecast_quantity')}}
     WHERE "File Order" = 1
-    GROUP BY ALL
 )
 
 ,most_recent_updated_at AS (
@@ -62,6 +61,7 @@ WITH source AS (
     SELECT *
     FROM source
     LEFT JOIN most_recent_updated_at
+    GROUP BY ALL
 )
 
 SELECT
@@ -71,7 +71,8 @@ SELECT
     ,"NetSuite Unit of Measure Internal ID"
     ,"Week Start Date"
     ,"Day Of The Week"
-    ,"Quantity"
+    ,SUM("Quantity") AS "Quantity"
     ,"Max Updated At"
 FROM joins
+GROUP BY ALL
 ORDER BY "NetSuite Subsidiary Internal ID" ASC, "NetSuite Location Internal ID" ASC, "NetSuite Item Internal ID" ASC, "Week Start Date" ASC, "Day Of The Week" ASC
