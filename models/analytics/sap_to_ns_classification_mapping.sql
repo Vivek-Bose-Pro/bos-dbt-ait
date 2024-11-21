@@ -22,6 +22,7 @@ WITH sap_financial_postings AS (
         TO_CHAR("Class") AS "Class ID"
         ,"Item ID"
     FROM {{ref('ns_ad_dim_item')}}
+    ORDER BY "Item ID"
 )
 
 ,sap_to_ns_profit_center_gap_data AS (

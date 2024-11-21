@@ -35,7 +35,7 @@ WITH source AS (
             WHEN DAYNAME(TO_DATE("Date")) = 'Sun' THEN 'Sunday'
         END AS "Day Of The Week"
         --,"Relationship"
-        --,"Relationship ID"
+        ,"Relationship ID"
         --,"Version"
         --,"Scenario"
         --,"Currency"
@@ -50,6 +50,7 @@ WITH source AS (
         ,"Updated At"
     FROM {{ref('stg_nspb_forecast_quantity')}}
     WHERE "File Order" = 1
+    GROUP BY ALL
 )
 
 ,most_recent_updated_at AS (
@@ -73,9 +74,4 @@ SELECT
     ,"Quantity"
     ,"Max Updated At"
 FROM joins
---GROUP BY ALL
---WHERE "NetSuite Subsidiary Internal ID" <> 4
 ORDER BY "NetSuite Subsidiary Internal ID" ASC, "NetSuite Location Internal ID" ASC, "NetSuite Item Internal ID" ASC, "Week Start Date" ASC, "Day Of The Week" ASC
---    "Class Name" = 'Installed' 
---    AND "Subsidiary" = 'SUB_13' 
---    AND "Relationship ID" = 'TReg'

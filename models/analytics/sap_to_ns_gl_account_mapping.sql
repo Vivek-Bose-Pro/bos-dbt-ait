@@ -12,7 +12,7 @@ WITH source AS (
 ,account_description_join AS (
     SELECT 
         tbl1.*
-        ,tbl2."Full Name"
+        ,SUBSTRING(tbl2."Account Search Display Name", 7) AS "NetSuite Account Description"
     FROM source tbl1
     LEFT JOIN {{ref('ns_ad_dim_account')}} tbl2 ON tbl1."NetSuite Account" = tbl2."Account Number"
 )
