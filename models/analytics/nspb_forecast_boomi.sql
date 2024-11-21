@@ -61,7 +61,7 @@ WITH source AS (
     SELECT *
     FROM source
     LEFT JOIN most_recent_updated_at
-    GROUP BY ALL
+    --GROUP BY ALL
 )
 
 SELECT
