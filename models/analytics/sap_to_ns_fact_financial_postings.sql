@@ -39,7 +39,7 @@ WITH sap_financial_postings AS (
     INNER JOIN {{ref('sap_dim_prodcat_division')}} AS tbl2 ON tbl1."Static Product Category" = tbl2."Product Category" 
          AND tbl2."Reporting Division" = 'Professional Systems Division'
     LEFT JOIN {{ref('sap_dim_h_mra_pl_with_spend')}} AS tbl3 ON tbl1."Static Management Reporting Account" = tbl3."Management Reporting Account"
-    LEFT JOIN {{ref('sap_to_ns_subsidiary_planning_region_mapping')}} AS tbl4 ON tbl1."Management Reporting Entity Key" = tbl4."Management Reporting Entity Key"
+    LEFT JOIN {{ref('sap_to_ns_subsidiary_mapping')}} AS tbl4 ON tbl1."Management Reporting Entity Key" = tbl4."Management Reporting Entity Key"
     LEFT JOIN {{ref('sap_to_ns_gl_account_mapping')}} AS tbl5 ON tbl1."GL Account" = tbl5."SAP Account"
     LEFT JOIN {{ref('sap_to_ns_classification_mapping')}} AS tbl6 ON tbl1."Profit Center" = tbl6."SAP Profit Center"
     LEFT JOIN {{ref('sap_to_ns_department_mapping')}} AS tbl7 ON tbl1."Cost Center" = tbl7."SAP Cost Center"
