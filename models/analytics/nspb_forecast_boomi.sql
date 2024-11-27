@@ -24,7 +24,7 @@ WITH source AS (
         --,"Item"
         ,"Item Internal ID" AS "NetSuite Item Internal ID"
         ,1 AS "NetSuite Unit of Measure Internal ID"
-        ,"First Date In Fiscal Week" AS "Week Start Date"
+        ,"First Date In Calendar Week" AS "Week Start Date"
         ,CASE 
             WHEN DAYNAME(TO_DATE("Date")) = 'Mon' THEN 'Monday'
             WHEN DAYNAME(TO_DATE("Date")) = 'Tue' THEN 'Tuesday'

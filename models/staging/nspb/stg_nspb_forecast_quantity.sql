@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
@@ -88,7 +88,7 @@ WITH source AS (
         ,tbl2."Fiscal Month"
         ,tbl2."Days In Fiscal Month"
         ,tbl2."Date"
-        ,tbl2."First Date In Fiscal Week"
+        ,tbl2."First Date In Calendar Week"
         ,tbl2."Fiscal Year (Number)"
         ,tbl2."First Date In Fiscal Month"
         ,tbl2."Fiscal Year And Period (Number)"
@@ -183,7 +183,7 @@ WITH source AS (
         ,"Fiscal Year And Period (Number)"
         ,"Days In Fiscal Month"
         ,"Date"
-        ,"First Date In Fiscal Week"
+        ,"First Date In Calendar Week"
         ,"First Date In Fiscal Month"
         ,"Monthly Quantity"
         ,"Daily Quantity"

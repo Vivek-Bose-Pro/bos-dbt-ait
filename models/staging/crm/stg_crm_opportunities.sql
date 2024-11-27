@@ -207,7 +207,7 @@ WITH source AS (
         ,"Priority" AS "Priority"
         ,"Private" AS "Private"
         ,"Probability" AS "Probability"
-        --,"Probability (%)" AS "Probability Percentage"
+        ,"Probability (%)" AS "Probability Percentage"
         ,"Probability Description" AS "Probability Description"
         ,"Process" AS "Process"
         ,"Process Code" AS "Process Code"
