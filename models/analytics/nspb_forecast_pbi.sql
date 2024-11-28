@@ -23,7 +23,7 @@ WITH source AS (
         ,"Item Internal ID" AS "Item ID"
         ,"Item External ID"
         ,1 AS "NetSuite Unit of Measure Internal ID"
-        ,"First Date In Fiscal Week" AS "Week Start Date"
+        ,"First Date In Calendar Week" AS "Week Start Date"
         ,CASE 
             WHEN DAYNAME(TO_DATE("Date")) = 'Mon' THEN 'Monday'
             WHEN DAYNAME(TO_DATE("Date")) = 'Tue' THEN 'Tuesday'
@@ -47,7 +47,7 @@ WITH source AS (
         ,"Monthly Quantity" AS "Forecasted Units"
         ,"Daily Quantity"
         ,"File Name" AS "Quantity File Name"
-        ,"First Date In Fiscal Week"
+        ,"First Date In Calendar Week"
         ,"Account"
         ,"Updated At"
     FROM {{ref('stg_nspb_forecast_quantity')}}
