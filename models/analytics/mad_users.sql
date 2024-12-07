@@ -6,8 +6,10 @@ WITH source AS (
         ,tbl2."Employee Type"
         ,tbl2."Usage Location"
         ,tbl2."User Type"
+        ,tbl3."Business Phones" AS "Business Phone"
     FROM {{ref('stg_mad_users')}} tbl1
-    LEFT JOIN {{ref('stg_mad_users_extended')}} tbl2 ON tbl1."ID" = tbl2."ID"
+    LEFT JOIN {{ref('stg_mad_users_custom')}} tbl2 ON tbl1."ID" = tbl2."ID"
+    LEFT JOIN {{ref('stg_mad_users_business_phones')}} tbl3 ON tbl1."ID" = tbl3."Users Precog Key"
 )
 
 SELECT *
