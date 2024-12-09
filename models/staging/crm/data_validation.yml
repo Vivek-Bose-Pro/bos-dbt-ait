@@ -1,0 +1,14 @@
+version: 2
+
+models:
+    - name: stg_crm_audits
+      columns:
+        - name: Record ID
+          quote: true
+          data_tests:
+            - unique:
+                config:
+                  severity: warn
+            - not_null:
+                config:
+                  severity: warn
