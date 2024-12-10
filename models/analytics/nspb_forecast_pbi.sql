@@ -132,6 +132,6 @@ WITH source AS (
 )
 
 SELECT *
-FROM lag_column_generation
+FROM column_ordering
 WHERE "Forecasted Units" > 0
 GROUP BY ALL
