@@ -208,6 +208,7 @@ WITH source AS (
         ,"Private" AS "Private"
         ,"Probability" AS "Probability"
         ,"Probability (%)" AS "Probability Percentage"
+        ,"Vartopia Probability"
         ,"Probability Description" AS "Probability Description"
         ,"Process" AS "Process"
         ,"Process Code" AS "Process Code"
