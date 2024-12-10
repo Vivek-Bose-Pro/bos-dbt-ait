@@ -71,7 +71,7 @@ SELECT
     ,"NetSuite Unit of Measure Internal ID"
     ,"Week Start Date"
     ,"Day Of The Week"
-    ,SUM("Quantity") AS "Quantity"
+    ,ROUND(SUM("Quantity"), 1) AS "Quantity"
     ,"Max Updated At"
 FROM joins
 GROUP BY ALL
