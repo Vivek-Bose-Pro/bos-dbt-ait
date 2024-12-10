@@ -89,11 +89,28 @@ WITH source AS (
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."File Name Date" = tbl2."Date"
 )
 
+,ranked_data AS (
+    SELECT
+        *,
+        DENSE_RANK() OVER (
+            PARTITION BY DATE_TRUNC('MONTH', TO_DATE("File Name Date"))
+            ORDER BY TO_DATE("File Name Date") ASC
+        ) AS "Rank Within Month"
+    FROM plan_name_generation
+)
+
+,filtered_data AS (
+    SELECT
+        *
+    FROM ranked_data
+    WHERE "Rank Within Month" = 1
+)
+
 ,lag_column_generation AS (
     SELECT
         *
         ,(DENSE_RANK() OVER (ORDER BY "File Name Date" DESC)) - 1 AS "Lag"
-    FROM plan_name_generation
+    FROM filtered_data
 )
 
 ,column_ordering AS (
@@ -116,6 +133,5 @@ WITH source AS (
 
 SELECT *
 FROM column_ordering
-WHERE "Forecasted Units" > 0 --AND "Item External ID" = '889689-0100' AND "Subsidiary ID" = 4 AND "Location ID" = 15 --AND "Plan Name" = 'FY25 07-Oct' AND "Fiscal Year" = 'FY25')
+WHERE "Forecasted Units" > 0
 GROUP BY ALL
---ORDER BY "Subsidiary ID" ASC, "Location ID" ASC, "Item ID" ASC, "First Date in Fiscal Month" ASC, "Plan Name" ASC
