@@ -140,18 +140,18 @@ WITH source AS (
         SELECT
             *
             ,CASE 
-                WHEN "File Name" IS NOT NULL THEN TO_CHAR(TO_DATE(RIGHT(SUBSTRING("File Name", 1, LENGTH("File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD') 
-            END AS "File Name Date"
+                WHEN "File Name" IS NOT NULL THEN TO_DATE(TO_CHAR(TO_DATE(RIGHT(SUBSTRING("File Name", 1, LENGTH("File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD'))
+            END AS "Quantity File Name Date"
         FROM class_join_and_row_numbering
     ) tbl1
-    LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."File Name Date" = tbl2."Date"
+    LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Quantity File Name Date" = tbl2."Date"
 )
 
 
 ,file_order_column_generation AS (
     SELECT
         *
-        ,(DENSE_RANK() OVER (ORDER BY "File Name Date" DESC)) AS "File Order"
+        ,(DENSE_RANK() OVER (ORDER BY "Quantity File Name Date" DESC)) AS "File Order"
     FROM plan_name_generation
 )
 
@@ -188,9 +188,9 @@ WITH source AS (
         ,"Monthly Quantity"
         ,"Daily Quantity"
         ,"Account"
-        ,"File Name"
+        ,"File Name" AS "Quantity File Name"
+        ,"Quantity File Name Date"
         ,"Updated At"
-        ,"File Name Date"
         ,"File Order"
     FROM file_order_column_generation
 )
