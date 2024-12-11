@@ -190,7 +190,8 @@ WITH source AS (
         ,"Currency"
         ,"Rate"
         ,"Account"
-        ,"File Name"
+        ,"File Name" AS "ASP File Name"
+        ,TO_DATE(TO_CHAR(TO_DATE(RIGHT(SUBSTRING("File Name", 1, LENGTH("File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD')) AS "ASP File Name Date"
         ,"Updated At"
     FROM currency_conversion
 )

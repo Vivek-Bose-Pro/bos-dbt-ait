@@ -46,7 +46,8 @@ WITH source AS (
         ,"Date"
         ,"Monthly Quantity" AS "Forecasted Units"
         ,"Daily Quantity"
-        ,"File Name" AS "Quantity File Name"
+        ,"Quantity File Name"
+        ,"Quantity File Name Date"
         ,"First Date In Calendar Week"
         ,"Account"
         ,"Updated At"
@@ -62,7 +63,8 @@ WITH source AS (
         ,tbl2."Daily Price USD"
         ,tbl2."Currency"
         ,tbl2."Rate"
-        ,tbl2."File Name" AS "ASP File Name"
+        ,tbl2."ASP File Name"
+        ,tbl2."ASP File Name Date"
     FROM source tbl1
     LEFT JOIN {{ref('stg_nspb_forecast_asp')}} tbl2 
         ON tbl1."Date" = tbl2."Date"
@@ -71,30 +73,25 @@ WITH source AS (
         AND tbl1."Subsidiary" = tbl2."Subsidiary"
         AND tbl1."Location" = tbl2."Location"
         AND tbl1."Relationship" = tbl2."Relationship"
+    WHERE tbl2."ASP File Name Date" = (
+        SELECT MAX("ASP File Name Date")
+        FROM {{ref('stg_nspb_forecast_asp')}})
 )
 
 ,plan_name_generation AS (
     SELECT 
         tbl1.*
         ,tbl2."Fiscal Year And Month" AS "Plan Name"
-    FROM (
-        SELECT
-            *
-            ,CASE 
-                WHEN "Quantity File Name" IS NULL THEN TO_CHAR(TO_DATE(RIGHT(SUBSTRING("ASP File Name", 1, LENGTH("ASP File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD')
-                WHEN "Quantity File Name" IS NOT NULL THEN TO_CHAR(TO_DATE(RIGHT(SUBSTRING("Quantity File Name", 1, LENGTH("Quantity File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD') 
-            END AS "File Name Date"
-        FROM quantity_join
-    ) tbl1
-    LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."File Name Date" = tbl2."Date"
+    FROM quantity_join AS tbl1
+    LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Quantity File Name Date" = tbl2."Date"
 )
 
 ,ranked_data AS (
     SELECT
         *,
         DENSE_RANK() OVER (
-            PARTITION BY DATE_TRUNC('MONTH', TO_DATE("File Name Date"))
-            ORDER BY TO_DATE("File Name Date") ASC
+            PARTITION BY DATE_TRUNC('MONTH', TO_DATE("Quantity File Name Date"))
+            ORDER BY TO_DATE("Quantity File Name Date") ASC
         ) AS "Rank Within Month"
     FROM plan_name_generation
 )
@@ -109,7 +106,7 @@ WITH source AS (
 ,lag_column_generation AS (
     SELECT
         *
-        ,(DENSE_RANK() OVER (ORDER BY "File Name Date" DESC)) - 1 AS "Lag"
+        ,(DENSE_RANK() OVER (ORDER BY "Quantity File Name Date" DESC)) - 1 AS "Lag"
     FROM filtered_data
 )
 
@@ -133,5 +130,5 @@ WITH source AS (
 
 SELECT *
 FROM column_ordering
-WHERE "Forecasted Units" > 0
+WHERE "Forecasted Units" > 0 --AND "Item External ID" = '829380-0110' AND "Old Location ID" = 17
 GROUP BY ALL
