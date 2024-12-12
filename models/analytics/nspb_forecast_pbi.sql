@@ -54,7 +54,41 @@ WITH source AS (
     FROM {{ref('stg_nspb_forecast_quantity')}}
 )
 
-,quantity_join AS (
+,quantity_ranked_data AS (
+    SELECT
+        *,
+        DENSE_RANK() OVER (
+            PARTITION BY DATE_TRUNC('MONTH', TO_DATE("Quantity File Name Date"))
+            ORDER BY TO_DATE("Quantity File Name Date") ASC
+        ) AS "Rank Within Month"
+    FROM source
+)
+
+,quantity_filtered_data AS (
+    SELECT
+        *
+    FROM quantity_ranked_data
+    WHERE "Rank Within Month" = 1
+)
+
+,asp_ranked_data AS (
+    SELECT
+        *,
+        DENSE_RANK() OVER (
+            PARTITION BY DATE_TRUNC('MONTH', TO_DATE("ASP File Name Date"))
+            ORDER BY TO_DATE("ASP File Name Date") ASC
+        ) AS "Rank Within Month"
+    FROM {{ref('stg_nspb_forecast_asp')}}
+)
+
+,asp_filtered_data AS (
+    SELECT
+        *
+    FROM asp_ranked_data
+    WHERE "Rank Within Month" = 1
+)
+
+,asp_join AS (
     SELECT 
         tbl1.*
         ,tbl2."Monthly Price"
@@ -65,49 +99,29 @@ WITH source AS (
         ,tbl2."Rate"
         ,tbl2."ASP File Name"
         ,tbl2."ASP File Name Date"
-    FROM source tbl1
-    LEFT JOIN {{ref('stg_nspb_forecast_asp')}} tbl2 
+    FROM quantity_filtered_data tbl1
+    LEFT JOIN asp_filtered_data tbl2 
         ON tbl1."Date" = tbl2."Date"
-        --AND tbl1."Class" = tbl2."Class"
         AND tbl1."Item" = tbl2."Item"
         AND tbl1."Subsidiary" = tbl2."Subsidiary"
         AND tbl1."Location" = tbl2."Location"
         AND tbl1."Relationship" = tbl2."Relationship"
-    WHERE tbl2."ASP File Name Date" = (
-        SELECT MAX("ASP File Name Date")
-        FROM {{ref('stg_nspb_forecast_asp')}})
+        AND DATE_TRUNC(MONTH, tbl1."Quantity File Name Date") = DATE_TRUNC(MONTH, tbl2."ASP File Name Date")
 )
 
 ,plan_name_generation AS (
     SELECT 
         tbl1.*
         ,tbl2."Fiscal Year And Month" AS "Plan Name"
-    FROM quantity_join AS tbl1
+    FROM asp_join AS tbl1
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Quantity File Name Date" = tbl2."Date"
-)
-
-,ranked_data AS (
-    SELECT
-        *,
-        DENSE_RANK() OVER (
-            PARTITION BY DATE_TRUNC('MONTH', TO_DATE("Quantity File Name Date"))
-            ORDER BY TO_DATE("Quantity File Name Date") ASC
-        ) AS "Rank Within Month"
-    FROM plan_name_generation
-)
-
-,filtered_data AS (
-    SELECT
-        *
-    FROM ranked_data
-    WHERE "Rank Within Month" = 1
 )
 
 ,lag_column_generation AS (
     SELECT
         *
         ,(DENSE_RANK() OVER (ORDER BY "Quantity File Name Date" DESC)) - 1 AS "Lag"
-    FROM filtered_data
+    FROM plan_name_generation
 )
 
 ,column_ordering AS (
