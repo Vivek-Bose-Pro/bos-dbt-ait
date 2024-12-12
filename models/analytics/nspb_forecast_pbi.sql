@@ -15,17 +15,9 @@
 -- Pull source data and complete additional transformation steps
 WITH source AS (
     SELECT
-        "Class"
-        ,"Class ID"
-        ,"Class Name"
-        ,"Subsidiary"
-        ,"Subsidiary ID" AS "Old Subsidiary ID"
-        ,"Location"
-        ,"Location ID" AS "Old Location ID"
 
-
-        -- Specific remapping needs for this export
-        ,CASE
+        -- Specific remapping needed for this export
+        CASE
             WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' AND "Relationship ID" = '364' THEN '4'
             ELSE "Subsidiary ID"
         END AS "NetSuite Subsidiary Internal ID"
@@ -33,16 +25,6 @@ WITH source AS (
             WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' AND "Relationship ID" = '364' THEN '16'
             ELSE "Location ID"
         END AS "NetSuite Location Internal ID"
-
-
-        ,"Department"
-        ,"Tracker"
-        ,"Item"
-        ,"Item Internal ID" AS "Item ID"
-        ,"Item External ID"
-        ,1 AS "NetSuite Unit of Measure Internal ID"
-        ,"First Date In Calendar Week" AS "Week Start Date"
-
 
         -- Fastest way I could figure out to convert from a date to a full day name
         ,CASE 
@@ -55,7 +37,20 @@ WITH source AS (
             WHEN DAYNAME(TO_DATE("Date")) = 'Sun' THEN 'Sunday'
         END AS "Day Of The Week"
 
-
+        ,"Class"
+        ,"Class ID"
+        ,"Class Name"
+        ,"Subsidiary"
+        ,"Subsidiary ID" AS "Old Subsidiary ID"
+        ,"Location"
+        ,"Location ID" AS "Old Location ID"
+        ,"Department"
+        ,"Tracker"
+        ,"Item"
+        ,"Item Internal ID" AS "Item ID"
+        ,"Item External ID"
+        ,1 AS "NetSuite Unit of Measure Internal ID"
+        ,"First Date In Calendar Week" AS "Week Start Date"
         ,"Relationship"
         ,"Relationship ID" AS "Planning Region ID"
         ,"Version"
@@ -67,6 +62,7 @@ WITH source AS (
         ,"First Date In Fiscal Month" AS "First Date in Fiscal Month"
         ,"Days In Fiscal Month"
         ,"Date"
+        ,"Plan Name"
         ,"Monthly Quantity" AS "Forecasted Units"
         ,"Daily Quantity"
         ,"Quantity File Name"
@@ -145,25 +141,16 @@ WITH source AS (
         AND DATE_TRUNC(MONTH, tbl1."Quantity File Name Date") = DATE_TRUNC(MONTH, tbl2."ASP File Name Date")
 )
 
--- Generates a plan named, based on the given requirements, from the fiscal calendar model
-,plan_name_generation AS (
-    SELECT 
-        tbl1.*
-        ,tbl2."Fiscal Year And Month" AS "Plan Name"
-    FROM quantity_asp_join AS tbl1
-    LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Quantity File Name Date" = tbl2."Date"
-)
-
 -- Generates a column called "Lag" which indicates freshness of the data (indexed at 0).
 -- Since this model contains historic data snapshots, "Lag" is a critical column
 ,lag_column_generation AS (
     SELECT
         *
         ,(DENSE_RANK() OVER (ORDER BY "Quantity File Name Date" DESC)) - 1 AS "Lag"
-    FROM plan_name_generation
+    FROM quantity_asp_join
 )
 
--- Eliminate column bloat, order column for the final output, and complete some additional
+-- Eliminate column bloat, order columns for the final output, and complete some additional
 -- minor transformations
 ,column_ordering AS (
     SELECT

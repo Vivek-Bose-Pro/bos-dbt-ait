@@ -1,5 +1,18 @@
+/* ------------------------------------------------
+---
+--- Name: Hunter Reilly
+--- Date: 2024-12-11
+--- Description: This model takes the raw NSPB
+--- ASP forecast data and converts it into a 
+--- usable and digestable format.
+---
+------------------------------------------------ */
+
+
 {{config(schema='STAGING',enabled=true)}}
 
+
+-- Prep RAW data for unpivoting, clean up column names, do basic transformations and filtering
 WITH source AS (
     SELECT
         "CLASS" AS "Class"
@@ -34,25 +47,34 @@ WITH source AS (
         ,"TP10" AS "TP10"
         ,"TP11" AS "TP11"
         ,"TP12" AS "TP12"
-        ,(COALESCE("TP1", 0) + 
-            COALESCE("TP2", 0) + 
-            COALESCE("TP3", 0) + 
-            COALESCE("TP4", 0) + 
-            COALESCE("TP5", 0) + 
-            COALESCE("TP6", 0) + 
-            COALESCE("TP7", 0) + 
-            COALESCE("TP8", 0) + 
-            COALESCE("TP9", 0) + 
-            COALESCE("TP10", 0) + 
-            COALESCE("TP11", 0) + 
-            COALESCE("TP12", 0)) AS "Time Period Sum"
+
+        -- We want to ignore rows in the raw data that sum up to 0
+        ,(
+              COALESCE("TP1", 0)
+            + COALESCE("TP2", 0)
+            + COALESCE("TP3", 0)
+            + COALESCE("TP4", 0)
+            + COALESCE("TP5", 0)
+            + COALESCE("TP6", 0)
+            + COALESCE("TP7", 0)
+            + COALESCE("TP8", 0)
+            + COALESCE("TP9", 0)
+            + COALESCE("TP10", 0)
+            + COALESCE("TP11", 0)
+            + COALESCE("TP12", 0)
+        ) AS "Time Period Sum"
+
         ,"FILENAME" AS "File Name"
         ,"UPDATEDAT" AS "Updated At"
     FROM BOS_DB.RAW.BOS_NSPB_FORECAST
+
+    -- Because the BOS_NSPB_FORECAST table contains both the quantity and ASP data, we need to 
+    -- filter down to only the ASP data. We also want to ignore files with 'Consolidated'
+    -- anywhere in the name. And lastly, if the "Time Period Sum" equals zero, we ignore the row
     WHERE "Account" = 'SalesPriceInput' AND "Time Period Sum" <> 0 AND "File Name" NOT LIKE '%Consolidated%'
 )
 
-
+-- Unpivot the data
 ,table_unpivot AS (
     SELECT 
         "Class"
@@ -83,7 +105,7 @@ WITH source AS (
     )
 )
 
-
+-- Join the fiscal calendar and add relevant columns
 ,fiscal_calendar_join AS (
     SELECT 
         tbl1.*
@@ -103,7 +125,7 @@ WITH source AS (
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Fiscal Year" = tbl2."Fiscal Year" AND tbl1."Fiscal Month (Number)" = tbl2."Fiscal Month (Number)"
 )
 
-
+-- Derive Bose current fiscal year from CURRENT_DATE
 ,current_fiscal_year AS (
     SELECT 
         CASE 
@@ -112,7 +134,7 @@ WITH source AS (
         END AS "Current Fiscal Year"
 )
 
-
+-- Calculate daily price, and null the denominator if 0
 ,daily_price_calculation AS (
     SELECT 
         *
@@ -120,7 +142,7 @@ WITH source AS (
     FROM fiscal_calendar_join
 )
 
-
+-- Join dimensional items table for item meta data
 ,class_join AS (
     SELECT
         tbl1.*
@@ -132,7 +154,7 @@ WITH source AS (
     LEFT JOIN {{ref('sum_dim_items')}} tbl2 ON tbl1."Item ID" = tbl2."Item"
 )
 
-
+-- Join the current fiscal year in order to properly join the exchange rates table and relevant columns
 ,exchange_rate_join AS (
     SELECT 
         tbl1.*
@@ -143,7 +165,7 @@ WITH source AS (
     LEFT JOIN {{ref('exchange_rates')}} tbl3 ON tbl2."Current Fiscal Year" = tbl3."Fiscal Year" AND tbl1."Currency" = tbl3."Currency"
 )
 
-
+-- Convert currency based on prices and exchange rates
 ,currency_conversion AS (
     SELECT 
         *
@@ -152,7 +174,7 @@ WITH source AS (
     FROM exchange_rate_join
 )
 
-
+-- Order columns and create "ASP File Name Date" column
 ,column_ordering AS (
     SELECT
         "Class"
@@ -196,10 +218,6 @@ WITH source AS (
     FROM currency_conversion
 )
 
-
+-- Final result set
 SELECT *
 FROM column_ordering
---WHERE "Fiscal Year" = 'FY27'
---WHERE "Currency" <> 'USD'
---WHERE "Class ID" = 235 --INSTALLED per ns_ad_dim_classification
---WHERE "Class ID" = 236 --PORTABLE per ns_ad_dim_classification
