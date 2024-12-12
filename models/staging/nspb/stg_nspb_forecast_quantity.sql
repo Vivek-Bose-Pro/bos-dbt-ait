@@ -1,5 +1,18 @@
+/* ------------------------------------------------
+---
+--- Name: Hunter Reilly
+--- Date: 2024-12-11
+--- Description: This model takes the raw NSPB
+--- quantity forecast data and converts it into a 
+--- usable and digestable format.
+---
+------------------------------------------------ */
+
+
 {{config(schema='STAGING',enabled=true)}}
 
+
+-- Prep RAW data for unpivoting, clean up column names, do basic transformations and filtering
 WITH source AS (
     SELECT
         "CLASS" AS "Class"
@@ -31,25 +44,34 @@ WITH source AS (
         ,"TP10" AS "TP10"
         ,"TP11" AS "TP11"
         ,"TP12" AS "TP12"
-        ,(COALESCE("TP1", 0) + 
-            COALESCE("TP2", 0) + 
-            COALESCE("TP3", 0) + 
-            COALESCE("TP4", 0) + 
-            COALESCE("TP5", 0) + 
-            COALESCE("TP6", 0) + 
-            COALESCE("TP7", 0) + 
-            COALESCE("TP8", 0) + 
-            COALESCE("TP9", 0) + 
-            COALESCE("TP10", 0) + 
-            COALESCE("TP11", 0) + 
-            COALESCE("TP12", 0)) AS "Time Period Sum"
+
+        -- We want to ignore rows in the raw data that sum up to 0
+        ,(
+              COALESCE("TP1", 0)
+            + COALESCE("TP2", 0)
+            + COALESCE("TP3", 0)
+            + COALESCE("TP4", 0)
+            + COALESCE("TP5", 0)
+            + COALESCE("TP6", 0)
+            + COALESCE("TP7", 0)
+            + COALESCE("TP8", 0)
+            + COALESCE("TP9", 0)
+            + COALESCE("TP10", 0)
+            + COALESCE("TP11", 0)
+            + COALESCE("TP12", 0)
+        ) AS "Time Period Sum"
+
         ,"FILENAME" AS "File Name"
         ,"UPDATEDAT" AS "Updated At"
     FROM BOS_DB.RAW.BOS_NSPB_FORECAST
+
+    -- Because the BOS_NSPB_FORECAST table contains both the quantity and ASP data, we need to 
+    -- filter down to only the quantity data. We also want to ignore files with 'Consolidated'
+    -- anywhere in the name. And lastly, if the "Time Period Sum" equals zero, we ignore the row
     WHERE "Account" <> 'SalesPriceInput' AND "Time Period Sum" <> 0 AND "File Name" NOT LIKE '%Consolidated%'
 )
 
-
+-- Unpivot the data
 ,table_unpivot AS (
     SELECT 
         "Class"
@@ -78,10 +100,9 @@ WITH source AS (
     UNPIVOT (
         "Monthly Quantity" FOR "Month" IN ("TP1", "TP2", "TP3", "TP4", "TP5", "TP6", "TP7", "TP8", "TP9", "TP10", "TP11", "TP12")
     )
-    --WHERE "Month" = 'TP2' AND "Item" = 'I_812862-3110' AND "Location" = 'LOC_21' AND "Subsidiary" = 'SUB_12'
 )
 
-
+-- Join the fiscal calendar and add relevant columns
 ,fiscal_calendar_join AS (
     SELECT 
         tbl1.*
@@ -101,7 +122,7 @@ WITH source AS (
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Fiscal Year" = tbl2."Fiscal Year" AND tbl1."Fiscal Month (Number)" = tbl2."Fiscal Month (Number)"
 )
 
-
+-- Derive Bose current fiscal year from CURRENT_DATE
 ,current_fiscal_year AS (
     SELECT 
         CASE 
@@ -110,7 +131,7 @@ WITH source AS (
         END AS "Current Fiscal Year"
 )
 
-
+-- Calculate daily quantit, and null the denominator if 0
 ,daily_quantity_calculation AS (
     SELECT 
         *
@@ -118,20 +139,19 @@ WITH source AS (
     FROM fiscal_calendar_join
 )
 
-
-,class_join_and_row_numbering AS (
+-- Join dimensional items table for item meta data
+,class_join AS (
     SELECT
         tbl1.*
         ,tbl2."Product Market" AS "Class Name"
         ,tbl2."ID" AS "Item Internal ID"
         ,tbl2."Dimension Unit ID"
         ,tbl2."Weight Unit ID"
-        --,ROW_NUMBER() OVER (PARTITION BY tbl1."Location", tbl1."Subsidiary", tbl1."Date", tbl1."Item" ORDER BY tbl1."Updated At" DESC) AS "Row Number"
     FROM daily_quantity_calculation tbl1
     LEFT JOIN {{ref('sum_dim_items')}} tbl2 ON tbl1."Item ID" = tbl2."Item"
 )
 
-
+-- Generate the plan name from the date contained in the file name + the fiscal calendar
 ,plan_name_generation AS (
     SELECT 
         tbl1.*
@@ -142,12 +162,12 @@ WITH source AS (
             ,CASE 
                 WHEN "File Name" IS NOT NULL THEN TO_DATE(TO_CHAR(TO_DATE(RIGHT(SUBSTRING("File Name", 1, LENGTH("File Name") - 4), 8),'YYYYMMDD'),'YYYY-MM-DD'))
             END AS "Quantity File Name Date"
-        FROM class_join_and_row_numbering
+        FROM class_join
     ) tbl1
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Quantity File Name Date" = tbl2."Date"
 )
 
-
+-- Create file order by executing DENSE_RANK() over the file name date, in order to get the freshest data
 ,file_order_column_generation AS (
     SELECT
         *
@@ -155,7 +175,7 @@ WITH source AS (
     FROM plan_name_generation
 )
 
-
+-- Basic column ordering and final transformations
 ,column_ordering AS (
     SELECT
         "Class"
@@ -183,6 +203,7 @@ WITH source AS (
         ,"Fiscal Year And Period (Number)"
         ,"Days In Fiscal Month"
         ,"Date"
+        ,"Plan Name"
         ,"First Date In Calendar Week"
         ,"First Date In Fiscal Month"
         ,"Monthly Quantity"
@@ -195,10 +216,6 @@ WITH source AS (
     FROM file_order_column_generation
 )
 
-
+-- Final result set
 SELECT *
 FROM column_ordering
---column_ordering--AND "Item Internal ID" = '504'
---ORDER BY "Item Internal ID" ASC
---WHERE "Class ID" = 235 --INSTALLED per ns_ad_dim_classification 
---WHERE "Class ID" = 236 --PORTABLE per ns_ad_dim_classification
