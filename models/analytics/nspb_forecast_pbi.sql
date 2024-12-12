@@ -1,5 +1,18 @@
+/* ------------------------------------------------
+---
+--- Name: Hunter Reilly
+--- Date: 2024-12-11
+--- Description: This model combines both the ASP
+--- and Quantity NSPB Forecast data into a  
+--- PBI-ready export.
+---
+------------------------------------------------ */
+
+
 {{config(enabled=true)}}
 
+
+-- Pull source data and complete additional transformation steps
 WITH source AS (
     SELECT
         "Class"
@@ -7,16 +20,21 @@ WITH source AS (
         ,"Class Name"
         ,"Subsidiary"
         ,"Subsidiary ID" AS "Old Subsidiary ID"
+        ,"Location"
+        ,"Location ID" AS "Old Location ID"
+
+
+        -- Specific remapping needs for this export
         ,CASE
             WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' AND "Relationship ID" = '364' THEN '4'
             ELSE "Subsidiary ID"
         END AS "NetSuite Subsidiary Internal ID"
-        ,"Location"
-        ,"Location ID" AS "Old Location ID"
         ,CASE
             WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' AND "Relationship ID" = '364' THEN '16'
             ELSE "Location ID"
         END AS "NetSuite Location Internal ID"
+
+
         ,"Department"
         ,"Tracker"
         ,"Item"
@@ -24,6 +42,9 @@ WITH source AS (
         ,"Item External ID"
         ,1 AS "NetSuite Unit of Measure Internal ID"
         ,"First Date In Calendar Week" AS "Week Start Date"
+
+
+        -- Fastest way I could figure out to convert from a date to a full day name
         ,CASE 
             WHEN DAYNAME(TO_DATE("Date")) = 'Mon' THEN 'Monday'
             WHEN DAYNAME(TO_DATE("Date")) = 'Tue' THEN 'Tuesday'
@@ -33,6 +54,8 @@ WITH source AS (
             WHEN DAYNAME(TO_DATE("Date")) = 'Sat' THEN 'Saturday'
             WHEN DAYNAME(TO_DATE("Date")) = 'Sun' THEN 'Sunday'
         END AS "Day Of The Week"
+
+
         ,"Relationship"
         ,"Relationship ID" AS "Planning Region ID"
         ,"Version"
@@ -54,41 +77,54 @@ WITH source AS (
     FROM {{ref('stg_nspb_forecast_quantity')}}
 )
 
+-- Quantity data is often updated more than once a month, but the only data we care
+-- about is the first file uploaded each month. This CTE and the one below it takes
+-- the quantity data and filters it to the first file in each month
 ,quantity_ranked_data AS (
     SELECT
-        *,
-        DENSE_RANK() OVER (
+        *
+        -- This looks kind of gnarly, but it's partitioning the data into month-sized
+        -- chunks based on the truncated "Quantity File Name Date" column. It then 
+        -- applies a dense rank function over these new partitions, which are ordered by
+        -- the non-truncated "Quantity File Name Date" column, in ascending order. This
+        -- means that the values with the lowest ranking (1) will be the earliest data
+        -- for a given month
+        ,DENSE_RANK() OVER (
             PARTITION BY DATE_TRUNC('MONTH', TO_DATE("Quantity File Name Date"))
             ORDER BY TO_DATE("Quantity File Name Date") ASC
         ) AS "Rank Within Month"
     FROM source
 )
 
+-- Filter to the lowest ranked data
 ,quantity_filtered_data AS (
-    SELECT
-        *
+    SELECT *
     FROM quantity_ranked_data
     WHERE "Rank Within Month" = 1
 )
 
+-- Exact same logic as above, just applied to the ASP data
 ,asp_ranked_data AS (
     SELECT
-        *,
-        DENSE_RANK() OVER (
+        *
+        ,DENSE_RANK() OVER (
             PARTITION BY DATE_TRUNC('MONTH', TO_DATE("ASP File Name Date"))
             ORDER BY TO_DATE("ASP File Name Date") ASC
         ) AS "Rank Within Month"
     FROM {{ref('stg_nspb_forecast_asp')}}
 )
 
+-- Filter to the lowest ranked data
 ,asp_filtered_data AS (
-    SELECT
-        *
+    SELECT *
     FROM asp_ranked_data
     WHERE "Rank Within Month" = 1
 )
 
-,asp_join AS (
+-- Where I join the Quantity and ASP data together. This is a messy join, no
+-- matter how you do it, as there is no primary/foreign key relationship
+-- between these files
+,quantity_asp_join AS (
     SELECT 
         tbl1.*
         ,tbl2."Monthly Price"
@@ -109,14 +145,17 @@ WITH source AS (
         AND DATE_TRUNC(MONTH, tbl1."Quantity File Name Date") = DATE_TRUNC(MONTH, tbl2."ASP File Name Date")
 )
 
+-- Generates a plan named, based on the given requirements, from the fiscal calendar model
 ,plan_name_generation AS (
     SELECT 
         tbl1.*
         ,tbl2."Fiscal Year And Month" AS "Plan Name"
-    FROM asp_join AS tbl1
+    FROM quantity_asp_join AS tbl1
     LEFT JOIN {{ref('fiscal_calendar')}} tbl2 ON tbl1."Quantity File Name Date" = tbl2."Date"
 )
 
+-- Generates a column called "Lag" which indicates freshness of the data (indexed at 0).
+-- Since this model contains historic data snapshots, "Lag" is a critical column
 ,lag_column_generation AS (
     SELECT
         *
@@ -124,15 +163,14 @@ WITH source AS (
     FROM plan_name_generation
 )
 
+-- Eliminate column bloat, order column for the final output, and complete some additional
+-- minor transformations
 ,column_ordering AS (
     SELECT
         "Plan Name"
         ,"NetSuite Subsidiary Internal ID" AS "Subsidiary ID"
         ,"Planning Region ID"
         ,"NetSuite Location Internal ID" AS "Location ID"
-        --,"Item External ID"
-        --,"Class ID"
-        --,"Fiscal Year"
         ,"Item ID"
         ,"First Date in Fiscal Month"
         ,"Fiscal Year and Period"
@@ -142,7 +180,8 @@ WITH source AS (
     FROM lag_column_generation
 )
 
+-- Final output where we actually have forecasted units, with a GROUP BY ALL, just to be safe :)
 SELECT *
 FROM column_ordering
-WHERE "Forecasted Units" > 0 --AND "Item External ID" = '829380-0110' AND "Old Location ID" = 17
+WHERE "Forecasted Units" > 0
 GROUP BY ALL
