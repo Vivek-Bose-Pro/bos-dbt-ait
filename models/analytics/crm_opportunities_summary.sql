@@ -51,7 +51,7 @@ WITH LineTotals AS (
             WHEN TRUE THEN 'Yes'
             ELSE 'No'
         END AS "System Calculated Revenue"
-        ,Opportunities."Probability"  AS "Probability"   -- will be replaced with Probability (%)
+        ,Opportunities."Probability Percentage"  AS "Probability"   -- will be replaced with Probability (%) -- NOTE: This is done
         ,CASE Opportunities."Project Registration"
             WHEN TRUE THEN 'Yes'
             ELSE 'No'
