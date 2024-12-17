@@ -1,8 +1,10 @@
 {{config(enabled=true)}}
 
 WITH source AS (
-    SELECT *
-    FROM {{ref('stg_crm_contacts')}}
+    SELECT tbl1.*
+    FROM {{ref('stg_crm_contacts')}} tbl1
+    LEFT JOIN {{ref('crm_audits')}} tbl2 ON tbl1."Contact" = tbl2."Record GUID"
+    WHERE tbl2."Operation" != 'Delete'
 )
 
 SELECT *

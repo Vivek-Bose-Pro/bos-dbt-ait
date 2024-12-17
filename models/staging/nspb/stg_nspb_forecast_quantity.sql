@@ -66,8 +66,9 @@ WITH source AS (
     FROM BOS_DB.RAW.BOS_NSPB_FORECAST
 
     -- Because the BOS_NSPB_FORECAST table contains both the quantity and ASP data, we need to 
-    -- filter down to only the quantity data. We also want to ignore files with 'Consolidated'
-    -- anywhere in the name. And lastly, if the "Time Period Sum" equals zero, we ignore the row
+    -- filter down to only the quantity data (does not equal 'SalesPriceInput'). We also want to 
+    -- ignore files with 'Consolidated' anywhere in the name. And lastly, if the "Time Period Sum" 
+    -- equals zero, we ignore the row
     WHERE "Account" <> 'SalesPriceInput' AND "Time Period Sum" <> 0 AND "File Name" NOT LIKE '%Consolidated%'
 )
 

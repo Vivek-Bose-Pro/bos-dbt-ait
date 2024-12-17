@@ -3,7 +3,7 @@
 WITH source AS (
     SELECT
         "Record Id" AS "Record ID"
-        ,"Record_Id" AS "Record ID 2"
+        ,"Record_Id" AS "Record GUID"
         ,"Additional Info" AS "Additional Info"
         ,"Calling User_Id" AS "Calling User ID"
         ,"Calling User_LogicalName" AS "Calling User Logical Name"
