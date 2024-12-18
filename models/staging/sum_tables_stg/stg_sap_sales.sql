@@ -11,9 +11,9 @@ WITH Sales
              Map.PLANNING_REGION_ID                                     AS "Planning Region Id",
              Map.GCS                                                    AS "Non-Pro Channel",
              Relationships.CUSTOMER_UNIQUE_ID                           AS "Customer Id",
-             -1                                                         AS "Transaction Salesperson Id",
+             'SAP.' || Sales."Employee Responsible - Key"               AS "Transaction Salesperson Id",
              -1                                                         AS "Transaction Partner Id",
-             -1                                                         AS "Transaction Owner Id",
+             'SAP.' || Sales."Employee Responsible - Key"               AS "Transaction Owner Id",
              Sales."Customer PO Number - Key"                           AS "Customer PO Number",
              CASE Sales."Canceled Billing Doc - Key"
                   WHEN 'X' THEN 'Yes'

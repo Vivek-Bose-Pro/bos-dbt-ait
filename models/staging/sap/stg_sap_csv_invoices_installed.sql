@@ -81,6 +81,12 @@ WITH source AS (
     FROM BOS_DB.SAP.SAP_INVOICES_INSTALLED_SI
 )
 
+,dupe_filter AS (
+    SELECT *
+    FROM source
+    GROUP BY ALL
+)
+
 SELECT *
-FROM source
+FROM dupe_filter
 --WHERE "Billing Date - Key" >= '2023-04-01'
