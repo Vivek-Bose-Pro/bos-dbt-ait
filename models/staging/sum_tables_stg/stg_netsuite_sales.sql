@@ -20,12 +20,12 @@ SELECT
        )                                                                   AS "Planning Region Id",
        Null                                                                AS "Non-Pro Channel",
        Transactions."Transaction Entity"::VARCHAR                          AS "Customer Id",
-       Transactions."Employee"                                             AS "Transaction Salesperson Id",
+       TO_CHAR(Transactions."Employee")                                    AS "Transaction Salesperson Id",
        Transactions."Partner"                                              AS "Transaction Partner Id",
-       Coalesce (       
+       TO_CHAR(Coalesce (       
             Transactions."Partner",     
             Transactions."Employee"     
-       )                                                                   AS "Transaction Owner Id",
+       ))                                                                  AS "Transaction Owner Id",
        Coalesce (       
             TransactionLines."Inventory Location",      
             TransactionLines."Inventory Reporting Location"     
