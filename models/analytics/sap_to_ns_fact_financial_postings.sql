@@ -17,7 +17,10 @@ WITH sap_financial_postings AS (
         tbl1.*
         ,TO_NUMERIC(tbl4."Subsidiary ID") AS "NetSuite Subsidiary ID"
         ,tbl4."Planning Region ID" AS "NetSuite Planning Region ID"
-        ,tbl5."NetSuite Account" AS "NetSuite Account ID"
+        ,CASE
+            WHEN tbl5."NetSuite Account" = -1 THEN tbl3."Level Text 10"
+            ELSE tbl5."NetSuite Account"
+        END AS "NetSuite Account ID"
         ,tbl6."NetSuite Cost Center"
         ,CASE
             WHEN tbl7."Class" IS NOT NULL THEN TO_NUMERIC(tbl7."Class")
@@ -41,7 +44,10 @@ WITH sap_financial_postings AS (
         tbl1.*
         ,TO_NUMERIC(tbl4."Subsidiary ID") AS "NetSuite Subsidiary ID"
         ,NULL AS "NetSuite Planning Region ID"
-        ,tbl5."NetSuite Account" AS "NetSuite Account ID"
+        ,CASE
+            WHEN tbl5."NetSuite Account" = -1 THEN tbl3."Level Text 10"
+            ELSE tbl5."NetSuite Account"
+        END AS "NetSuite Account ID"
         ,tbl6."NetSuite Cost Center"
         ,CASE
             WHEN tbl7."Class" IS NOT NULL THEN TO_NUMERIC(tbl7."Class")
