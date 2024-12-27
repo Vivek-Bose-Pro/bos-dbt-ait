@@ -10,7 +10,7 @@ WITH source AS (
         ,"PERMISSIONS_EDIT_OTHERS_USERS" AS "Permissions Edit Others"
         ,"PERMISSIONS_EDIT_PROJECTS_USERS" AS "Permissions Edit Projects"
         ,"PERMISSIONS_FINANCIAL_USERS" AS "Permissions Financial"
-        ,"PERMISSIONS_MANAGE_OTHERS_USERS" AS "Permissions Manage Others"
+        --,"PERMISSIONS_MANAGE_OTHERS_USERS" AS "Permissions Manage Others"
         ,"PERMISSIONS_MANAGE_PROJECTS_USERS" AS "Permissions Manage Projects"
         ,"PERMISSIONS_TYPE_USERS" AS "Permissions Type"
         ,"PERSON_ID_USERS" AS "Person ID"
