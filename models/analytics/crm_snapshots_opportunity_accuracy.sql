@@ -48,5 +48,5 @@ WITH current_fiscal_month AS (
 
 SELECT *
 FROM opportunity_accuracy_data_snapshot
---WHERE (SELECT MAX("Snapshot Date") FROM ANALYTICS.CRM_SNAPSHOTS_OPPORTUNITY_ACCURACY) != CURRENT_DATE
+WHERE (SELECT MAX("Snapshot Date") FROM ANALYTICS.CRM_SNAPSHOTS_OPPORTUNITY_ACCURACY) != CURRENT_DATE
     --AND (SELECT "Day Of Fiscal Month" FROM {{ref('fiscal_calendar')}} WHERE "Date" = CURRENT_DATE) = 2
