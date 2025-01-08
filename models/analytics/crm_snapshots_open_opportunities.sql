@@ -62,8 +62,8 @@ WITH current_fiscal_month AS (
 
 SELECT *
 FROM open_opportunities_data_snapshot
---WHERE
---    ((SELECT MAX("Snapshot Date") FROM ANALYTICS.CRM_SNAPSHOTS_OPPORTUNITY) != CURRENT_DATE)
+WHERE
+    ((SELECT MAX("Snapshot Date") FROM ANALYTICS.CRM_SNAPSHOTS_OPEN_OPPORTUNITIES) != CURRENT_DATE)
 --  AND (
 --      DAYOFWEEK(CURRENT_DATE) = 7
 --      OR CURRENT_DATE = (
