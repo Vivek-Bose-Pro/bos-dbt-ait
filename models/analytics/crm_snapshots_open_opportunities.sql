@@ -54,7 +54,7 @@ WITH current_fiscal_month AS (
     INNER JOIN {{ref('fiscal_calendar')}} AS FC
         ON FC."Date" = Opportunities."Estimated Close Date"
         AND FC."Fiscal Year (Number)" >= (SELECT * FROM current_fiscal_year)
-        AND FC."Fiscal Month Index" <= (SELECT * FROM current_fiscal_month)
+        AND FC."Fiscal Month Index" <= (SELECT * FROM max_fiscal_month)
     WHERE 
         "Status" = 'Open'
         AND Opportunities."Amount Net (TC)" <> 0
