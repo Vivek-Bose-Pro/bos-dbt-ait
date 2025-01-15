@@ -18,7 +18,7 @@ WITH sap_financial_postings AS (
         ,TO_NUMERIC(tbl4."Subsidiary ID") AS "NetSuite Subsidiary ID"
         ,tbl4."Planning Region ID" AS "NetSuite Planning Region ID"
         ,CASE
-            WHEN TO_CHAR(tbl1."GL Account") = -1 THEN TO_CHAR(tbl3."Level Text 10")
+            WHEN TO_CHAR(tbl1."GL Account") = -1 THEN TO_CHAR(tbl5."NetSuite Account")
             ELSE TO_CHAR(tbl5."NetSuite Account")
         END AS "NetSuite Account ID"
         ,tbl6."NetSuite Cost Center"
@@ -45,7 +45,7 @@ WITH sap_financial_postings AS (
         ,TO_NUMERIC(tbl4."Subsidiary ID") AS "NetSuite Subsidiary ID"
         ,NULL AS "NetSuite Planning Region ID"
         ,CASE
-            WHEN TO_CHAR(tbl1."GL Account") = -1 THEN TO_CHAR(tbl3."Level Text 10")
+            WHEN TO_CHAR(tbl1."GL Account") = -1 THEN TO_CHAR(tbl5."NetSuite Account")
             ELSE TO_CHAR(tbl5."NetSuite Account")
         END AS "NetSuite Account ID"
         ,tbl6."NetSuite Cost Center"
@@ -78,3 +78,4 @@ WITH sap_financial_postings AS (
 
 SELECT *
 FROM transaction_union
+WHERE "GL Account" = -1
