@@ -17,10 +17,7 @@ WITH sap_financial_postings AS (
         tbl1.*
         ,TO_NUMERIC(tbl4."Subsidiary ID") AS "NetSuite Subsidiary ID"
         ,tbl4."Planning Region ID" AS "NetSuite Planning Region ID"
-        ,CASE
-            WHEN TO_CHAR(tbl1."GL Account") = -1 THEN TO_CHAR(tbl3."Level Text 10")
-            ELSE TO_CHAR(tbl5."NetSuite Account")
-        END AS "NetSuite Account ID"
+        ,tbl5."NetSuite Account" AS "NetSuite Account ID"
         ,tbl6."NetSuite Cost Center"
         ,CASE
             WHEN tbl7."Class" IS NOT NULL THEN TO_NUMERIC(tbl7."Class")
@@ -31,7 +28,10 @@ WITH sap_financial_postings AS (
          AND tbl2."Reporting Division" = 'Professional Systems Division'
     LEFT JOIN {{ref('sap_dim_h_mra_pl_with_spend')}} AS tbl3 ON tbl1."Static Management Reporting Account" = tbl3."Management Reporting Account"
     LEFT JOIN {{ref('sap_to_ns_subsidiary_planning_region_mapping')}} AS tbl4 ON tbl1."Management Reporting Entity Key" = tbl4."Management Reporting Entity Key"
-    LEFT JOIN {{ref('sap_to_ns_gl_account_mapping')}} AS tbl5 ON tbl1."GL Account" = tbl5."SAP Account"
+    LEFT JOIN {{ref('sap_to_ns_gl_account_mapping')}} AS tbl5 ON (
+        (tbl1."GL Account" = -1 AND tbl3."Level Text 10" = tbl5."SAP MRA Level 10")
+        OR (tbl1."GL Account" != -1 AND tbl1."GL Account" = tbl5."SAP Account")
+    )
     LEFT JOIN {{ref('sap_to_ns_department_mapping')}} AS tbl6 ON tbl1."Cost Center" = tbl6."SAP Cost Center"
     LEFT JOIN {{ref('ns_ad_dim_item')}} AS tbl7 ON tbl1."Material Trimmed" = tbl7."Item ID"
     LEFT JOIN {{ref('stg_sap_to_ns_profit_center_gap')}} AS tbl8 ON tbl1."Profit Center" = tbl8."SAP Profit Center"
@@ -44,10 +44,7 @@ WITH sap_financial_postings AS (
         tbl1.*
         ,TO_NUMERIC(tbl4."Subsidiary ID") AS "NetSuite Subsidiary ID"
         ,NULL AS "NetSuite Planning Region ID"
-        ,CASE
-            WHEN TO_CHAR(tbl1."GL Account") = -1 THEN TO_CHAR(tbl3."Level Text 10")
-            ELSE TO_CHAR(tbl5."NetSuite Account")
-        END AS "NetSuite Account ID"
+        ,tbl5."NetSuite Account" AS "NetSuite Account ID"
         ,tbl6."NetSuite Cost Center"
         ,CASE
             WHEN tbl7."Class" IS NOT NULL THEN TO_NUMERIC(tbl7."Class")
@@ -58,7 +55,10 @@ WITH sap_financial_postings AS (
          AND tbl2."Reporting Division" = 'Professional Systems Division'
     LEFT JOIN {{ref('sap_dim_h_mra_pl_with_spend')}} AS tbl3 ON tbl1."Static Management Reporting Account" = tbl3."Management Reporting Account"
     LEFT JOIN {{ref('sap_to_ns_subsidiary_mapping')}} AS tbl4 ON tbl1."Management Reporting Entity Key" = tbl4."Management Reporting Entity Key"
-    LEFT JOIN {{ref('sap_to_ns_gl_account_mapping')}} AS tbl5 ON tbl1."GL Account" = tbl5."SAP Account"
+    LEFT JOIN {{ref('sap_to_ns_gl_account_mapping')}} AS tbl5 ON (
+        (tbl1."GL Account" = -1 AND tbl3."Level Text 10" = tbl5."SAP MRA Level 10")
+        OR (tbl1."GL Account" != -1 AND tbl1."GL Account" = tbl5."SAP Account")
+    )
     LEFT JOIN {{ref('sap_to_ns_department_mapping')}} AS tbl6 ON tbl1."Cost Center" = tbl6."SAP Cost Center"
     LEFT JOIN {{ref('ns_ad_dim_item')}} AS tbl7 ON tbl1."Material Trimmed" = tbl7."Item ID"
     LEFT JOIN {{ref('stg_sap_to_ns_profit_center_gap')}} AS tbl8 ON tbl1."Profit Center" = tbl8."SAP Profit Center"
@@ -78,3 +78,4 @@ WITH sap_financial_postings AS (
 
 SELECT *
 FROM transaction_union
+WHERE "GL Account" = -1
