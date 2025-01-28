@@ -78,4 +78,3 @@ WITH sap_financial_postings AS (
 
 SELECT *
 FROM transaction_union
-WHERE "GL Account" = -1
