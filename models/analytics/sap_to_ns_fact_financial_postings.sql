@@ -62,7 +62,7 @@ WITH sap_financial_postings AS (
     LEFT JOIN {{ref('sap_to_ns_department_mapping')}} AS tbl6 ON tbl1."Cost Center" = tbl6."SAP Cost Center"
     LEFT JOIN {{ref('ns_ad_dim_item')}} AS tbl7 ON tbl1."Material Trimmed" = tbl7."Item ID"
     LEFT JOIN {{ref('stg_sap_to_ns_profit_center_gap')}} AS tbl8 ON tbl1."Profit Center" = tbl8."SAP Profit Center"
-    WHERE tbl3."Level Text 5" != 'Actual Gross Margin'
+    WHERE tbl3."Level Text 5" != 'Actual Gross Margin' OR tbl3."Level Text 5" IS NULL
     GROUP BY ALL
 )
 
