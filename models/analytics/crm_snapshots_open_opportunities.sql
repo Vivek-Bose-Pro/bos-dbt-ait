@@ -62,12 +62,13 @@ WITH current_fiscal_month AS (
 
 SELECT *
 FROM open_opportunities_data_snapshot
-WHERE
-    ((SELECT MAX("Snapshot Date") FROM ANALYTICS.CRM_SNAPSHOTS_OPEN_OPPORTUNITIES) != CURRENT_DATE)
-    AND (
-        DAYOFWEEK(CURRENT_DATE) = 7
-        OR CURRENT_DATE = (
-            SELECT "Last Date In Fiscal Month"
-            FROM {{ref('fiscal_calendar')}}
-            WHERE "Date" = CURRENT_DATE)
-    )
+--WHERE
+--    (
+--        (SELECT MAX("Snapshot Date") FROM ANALYTICS.CRM_SNAPSHOTS_OPEN_OPPORTUNITIES) != CURRENT_DATE)
+--    AND (
+--        DAYOFWEEK(CURRENT_DATE) = 4--7
+--        OR CURRENT_DATE = (
+--            SELECT "Last Date In Fiscal Month"
+--            FROM {{ref('fiscal_calendar')}}
+--            WHERE "Date" = CURRENT_DATE)
+--    )
