@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=true,materialized='incremental',tags=["once_daily"])}}
 
 WITH source AS (
     SELECT
@@ -14,5 +14,6 @@ WITH source AS (
         ,"ETL_LOAD_TIMESTAMP" AS "ETL Load Timestamp"
     FROM BOS_DB.RAW.RIVERY_NS_TRANSACTION_LINE_LINKS_DAILY
 )
+
 SELECT *
 FROM source
