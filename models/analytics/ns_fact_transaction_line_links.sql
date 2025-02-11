@@ -48,5 +48,5 @@ WITH source_dedupe AS (
     WHERE "Next Doc Row Number" = 1
 )
 
-SELECT *
+SELECT * EXCLUDE ("Previous Doc Row Number", "Next Doc Row Number")
 FROM next_data_filtering
