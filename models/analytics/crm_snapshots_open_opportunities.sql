@@ -1,4 +1,4 @@
-{{config(materialized='incremental',enabled=true)}}
+{{config(materialized='incremental',enabled=true,tags=["once_daily"])}}
 
 WITH current_fiscal_month AS (
     SELECT "Fiscal Month Index"
@@ -62,13 +62,9 @@ WITH current_fiscal_month AS (
 
 SELECT *
 FROM open_opportunities_data_snapshot
-WHERE
-    (
-        (SELECT MAX("Snapshot Date") FROM ANALYTICS.CRM_SNAPSHOTS_OPEN_OPPORTUNITIES) != CURRENT_DATE)
-    AND (
-        DAYOFWEEK(CURRENT_DATE) = 7
-        OR CURRENT_DATE = (
+WHERE        
+    DAYOFWEEK(CURRENT_DATE) = 7
+    OR CURRENT_DATE = (
             SELECT "Last Date In Fiscal Month"
             FROM {{ref('fiscal_calendar')}}
             WHERE "Date" = CURRENT_DATE)
-    )
