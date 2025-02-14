@@ -16,6 +16,16 @@ WITH source_dedupe AS (
     GROUP BY ALL
 )
 
+,historic_data_union AS (
+    SELECT *
+    FROM source_dedupe
+
+    UNION ALL
+
+    SELECT *
+    FROM {{ref('stg_ns_csv_transaction_links_historical')}}
+)
+
 ,prev_data_ranking AS (
     SELECT 
         *
@@ -23,7 +33,7 @@ WITH source_dedupe AS (
             PARTITION BY "Previous Document" 
             ORDER BY "ETL Load Timestamp" DESC
         ) AS "Previous Doc Row Number"
-    FROM source_dedupe
+    FROM historic_data_union
 )
 
 ,prev_data_filtering AS (
