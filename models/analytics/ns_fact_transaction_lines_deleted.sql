@@ -11,6 +11,16 @@ WITH source_dedupe AS (
     GROUP BY ALL
 )
 
+,historic_data_union AS (
+    SELECT *
+    FROM source_dedupe
+
+    UNION ALL
+
+    SELECT *
+    FROM {{ref('stg_ns_csv_transaction_row_counts')}}
+)
+
 ,transaction_deduping AS (
     SELECT 
         *
@@ -21,6 +31,6 @@ WITH source_dedupe AS (
     FROM source_dedupe
 )
 
-SELECT *
+SELECT * EXCLUDE ("Transaction ID Row Number")
 FROM transaction_deduping
 WHERE "Transaction ID Row Number" = 1
