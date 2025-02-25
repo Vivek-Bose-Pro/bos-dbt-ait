@@ -11,6 +11,7 @@ WITH source AS (
         ,"PREVIOUSDOC" AS "Previous Document"
         ,"PREVIOUSLINE" AS "Previous Line"
         ,"PREVIOUSTYPE" AS "Previous Type"
+        ,"CHANGEDTRANSACTION" AS "Changed Transaction"
         ,"ETL_LOAD_TIMESTAMP" AS "ETL Load Timestamp"
     FROM BOS_DB.RAW.RIVERY_NS_TRANSACTION_LINE_LINKS_DAILY
 )
