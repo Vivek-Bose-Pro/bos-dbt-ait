@@ -130,8 +130,15 @@ dupe_filter AS (
         FROM group_by
     ) AS tbl
     WHERE "Line Sequence Number Count" = 1
+),
+
+deleted_transaction_line_filtering AS (
+    SELECT *
+    FROM dupe_filter tbl1
+    LEFT JOIN {{ref('ns_fact_transaction_lines_deleted')}} tbl2 ON tbl1."Transaction" = tbl2."Transaction ID"
+    WHERE "Line Sequence Number" <= "Max Line Sequence Number" OR "Max Line Sequence Number" IS NULL
 )
 
 SELECT *
-FROM dupe_filter
+FROM deleted_transaction_line_filtering
 ORDER BY "Transaction","Line Sequence Number"

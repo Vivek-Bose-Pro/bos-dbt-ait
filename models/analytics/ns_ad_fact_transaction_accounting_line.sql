@@ -30,10 +30,17 @@ WITH source AS (
         ,a."Transaction Accounting Line PreCog Key"
         ,a."Transaction Line"
     FROM {{ ref('stg_ns_ad_transaction_accounting_line') }} a
-        LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t 
-        ON a."Transaction" = t."Precog Delta Key Transaction"
+    LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t ON a."Transaction" = t."Precog Delta Key Transaction"
+    GROUP BY ALL
+)
+
+,deleted_transaction_line_filtering AS (
+    SELECT *
+    FROM source tbl1
+    LEFT JOIN {{ref('ns_fact_transaction_lines_deleted')}} tbl2 ON tbl1."Transaction" = tbl2."Transaction ID"
+    WHERE "Transaction Line" <= "Max Line Sequence Number" OR "Max Line Sequence Number" IS NULL
 )
 
 SELECT *
-FROM source
-GROUP BY ALL
+FROM deleted_transaction_line_filtering
+ORDER BY "Transaction", "Transaction Line" ASC
