@@ -35,10 +35,11 @@ WITH source AS (
 )
 
 ,deleted_transaction_line_filtering AS (
-    SELECT *
+    SELECT tbl1.*
     FROM source tbl1
     LEFT JOIN {{ref('ns_fact_transaction_lines_deleted')}} tbl2 ON tbl1."Transaction" = tbl2."Transaction ID"
-    WHERE "Transaction Line" <= "Max Line Sequence Number" OR "Max Line Sequence Number" IS NULL
+    LEFT JOIN {{ref('ns_ad_fact_transaction_line')}} AS tbl3 ON tbl1."Transaction" = tbl3."Transaction" AND tbl1."Transaction Line" = tbl3.ID
+    WHERE tbl3."Line Sequence Number" <= tbl2."Max Line Sequence Number" OR tbl2."Max Line Sequence Number" IS NULL
 )
 
 SELECT *
