@@ -63,7 +63,7 @@ WITH current_fiscal_month AS (
 SELECT *
 FROM open_opportunities_data_snapshot
 WHERE        
-    DAYOFWEEK(CURRENT_DATE) = 7
+    DAYOFWEEK(CURRENT_DATE) = 6
     OR CURRENT_DATE = (
             SELECT "Last Date In Fiscal Month"
             FROM {{ref('fiscal_calendar')}}
