@@ -1,135 +1,418 @@
 {{ config(schema="STAGING", enabled=true) }}
 
-with
-    source as (
-        select
-            "ALCOHOLRECIPIENTTYPE_CUSTOMER" as "Alcohol Recipient Type",
-            "ALTNAME_CUSTOMER" as "Alt Name",
-            "BALANCESEARCH_CUSTOMER" as "Balance Search",
-            "CATEGORY_CUSTOMER" as "Category",
-            "CLICKSTREAM_CUSTOMER" as "Clickstream",
-            "COMMENTS_CUSTOMER" as "Comments",
-            "COMPANYNAME_CUSTOMER" as "Company Name ",
-            "CONSOLBALANCESEARCH_CUSTOMER" as "Consol Balance Search ",
-            "CONSOLDAYSOVERDUESEARCH_CUSTOMER" as "Consol Days Overdue Search",
-            "CONSOLOVERDUEBALANCESEARCH_CUSTOMER" as "Consol Overdue Balance Search",
-            "CONSOLUNBILLEDORDERSSEARCH_CUSTOMER" as "Consol Unbilled Orders Search",
-            "CONTACT_CUSTOMER" as "Contact",
-            "CONTACTLIST_CUSTOMER" as "Contact List",
-            "CREDITHOLDOVERRIDE_CUSTOMER" as "Credit Hold Override",
-            "CREDITLIMIT_CUSTOMER" as "Credit Limit",
-            "CSEG_BPRO_REGION_CUSTOMER" as "Cseg Bpro Region",
-            "CURRENCY_CUSTOMER" as "Currency",
-            "CUSTENTITY_2663_CUSTOMER_REFUND_CUSTOMER"
-            as "Cust Entity 2663 Customer Refund",
-            "CUSTENTITY_2663_DIRECT_DEBIT_CUSTOMER" as "Cust Entity 2663 Direct Debit",
-            "CUSTENTITY_ALF_CUST_HIDE_SERVICE_PERIODS_CUSTOMER"
-            as "Cust Entity Alf Cust Hide Service Periods",
-            "CUSTENTITY_ALF_CUSTOMER_HIDE_TOTAL_VAT_CUSTOMER"
-            as "Cust Entity Alf Customer Hide Total Vat",
-            "CUSTENTITY_ALF_CUSTOMER_STORE_PDF_CUSTOMER"
-            as "Cust Entity Alf Customer Store PDF",
-            "CUSTENTITY_ATLAS_CUSTOMER_PROBABILITY_CUSTOMER"
-            as "Cust Entity Atlas Customer Probability",
-            "CUSTENTITY_ATLAS_HIGH_IMPACT_CUSTOMER" as "Cust Entity Atlas High Impact",
-            "CUSTENTITY_AVA_EXEMPTCERTNO_CUSTOMER" as "Cust Entity Ava Exempt Cert No",
-            "CUSTENTITY_CUS_PREF_LOC_CUSTOMER" as "Cust Entity Cus Pref Loc",
-            "CUSTENTITY_MHI_AVAIL_SHIP_METHOD_CUSTOMER"
-            as "Cust Entity Mhi Avail Ship Method",
-            "CUSTENTITY_MHI_BOSEPRO_CONSORTIUMS_CUSTOMER"
-            as "Cust Entity Mhi Bosepro ConsortiuMs",
-            "CUSTENTITY_MHI_BOSEPRO_CUSTOMER_CLASSFIC_CUSTOMER"
-            as "Cust Entity Mhi Bosepro Customer Classfic",
-            "CUSTENTITY_MHI_BOSEPRO_PURCHASE_MODE_CUSTOMER"
-            as "Cust Entity Mhi Bosepro Purchase Mode",
-            "CUSTENTITY_MHI_BP_CUSTOMER_INCOTERMS_CUSTOMER"
-            as "Cust Entity Mhi Bp Customer IncoterMs",
-            "CUSTENTITY_MHI_BP_CUSTOMER_NAME_3_CUSTOMER"
-            as "Cust Entity Mhi Bp Customer Name 3",
-            "CUSTENTITY_MHI_BP_CUSTOMER_NAME_4_CUSTOMER"
-            as "Cust Entity Mhi Bp Customer Name 4",
-            "CUSTENTITY_MHI_BP_ENGLISH_COMPANY_NAME_CUSTOMER"
-            as "Cust Entity Mhi Bp English Company Name",
-            "CUSTENTITY_MHI_BP_REPAIR_PROVIDER_CUSTOMER" as "Repair Provider",
-            "CUSTENTITY_MHI_DEFAULT_BILL_ADDRESS_CUSTOMER"
-            as "Cust Entity Mhi Default Bill Address",
-            "CUSTENTITY_MHI_DEFAULT_SHIP_ADDRESS_CUSTOMER"
-            as "Cust Entity Mhi Default Ship Address",
-            "CUSTENTITY_MHI_DPS_STATUS_CUSTOMER" as "Cust Entity Mhi DPS Status",
-            "CUSTENTITY_MHI_ONLINE_RETURNS_CUSTOMER" as "Cust Entity Mhi Online Returns"
-            ,
-            "CUSTENTITY_MHI_PARTNERPROGRAM_CUSTOMER" as "Cust Entity Mhi Partnerprogram"
-            ,
-            "CUSTENTITY_MHI_SHIPPING_ITEM_CUSTOMER" as "Cust Entity Mhi Shipping Item",
-            "CUSTENTITY_NAW_TRANS_NEED_APPROVAL_CUSTOMER"
-            as "Cust Entity Naw Trans Need Approval",
-            "CUSTENTITY_SPS_ACCEPT_TP_UOM_CUSTOMER" as "Cust Entity SPS Accept TP UOM",
-            "CUSTENTITY_SPS_ENABLE_IF_TO_INV_SOURCING_CUSTOMER"
-            as "Cust Entity SPS Enable If To Inv Sourcing",
-            "CUSTENTITY_SPS_ENABLE_INVOICE_WORKFLOW_CUSTOMER"
-            as "Cust Entity SPS Enable Invoice Workflow",
-            "CUSTENTITY_SPS_LOT_EXP_FLAG_CUSTOMER" as "Cust Entity SPS Lot Exp Flag",
-            "CUSTENTITY_SPS_LOT_MAN_PACK_QTYS_CUSTOMER"
-            as "Cust Entity SPS Lot Man Pack QTYS",
-            "CUSTENTITY_SPS_TP_PRICE_ACCEPT_CUSTOMER"
-            as "Cust Entity SPS TP Price Accept",
-            "CUSTOMER_PRECOG_KEY" as "Customer Precog Key",
-            "DATECLOSED_CUSTOMER" as "Date Closed",
-            "DATECREATED_CUSTOMER" as "Date Created",
-            "DEFAULTALLOCATIONSTRATEGY_CUSTOMER" as "Default Allocation Strategy",
-            "DEFAULTBILLINGADDRESS_CUSTOMER" as "Default Billing Address",
-            "DEFAULTSHIPPINGADDRESS_CUSTOMER" as "Default Shipping Address",
-            "DUPLICATE_CUSTOMER" as "Duplicate",
-            "EMAIL_CUSTOMER" as "Email",
-            "EMAILPREF_CUSTOMER" as "Email Pref",
-            "EMAILTRANSACTIONS_CUSTOMER" as "Email Transactions",
-            "ENTITYID_CUSTOMER" as "Entity ID",
-            "ENTITYNUMBER_CUSTOMER" as "Entity Number",
-            "ENTITYSTATUS_CUSTOMER" as "Entity Status",
-            "ENTITYTITLE_CUSTOMER" as "Entity Title",
-            "EXTERNALID_CUSTOMER" as "External ID",
-            "FAXTRANSACTIONS_CUSTOMER" as "Fax Transactions",
-            "FIRSTORDERDATE_CUSTOMER" as "First Order Date",
-            "FIRSTSALEDATE_CUSTOMER" as "First Sale Date",
-            "FIRSTVISIT_CUSTOMER" as "First Visit",
-            "GIVEACCESS_CUSTOMER" as "Give Access",
-            "GLOBALSUBSCRIPTIONSTATUS_CUSTOMER" as "Global Subscription Status",
-            "ID_CUSTOMER" as "ID Customer",
-            "ISAUTOGENERATEDREPRESENTINGENTITY_CUSTOMER"
-            as "Is Auto Generated Representing Entity",
-            "ISBUDGETAPPROVED_CUSTOMER" as "Is Budget Approved",
-            "ISINACTIVE_CUSTOMER" as "Is Inactive",
-            "ISPERSON_CUSTOMER" as "Is Person",
-            "LANGUAGE_CUSTOMER" as "Language",
-            "LASTMODIFIEDDATE_CUSTOMER" as "Last Modified Date",
-            "LASTORDERDATE_CUSTOMER" as "Last Order Date",
-            "LASTSALEDATE_CUSTOMER" as "Last Sale Date",
-            "LASTVISIT_CUSTOMER" as "Last Visit",
-            "ONCREDITHOLD_CUSTOMER" as "On Credit Hold",
-            "OVERDUEBALANCESEARCH_CUSTOMER" as "Overdue Balance Search",
-            "PARENT_CUSTOMER" as "Parent",
-            "PARTNER_CUSTOMER" as "Partner",
-            "PHONE_CUSTOMER" as "Phone",
-            "PRECOG_DELTA_KEY_CUSTOMER" as "Precog Delta Key",
-            "PRECOG_DELTA_VERSION_CUSTOMER" as "Precog Delta Version",
-            "PRICELEVEL_CUSTOMER" as "Price Level",
-            "PRINTTRANSACTIONS_CUSTOMER" as "Print Transactions",
-            "PROBABILITY_CUSTOMER" as "Probability",
-            "RECEIVABLESACCOUNT_CUSTOMER" as "Receivables Account",
-            "REPRESENTINGSUBSIDIARY_CUSTOMER" as "Representing Subsidiary",
-            "RESALENUMBER_CUSTOMER" as "Resale Number",
-            "SALESREP_CUSTOMER" as "Sales Rep",
-            "SEARCHSTAGE_CUSTOMER" as "Search Stage",
-            "SHIPCOMPLETE_CUSTOMER" as "Ship Complete",
-            "SHIPPINGCARRIER_CUSTOMER" as "Shipping Carrier",
-            "SHIPPINGITEM_CUSTOMER" as "Shipping Item",
-            "TERMS_CUSTOMER" as "Payment Terms",
-            "UNBILLEDORDERSSEARCH_CUSTOMER" as "Unbilled Orders Search",
-            "URL_CUSTOMER" as "URL",
-            "VISITS_CUSTOMER" as "Visits",
-            "WEBLEAD_CUSTOMER" as "Weblead"
-        from bos_db.bos_net_suite_suite_analytics_connect_9101344.customer
+WITH source AS (
+
+    SELECT
+        "ACCOUNTNUMBER" AS "Account Number"
+        ,"ALCOHOLRECIPIENTTYPE" AS "Alcohol Recipient Type"
+        ,"ALTEMAIL" AS "Alternate Email"
+        ,"ALTNAME" AS "Alternate Name"
+        ,"ALTPHONE" AS "Alternate Phone"
+        ,"ASSIGNEDWEBSITE" AS "Assigned Website"
+        ,"BALANCESEARCH" AS "Balance Search"
+        ,"BILLINGRATECARD" AS "Billing Rate Card"
+        ,"BUYINGREASON" AS "Buying Reason"
+        ,"BUYINGTIMEFRAME" AS "Buying Timeframe"
+        ,"CAMPAIGNEVENT" AS "Campaign Event"
+        ,"CATEGORY" AS "Category"
+        ,"CLICKSTREAM" AS "Click Stream"
+        ,"COMMENTS" AS "Comments"
+        ,"COMPANYNAME" AS "Company Name"
+        ,"CONSOLBALANCESEARCH" AS "Consolidated Balance Search"
+        ,"CONSOLDAYSOVERDUESEARCH" AS "Consolidated Days Overdue Search"
+        ,"CONSOLOVERDUEBALANCESEARCH" AS "Consolidated Overdue Balance Search"
+        ,"CONSOLUNBILLEDORDERSSEARCH" AS "Consolidated Unbilled Orders Search"
+        ,"CONTACT" AS "Contact"
+        ,"CONTACTLIST" AS "Contact List"
+        ,"CREDITHOLDOVERRIDE" AS "Credit Hold Override"
+        ,"CREDITLIMIT" AS "Credit Limit"
+        ,"CSEG_BPRO_REGION" AS "CSEG BPRO Region"
+        ,"CURRENCY" AS "Currency"
+        --,"CUSTENTITY1" AS "Custom Entity 1"
+        --,"CUSTENTITY_2663_CUSTOMER_REFUND" AS "Customer Refund"
+        --,"CUSTENTITY_2663_DIRECT_DEBIT" AS "Direct Debit"
+        --,"CUSTENTITY_2663_EMAIL_ADDRESS_NOTIF" AS "Email Address Notification"
+        --,"CUSTENTITY_4599_SG_UEN" AS "Singapore UEN"
+        --,"CUSTENTITY_4601_DEFAULTWITAXCODE" AS "Default Withholding Tax Code"
+        --,"CUSTENTITY_9572_CUSTREF_FILE_FORMAT" AS "Customer Reference File Format"
+        --,"CUSTENTITY_9572_DD_FILE_FORMAT" AS "Direct Debit File Format"
+        --,"CUSTENTITY_9572_DDCUST_ENTITYBANK_SUB" AS "Direct Debit Customer Entity Bank Sub"
+        --,"CUSTENTITY_9572_DDCUST_ENTITYBNKFORMAT" AS "Direct Debit Customer Entity Bank Format"
+        --,"CUSTENTITY_9572_REFCUST_ENTITYBNKFORMAT" AS "Refund Customer Entity Bank Format"
+        --,"CUSTENTITY_9572_REFUNDCUST_ENTITYBNK_SUB" AS "Refund Customer Entity Bank Sub"
+        --,"CUSTENTITY_9997_DD_FILE_FORMAT" AS "Direct Debit File Format"
+        --,"CUSTENTITY_ALF_COMIN_EORI" AS "ALF Comin EORI"
+        --,"CUSTENTITY_ALF_COMPANY_REG_NUM" AS "ALF Company Registration Number"
+        --,"CUSTENTITY_ALF_CUST_HIDE_SERVICE_PERIODS" AS "ALF Customer Hide Service Periods"
+        --,"CUSTENTITY_ALF_CUSTOMER_BANK_DETAILS" AS "ALF Customer Bank Details"
+        --,"CUSTENTITY_ALF_CUSTOMER_HIDE_TOTAL_VAT" AS "ALF Customer Hide Total VAT"
+        --,"CUSTENTITY_ALF_CUSTOMER_STORE_PDF" AS "ALF Customer Store PDF"
+        --,"CUSTENTITY_ALF_MOP_DEFAULT" AS "ALF Method Of Payment Default"
+        --,"CUSTENTITY_ARREP" AS "AR Representative"
+        --,"CUSTENTITY_ATLAS_CHURN_DATE" AS "Atlas Churn Date"
+        --,"CUSTENTITY_ATLAS_CPR_CUSCOMRATE" AS "Atlas CPR Customer Commercial Rate"
+        --,"CUSTENTITY_ATLAS_CUSTOMER_INVOICE_EMAIL" AS "Atlas Customer Invoice Email"
+        --,"CUSTENTITY_ATLAS_CUSTOMER_PROBABILITY" AS "Atlas Customer Probability"
+        --,"CUSTENTITY_ATLAS_HIGH_IMPACT" AS "Atlas High Impact"
+        --,"CUSTENTITY_ATLAS_PBCS_CATEGORY" AS "Atlas PBCS Category"
+        --,"CUSTENTITY_AVA_EXEMPTCERTNO" AS "Ava Exempt Certificate Number"
+        --,"CUSTENTITY_BANK_ACCOUNT_NAME" AS "Bank Account Name"
+        --,"CUSTENTITY_BOSE_HOLD_DUNNING_NOTIFICATON" AS "BOSE Hold Dunning Notification"
+        --,"CUSTENTITY_BOSEPROPREFERREDLANGUAGE" AS "BOSE Preferred Language"
+        --,"CUSTENTITY_BOSEPROPREFERREDLANGUAGE2" AS "BOSE Preferred Language 2"
+        --,"CUSTENTITY_CHECKLANGUAGE" AS "Check Language"
+        --,"CUSTENTITY_CN_VAT_TAXPAYER_TYPES" AS "China VAT Taxpayer Types"
+        --,"CUSTENTITY_CUS_PREF_LOC" AS "Customer Preferred Location"
+        --,"CUSTENTITY_DIC" AS "DIC"
+        --,"CUSTENTITY_FORMUSED" AS "Form Used"
+        --,"CUSTENTITY_ICO" AS "ICO"
+        --,"CUSTENTITY_LMRY_ACTECON_SII_CL" AS "LMRY Economic Activity SII Chile"
+        --,"CUSTENTITY_LMRY_AFFECTATION_TYPE" AS "LMRY Affectation Type"
+        --,"CUSTENTITY_LMRY_AR_COUNTRYDESC_CUITC" AS "LMRY Argentina Country Description CUITC"
+        --,"CUSTENTITY_LMRY_AR_CUITC" AS "LMRY Argentina CUITC"
+        --,"CUSTENTITY_LMRY_AR_CUITC_NAME" AS "LMRY Argentina CUITC Name"
+        --,"CUSTENTITY_LMRY_AR_CUITC_TSUJ" AS "LMRY Argentina CUITC TSUJ"
+        --,"CUSTENTITY_LMRY_AR_CUITC_TSUJ_COD" AS "LMRY Argentina CUITC TSUJ Code"
+        --,"CUSTENTITY_LMRY_AR_NUM_INSCRIPCION_CM" AS "LMRY Argentina CM Registration Number"
+        --,"CUSTENTITY_LMRY_AR_NUM_INSCRIPCION_SF" AS "LMRY Argentina SF Registration Number"
+        --,"CUSTENTITY_LMRY_AR_TIPORESPONS" AS "LMRY Argentina Type Of Responsibility"
+        --,"CUSTENTITY_LMRY_AR_TIPORESPONS_COD" AS "LMRY Argentina Type Of Responsibility Code"
+        --,"CUSTENTITY_LMRY_BO_AUTORETEIT" AS "LMRY Bolivia Auto Retention IT"
+        --,"CUSTENTITY_LMRY_BR_CLIENT_TYPE" AS "LMRY Brazil Client Type"
+        --,"CUSTENTITY_LMRY_BR_CONSUMPTION_TYPE" AS "LMRY Brazil Consumption Type"
+        --,"CUSTENTITY_LMRY_BR_EXEMPT_TAX" AS "LMRY Brazil Exempt Tax"
+        --,"CUSTENTITY_LMRY_BR_MUNICIPAL_SUBSCR" AS "LMRY Brazil Municipal Subscription"
+        --,"CUSTENTITY_LMRY_BR_STATE_TAX_SUBSCR" AS "LMRY Brazil State Tax Subscription"
+        --,"CUSTENTITY_LMRY_CO_ACTIVIDAD_ECONOMICA" AS "LMRY Colombia Economic Activity"
+        --,"CUSTENTITY_LMRY_CO_MATRIC_MERCANT" AS "LMRY Colombia Mercantile Registration"
+        --,"CUSTENTITY_LMRY_CO_RETECREE" AS "LMRY Colombia Retention CREE"
+        --,"CUSTENTITY_LMRY_CO_RETEFTE" AS "LMRY Colombia Retention FTE"
+        --,"CUSTENTITY_LMRY_CO_RETEICA" AS "LMRY Colombia Retention ICA"
+        --,"CUSTENTITY_LMRY_CO_RETEIVA" AS "LMRY Colombia Retention IVA"
+        --,"CUSTENTITY_LMRY_COD_ACTECON_SII_CL" AS "LMRY Chile Economic Activity Code SII"
+        --,"CUSTENTITY_LMRY_COUNTRY" AS "LMRY Country"
+        --,"CUSTENTITY_LMRY_COUNTRY_CODEISO" AS "LMRY Country Code ISO"
+        --,"CUSTENTITY_LMRY_COUNTRYCODE" AS "LMRY Country Code"
+        --,"CUSTENTITY_LMRY_CUSTOMERCODE" AS "LMRY Customer Code"
+        --,"CUSTENTITY_LMRY_DIGITO_VERIFICATOR" AS "LMRY Verification Digit"
+        --,"CUSTENTITY_LMRY_EC_AUTORETEIR" AS "LMRY Ecuador Auto Retention IR"
+        --,"CUSTENTITY_LMRY_EC_DOBLETRIB" AS "LMRY Ecuador Double Taxation"
+        --,"CUSTENTITY_LMRY_EC_EXT_TYPE_REGIMEN" AS "LMRY Ecuador External Type Regimen"
+        --,"CUSTENTITY_LMRY_EC_FISCAL_PARADISE" AS "LMRY Ecuador Fiscal Paradise"
+        --,"CUSTENTITY_LMRY_EC_NORMALEGAL" AS "LMRY Ecuador Legal Norm"
+        --,"CUSTENTITY_LMRY_EC_REGPREF" AS "LMRY Ecuador Registration Preference"
+        --,"CUSTENTITY_LMRY_EC_REGPREF_NAME" AS "LMRY Ecuador Registration Preference Name"
+        --,"CUSTENTITY_LMRY_EC_RETEIVA" AS "LMRY Ecuador Retention IVA"
+        --,"CUSTENTITY_LMRY_EI_ENTITY_REGTAX" AS "LMRY Entity Registered Tax"
+        --,"CUSTENTITY_LMRY_ENTITY_BANK" AS "LMRY Entity Bank"
+        --,"CUSTENTITY_LMRY_ENTITY_BANK_ACCOUNT" AS "LMRY Entity Bank Account"
+        --,"CUSTENTITY_LMRY_ENTITY_BANK_CODE" AS "LMRY Entity Bank Code"
+        --,"CUSTENTITY_LMRY_ENTITYFOREINGBANK" AS "LMRY Entity Foreign Bank"
+        --,"CUSTENTITY_LMRY_ENTITYRELATED" AS "LMRY Entity Related"
+        --,"CUSTENTITY_LMRY_ES_AGENTE_PERCEPCION" AS "LMRY Spain Perception Agent"
+        --,"CUSTENTITY_LMRY_ES_AGENTE_RETENCION" AS "LMRY Spain Retention Agent"
+        --,"CUSTENTITY_LMRY_ES_BUEN_CONTRIBUYENTE" AS "LMRY Spain Good Taxpayer"
+        --,"CUSTENTITY_LMRY_FISCAL_RESPONSABILITY" AS "LMRY Fiscal Responsibility"
+        --,"CUSTENTITY_LMRY_FOREIGN" AS "LMRY Foreign"
+        --,"CUSTENTITY_LMRY_LEGAL_NAME_PROJECT" AS "LMRY Legal Name Project"
+        --,"CUSTENTITY_LMRY_MUNICCODE" AS "LMRY Municipality Code"
+        --,"CUSTENTITY_LMRY_MUNICIPALITY" AS "LMRY Municipality"
+        --,"CUSTENTITY_LMRY_PA_PERSON_CODE" AS "LMRY Panama Person Code"
+        --,"CUSTENTITY_LMRY_PA_PERSON_TYPE" AS "LMRY Panama Person Type"
+        --,"CUSTENTITY_LMRY_PAYMENTMETHOD" AS "LMRY Payment Method"
+        --,"CUSTENTITY_LMRY_PE_SUNAT_PAIS" AS "LMRY Peru SUNAT Country"
+        --,"CUSTENTITY_LMRY_PE_SUNAT_PAIS_CODE" AS "LMRY Peru SUNAT Country Code"
+        --,"CUSTENTITY_LMRY_PREFIJO_PROV" AS "LMRY Province Prefix"
+        --,"CUSTENTITY_LMRY_PY_AUTORETEIR" AS "LMRY Paraguay Auto Retention IR"
+        --,"CUSTENTITY_LMRY_PY_RETEIVA" AS "LMRY Paraguay Retention IVA"
+        --,"CUSTENTITY_LMRY_SUBSIDIARY_COUNTRY" AS "LMRY Subsidiary Country"
+        --,"CUSTENTITY_LMRY_SUNAT_TIPO_DOC_COD" AS "LMRY SUNAT Document Type Code"
+        --,"CUSTENTITY_LMRY_SUNAT_TIPO_DOC_ID" AS "LMRY SUNAT Document Type ID"
+        --,"CUSTENTITY_LMRY_SV_TAXPAYER_NUMBER" AS "LMRY El Salvador Taxpayer Number"
+        --,"CUSTENTITY_LMRY_SV_TAXPAYER_TYPE" AS "LMRY El Salvador Taxpayer Type"
+        --,"CUSTENTITY_LMRY_VINC_CONTRI_RESI_EXT_COD" AS "LMRY Foreign Resident Taxpayer Code"
+        --,"CUSTENTITY_LMRY_VINC_CONTRI_RESI_EXTRANJ" AS "LMRY Foreign Resident Taxpayer"
+        --,"CUSTENTITY_MHI_AVAIL_SHIP_METHOD" AS "MHI Available Shipping Method"
+        --,"CUSTENTITY_MHI_BOSEPRO_CONSORTIUMS" AS "MHI Bosepro Consortiums"
+        --,"CUSTENTITY_MHI_BOSEPRO_CUSTOMER_CLASSFIC" AS "MHI Bosepro Customer Classification"
+        --,"CUSTENTITY_MHI_BOSEPRO_PURCHASE_MODE" AS "MHI Bosepro Purchase Mode"
+        --,"CUSTENTITY_MHI_BP_CUSTOMER_INCOTERMS" AS "MHI BP Customer Incoterms"
+        --,"CUSTENTITY_MHI_BP_CUSTOMER_NAME_3" AS "MHI BP Customer Name 3"
+        --,"CUSTENTITY_MHI_BP_CUSTOMER_NAME_4" AS "MHI BP Customer Name 4"
+        --,"CUSTENTITY_MHI_BP_ENGLISH_COMPANY_NAME" AS "MHI BP English Company Name"
+        --,"CUSTENTITY_MHI_BP_LEGACY_MSD_ID" AS "MHI BP Legacy MSD ID"
+        --,"CUSTENTITY_MHI_BP_LEGACY_SAP_ID" AS "MHI BP Legacy SAP ID"
+        ,"CUSTENTITY_MHI_BP_REPAIR_PROVIDER" AS "Repair Provider"
+        --,"CUSTENTITY_MHI_BP_SERVICE_MANUAL_ACCESS" AS "MHI BP Service Manual Access"
+        --,"CUSTENTITY_MHI_CUSDEFAULTPAYMETH" AS "MHI Customer Default Payment Method"
+        --,"CUSTENTITY_MHI_DEFAULT_BILL_ADDRESS" AS "MHI Default Billing Address"
+        --,"CUSTENTITY_MHI_DEFAULT_SHIP_ADDRESS" AS "MHI Default Shipping Address"
+        --,"CUSTENTITY_MHI_DPS_STATUS" AS "MHI DPS Status"
+        --,"CUSTENTITY_MHI_ONLINE_RETURNS" AS "MHI Online Returns"
+        --,"CUSTENTITY_MHI_PARTNERPROGRAM" AS "MHI Partner Program"
+        --,"CUSTENTITY_MHI_SHIPPING_ITEM" AS "MHI Shipping Item"
+        --,"CUSTENTITY_MY_BRN" AS "MY Business Registration Number"
+        --,"CUSTENTITY_NAW_TRANS_NEED_APPROVAL" AS "NAW Transactions Need Approval"
+        --,"CUSTENTITY_NEXIL_BE_ADDRESS" AS "NEXIL Belgium Address"
+        --,"CUSTENTITY_NEXIL_BE_CITY" AS "NEXIL Belgium City"
+        --,"CUSTENTITY_NEXIL_BE_NATION" AS "NEXIL Belgium Nation"
+        --,"CUSTENTITY_NEXIL_BE_STATE" AS "NEXIL Belgium State"
+        --,"CUSTENTITY_NEXIL_BE_ZIP" AS "NEXIL Belgium ZIP Code"
+        --,"CUSTENTITY_NEXIL_BIRTHPLACE" AS "NEXIL Birthplace"
+        --,"CUSTENTITY_NEXIL_BUSINESSESTABLISHMENT" AS "NEXIL Business Establishment"
+        --,"CUSTENTITY_NEXIL_CONFIGURATION" AS "NEXIL Configuration"
+        --,"CUSTENTITY_NEXIL_CR_COMP_RECIPIENTS" AS "NEXIL CR Company Recipients"
+        --,"CUSTENTITY_NEXIL_CUSTOMER_COMPANYBANK" AS "NEXIL Customer Company Bank"
+        --,"CUSTENTITY_NEXIL_CUT_OFF_DAY" AS "NEXIL Cut Off Day"
+        --,"CUSTENTITY_NEXIL_DATE_OF_BIRTH" AS "NEXIL Date Of Birth"
+        --,"CUSTENTITY_NEXIL_DEFAULT_CUSTOMER_BANK" AS "NEXIL Default Customer Bank"
+        --,"CUSTENTITY_NEXIL_DL_RECIPIENTS" AS "NEXIL DL Recipients"
+        --,"CUSTENTITY_NEXIL_DL_SKIPDUNNING" AS "NEXIL DL Skip Dunning"
+        --,"CUSTENTITY_NEXIL_ELEINV_ADDRESSEEPEC" AS "NEXIL Electronic Invoice Addressee PEC"
+        --,"CUSTENTITY_NEXIL_ELEINV_ENABLE" AS "NEXIL Electronic Invoice Enable"
+        --,"CUSTENTITY_NEXIL_ELEINV_FAPA" AS "NEXIL Electronic Invoice FAPA"
+        --,"CUSTENTITY_NEXIL_ELEINV_FAPR" AS "NEXIL Electronic Invoice FAPR"
+        --,"CUSTENTITY_NEXIL_ELEINV_FRFISCALCODE" AS "NEXIL Electronic Invoice FR Fiscal Code"
+        --,"CUSTENTITY_NEXIL_ELEINV_PRADDRCODE" AS "NEXIL Electronic Invoice PR Address Code"
+        --,"CUSTENTITY_NEXIL_END_OF_MONTH" AS "NEXIL End Of Month"
+        --,"CUSTENTITY_NEXIL_EP_CUSTVENDINFO" AS "NEXIL EP Customer Vendor Info"
+        --,"CUSTENTITY_NEXIL_EXCLUDE_CUST_CR_COMP" AS "NEXIL Exclude Customer Credit Company"
+        --,"CUSTENTITY_NEXIL_EXCLUDE_FROM_DECL" AS "NEXIL Exclude From Declaration"
+        --,"CUSTENTITY_NEXIL_EXCLUDE_FROM_INTRA_DECL" AS "NEXIL Exclude From Intra Declaration"
+        --,"CUSTENTITY_NEXIL_FISCAL_CODE" AS "NEXIL Fiscal Code"
+        --,"CUSTENTITY_NEXIL_FISCAL_REPRESENTATIVE" AS "NEXIL Fiscal Representative"
+        --,"CUSTENTITY_NEXIL_FOREIGN_COUNTRY_CODE" AS "NEXIL Foreign Country Code"
+        --,"CUSTENTITY_NEXIL_FR_COMPANYNAME" AS "NEXIL France Company Name"
+        --,"CUSTENTITY_NEXIL_FR_COUNTRY" AS "NEXIL France Country"
+        --,"CUSTENTITY_NEXIL_FR_FIRSTNAME" AS "NEXIL France First Name"
+        --,"CUSTENTITY_NEXIL_FR_LASTNAME" AS "NEXIL France Last Name"
+        --,"CUSTENTITY_NEXIL_FR_VATREGNUMBER" AS "NEXIL France VAT Registration Number"
+        --,"CUSTENTITY_NEXIL_INCOTERM" AS "NEXIL Incoterm"
+        --,"CUSTENTITY_NEXIL_IS_INDIVIDUAL" AS "NEXIL Is Individual"
+        --,"CUSTENTITY_NEXIL_MEMO_DUNNING_LETTER" AS "NEXIL Memo Dunning Letter"
+        --,"CUSTENTITY_NEXIL_NETTING_MAIN_ENTITY" AS "NEXIL Netting Main Entity"
+        --,"CUSTENTITY_NEXIL_NEXT_MONTH" AS "NEXIL Next Month"
+        --,"CUSTENTITY_NEXIL_NUMBFLOW_DEF" AS "NEXIL Number Flow Default"
+        --,"CUSTENTITY_NEXIL_OTC_PREFERREDCARRIER" AS "NEXIL OTC Preferred Carrier"
+        --,"CUSTENTITY_NEXIL_PAYMENT_METHOD" AS "NEXIL Payment Method"
+        --,"CUSTENTITY_NEXIL_PROVINCE" AS "NEXIL Province"
+        --,"CUSTENTITY_NEXIL_SC_GENDER" AS "NEXIL SC Gender"
+        --,"CUSTENTITY_NEXIL_SC_PAYMENTREASON" AS "NEXIL SC Payment Reason"
+        --,"CUSTENTITY_NEXIL_TRANSPORT_WAY" AS "NEXIL Transport Way"
+        --,"CUSTENTITY_PACKSHIP_CUSTOMER_PACKINSTRUC" AS "PackShip Customer Packing Instructions"
+        --,"CUSTENTITY_PH4185_BSTYLE" AS "PH4185 Business Style"
+        --,"CUSTENTITY_SPS_ACCEPT_TP_UOM" AS "SPS Accept TP Unit Of Measure"
+        --,"CUSTENTITY_SPS_ENABLE_IF_TO_INV_SOURCING" AS "SPS Enable IF To Invoice Sourcing"
+        --,"CUSTENTITY_SPS_ENABLE_INVOICE_WORKFLOW" AS "SPS Enable Invoice Workflow"
+        --,"CUSTENTITY_SPS_LOT_EXP_FLAG" AS "SPS Lot Expiry Flag"
+        --,"CUSTENTITY_SPS_LOT_MAN_PACK_QTYS" AS "SPS Lot Manual Packing Quantities"
+        --,"CUSTENTITY_SPS_PACKAGE_DATA_SOURCE" AS "SPS Package Data Source"
+        --,"CUSTENTITY_SPS_SSCC_EXT_DIGIT" AS "SPS SSCC Extension Digit"
+        --,"CUSTENTITY_SPS_TP_PRICE_ACCEPT" AS "SPS TP Price Accept"
+        --,"CUSTENTITY_SWC_SGTC_ADDR" AS "SWC SGTC Address"
+        --,"CUSTENTITY_SWC_SGTC_BANKACCOUNT" AS "SWC SGTC Bank Account"
+        --,"CUSTENTITY_SWC_SGTC_BANKNAME" AS "SWC SGTC Bank Name"
+        --,"CUSTENTITY_SWC_SGTC_CALL" AS "SWC SGTC Call"
+        --,"CUSTENTITY_SWC_SGTC_DISPLAYNAME" AS "SWC SGTC Display Name"
+        --,"CUSTENTITY_TAX_CONTACT" AS "Tax Contact"
+        --,"CUSTENTITY_TAX_CONTACT_FIRST" AS "Tax Contact First Name"
+        --,"CUSTENTITY_TAX_CONTACT_LAST" AS "Tax Contact Last Name"
+        --,"CUSTENTITY_TAX_CONTACT_MIDDLE" AS "Tax Contact Middle Name"
+        --,"CUSTENTITY_UPDATEFORM" AS "Update Form"
+        ,"DATECLOSED" AS "Date Closed"
+        ,"DATECREATED" AS "Date Created"
+        ,"DEFAULTALLOCATIONSTRATEGY" AS "Default Allocation Strategy"
+        ,"DEFAULTBANKACCOUNT" AS "Default Bank Account"
+        ,"DEFAULTBILLINGADDRESS" AS "Default Billing Address"
+        ,"DEFAULTORDERPRIORITY" AS "Default Order Priority"
+        ,"DEFAULTSHIPPINGADDRESS" AS "Default Shipping Address"
+        ,"DUPLICATE" AS "Duplicate"
+        ,"EMAIL" AS "Email"
+        ,"EMAILPREFERENCE" AS "Email Preference"
+        ,"EMAILTRANSACTIONS" AS "Email Transactions"
+        ,"ENDDATE" AS "End Date"
+        ,"ENTITYID" AS "Entity ID"
+        ,"ENTITYNUMBER" AS "Entity Number"
+        ,"ENTITYSTATUS" AS "Entity Status"
+        ,"ENTITYTITLE" AS "Entity Title"
+        ,"ESTIMATEDBUDGET" AS "Estimated Budget"
+        ,"EXTERNALID" AS "External ID"
+        ,"FAX" AS "Fax"
+        ,"FAXTRANSACTIONS" AS "Fax Transactions"
+        ,"FIRSTNAME" AS "First Name"
+        ,"FIRSTORDERDATE" AS "First Order Date"
+        ,"FIRSTSALEDATE" AS "First Sale Date"
+        ,"FIRSTVISIT" AS "First Visit"
+        ,"FULLNAME" AS "Full Name"
+        ,"GIVEACCESS" AS "Give Access"
+        ,"GLOBALSUBSCRIPTIONSTATUS" AS "Global Subscription Status"
+        ,"HOMEPHONE" AS "Home Phone"
+        ,"ID" AS "ID"
+        ,"ISAUTOGENERATEDREPRESENTINGENTITY" AS "Is Auto Generated Representing Entity"
+        ,"ISBUDGETAPPROVED" AS "Is Budget Approved"
+        ,"ISINACTIVE" AS "Is Inactive"
+        ,"ISJOB" AS "Is Job"
+        ,"ISPERSON" AS "Is Person"
+        ,"KEYWORDS" AS "Keywords"
+        ,"LANGUAGE" AS "Language"
+        ,"LASTMODIFIEDDATE" AS "Last Modified Date"
+        ,"LASTNAME" AS "Last Name"
+        ,"LASTORDERDATE" AS "Last Order Date"
+        ,"LASTPAGEVISITED" AS "Last Page Visited"
+        ,"LASTSALEDATE" AS "Last Sale Date"
+        ,"LASTVISIT" AS "Last Visit"
+        ,"LEADSOURCE" AS "Lead Source"
+        ,"MIDDLENAME" AS "Middle Name"
+        ,"MOBILEPHONE" AS "Mobile Phone"
+        ,"NEGATIVENUMBERFORMAT" AS "Negative Number Format"
+        ,"NUMBERFORMAT" AS "Number Format"
+        ,"ONCREDITHOLD" AS "On Credit Hold"
+        ,"OVERDUEBALANCESEARCH" AS "Overdue Balance Search"
+        ,"PARENT" AS "Parent"
+        ,"PARTNER" AS "Partner"
+        ,"PHONE" AS "Phone"
+        ,"PHONETICNAME" AS "Phonetic Name"
+        ,"PREFCCPROCESSOR" AS "Preferred Credit Card Processor"
+        ,"PRICELEVEL" AS "Price Level"
+        ,"PRINTONCHECKAS" AS "Print On Check As"
+        ,"PRINTTRANSACTIONS" AS "Print Transactions"
+        ,"PROBABILITY" AS "Probability"
+        ,"RECEIVABLESACCOUNT" AS "Receivables Account"
+        ,"REFERRER" AS "Referrer"
+        ,"REMINDERDAYS" AS "Reminder Days"
+        ,"REPRESENTINGSUBSIDIARY" AS "Representing Subsidiary"
+        ,"RESALENUMBER" AS "Resale Number"
+        ,"SALESREADINESS" AS "Sales Readiness"
+        ,"SALESREP" AS "Sales Representative"
+        ,"SALUTATION" AS "Salutation"
+        ,"SEARCHSTAGE" AS "Search Stage"
+        ,"SHIPCOMPLETE" AS "Ship Complete"
+        ,"SHIPPINGCARRIER" AS "Shipping Carrier"
+        ,"SHIPPINGITEM" AS "Shipping Item"
+        ,"SOURCEWEBSITE" AS "Source Website"
+        ,"STARTDATE" AS "Start Date"
+        ,"TERMS" AS "Terms"
+        ,"TERRITORY" AS "Territory"
+        ,"THIRDPARTYACCT" AS "Third Party Account"
+        ,"THIRDPARTYCARRIER" AS "Third Party Carrier"
+        ,"THIRDPARTYCOUNTRY" AS "Third Party Country"
+        ,"THIRDPARTYZIPCODE" AS "Third Party ZIP Code"
+        ,"TITLE" AS "Title"
+        ,"UNBILLEDORDERSSEARCH" AS "Unbilled Orders Search"
+        ,"UNSUBSCRIBE" AS "Unsubscribe"
+        ,"URL" AS "URL"
+        ,"VISITS" AS "Visits"
+        ,"WEBLEAD" AS "Web Lead"
+    
+    FROM BOS_DB.RAW.RIVERY_NS_CUSTOMER
+        /*
+        SELECT
+            "ALCOHOLRECIPIENTTYPE_CUSTOMER" as "Alcohol Recipient Type"
+            ,"ALTNAME_CUSTOMER" as "Alt Name"
+            ,"BALANCESEARCH_CUSTOMER" as "Balance Search"
+            ,"CATEGORY_CUSTOMER" as "Category"
+            ,"CLICKSTREAM_CUSTOMER" as "Clickstream"
+            ,"COMMENTS_CUSTOMER" as "Comments"
+            ,"COMPANYNAME_CUSTOMER" as "Company Name"
+            ,"CONSOLBALANCESEARCH_CUSTOMER" as "Consol Balance Search"
+            ,"CONSOLDAYSOVERDUESEARCH_CUSTOMER" as "Consol Days Overdue Search"
+            ,"CONSOLOVERDUEBALANCESEARCH_CUSTOMER" as "Consol Overdue Balance Search"
+            ,"CONSOLUNBILLEDORDERSSEARCH_CUSTOMER" as "Consol Unbilled Orders Search"
+            ,"CONTACT_CUSTOMER" as "Contact"
+            ,"CONTACTLIST_CUSTOMER" as "Contact List"
+            ,"CREDITHOLDOVERRIDE_CUSTOMER" as "Credit Hold Override"
+            ,"CREDITLIMIT_CUSTOMER" as "Credit Limit"
+            ,"CSEG_BPRO_REGION_CUSTOMER" as "Cseg Bpro Region"
+            ,"CURRENCY_CUSTOMER" as "Currency"
+            ,"CUSTENTITY_2663_CUSTOMER_REFUND_CUSTOMER" as "Cust Entity 2663 Customer Refund"
+            ,"CUSTENTITY_2663_DIRECT_DEBIT_CUSTOMER" as "Cust Entity 2663 Direct Debit"
+            ,"CUSTENTITY_ALF_CUST_HIDE_SERVICE_PERIODS_CUSTOMER" as "Cust Entity Alf Cust Hide Service Periods"
+            ,"CUSTENTITY_ALF_CUSTOMER_HIDE_TOTAL_VAT_CUSTOMER" as "Cust Entity Alf Customer Hide Total Vat"
+            ,"CUSTENTITY_ALF_CUSTOMER_STORE_PDF_CUSTOMER" as "Cust Entity Alf Customer Store PDF"
+            ,"CUSTENTITY_ATLAS_CUSTOMER_PROBABILITY_CUSTOMER" as "Cust Entity Atlas Customer Probability"
+            ,"CUSTENTITY_ATLAS_HIGH_IMPACT_CUSTOMER" as "Cust Entity Atlas High Impact"
+            ,"CUSTENTITY_AVA_EXEMPTCERTNO_CUSTOMER" as "Cust Entity Ava Exempt Cert No"
+            ,"CUSTENTITY_CUS_PREF_LOC_CUSTOMER" as "Cust Entity Cus Pref Loc"
+            ,"CUSTENTITY_MHI_AVAIL_SHIP_METHOD_CUSTOMER" as "Cust Entity Mhi Avail Ship Method"
+            ,"CUSTENTITY_MHI_BOSEPRO_CONSORTIUMS_CUSTOMER" as "Cust Entity Mhi Bosepro ConsortiuMs"
+            ,"CUSTENTITY_MHI_BOSEPRO_CUSTOMER_CLASSFIC_CUSTOMER" as "Cust Entity Mhi Bosepro Customer Classfic"
+            ,"CUSTENTITY_MHI_BOSEPRO_PURCHASE_MODE_CUSTOMER" AS "Cust Entity Mhi Bosepro Purchase Mode"
+            ,"CUSTENTITY_MHI_BP_CUSTOMER_INCOTERMS_CUSTOMER" as "Cust Entity Mhi Bp Customer IncoterMs"
+            ,"CUSTENTITY_MHI_BP_CUSTOMER_NAME_3_CUSTOMER" as "Cust Entity Mhi Bp Customer Name 3"
+            ,"CUSTENTITY_MHI_BP_CUSTOMER_NAME_4_CUSTOMER" as "Cust Entity Mhi Bp Customer Name 4"
+            ,"CUSTENTITY_MHI_BP_ENGLISH_COMPANY_NAME_CUSTOMER" as "Cust Entity Mhi Bp English Company Name"
+            ,"CUSTENTITY_MHI_BP_REPAIR_PROVIDER_CUSTOMER" as "Repair Provider"
+            ,"CUSTENTITY_MHI_DEFAULT_BILL_ADDRESS_CUSTOMER" as "Cust Entity Mhi Default Bill Address"
+            ,"CUSTENTITY_MHI_DEFAULT_SHIP_ADDRESS_CUSTOMER" as "Cust Entity Mhi Default Ship Address"
+            ,"CUSTENTITY_MHI_DPS_STATUS_CUSTOMER" as "Cust Entity Mhi DPS Status"
+            ,"CUSTENTITY_MHI_ONLINE_RETURNS_CUSTOMER" as "Cust Entity Mhi Online Returns"
+            ,"CUSTENTITY_MHI_PARTNERPROGRAM_CUSTOMER" as "Cust Entity Mhi Partnerprogram"
+            ,"CUSTENTITY_MHI_SHIPPING_ITEM_CUSTOMER" as "Cust Entity Mhi Shipping Item"
+            ,"CUSTENTITY_NAW_TRANS_NEED_APPROVAL_CUSTOMER" as "Cust Entity Naw Trans Need Approval"
+            ,"CUSTENTITY_SPS_ACCEPT_TP_UOM_CUSTOMER" as "Cust Entity SPS Accept TP UOM"
+            ,"CUSTENTITY_SPS_ENABLE_IF_TO_INV_SOURCING_CUSTOMER" as "Cust Entity SPS Enable If To Inv Sourcing"
+            ,"CUSTENTITY_SPS_ENABLE_INVOICE_WORKFLOW_CUSTOMER" as "Cust Entity SPS Enable Invoice Workflow"
+            ,"CUSTENTITY_SPS_LOT_EXP_FLAG_CUSTOMER" as "Cust Entity SPS Lot Exp Flag"
+            ,"CUSTENTITY_SPS_LOT_MAN_PACK_QTYS_CUSTOMER" as "Cust Entity SPS Lot Man Pack QTYS"
+            ,"CUSTENTITY_SPS_TP_PRICE_ACCEPT_CUSTOMER" as "Cust Entity SPS TP Price Accept"
+            ,"CUSTOMER_PRECOG_KEY" as "Customer Precog Key"
+            ,"DATECLOSED_CUSTOMER" as "Date Closed"
+            ,"DATECREATED_CUSTOMER" as "Date Created"
+            ,"DEFAULTALLOCATIONSTRATEGY_CUSTOMER" as "Default Allocation Strategy"
+            ,"DEFAULTBILLINGADDRESS_CUSTOMER" as "Default Billing Address"
+            ,"DEFAULTSHIPPINGADDRESS_CUSTOMER" as "Default Shipping Address"
+            ,"DUPLICATE_CUSTOMER" as "Duplicate"
+            ,"EMAIL_CUSTOMER" as "Email"
+            ,"EMAILPREF_CUSTOMER" as "Email Pref"
+            ,"EMAILTRANSACTIONS_CUSTOMER" as "Email Transactions"
+            ,"ENTITYID_CUSTOMER" as "Entity ID"
+            ,"ENTITYNUMBER_CUSTOMER" as "Entity Number"
+            ,"ENTITYSTATUS_CUSTOMER" as "Entity Status"
+            ,"ENTITYTITLE_CUSTOMER" as "Entity Title"
+            ,"EXTERNALID_CUSTOMER" as "External ID"
+            ,"FAXTRANSACTIONS_CUSTOMER" as "Fax Transactions"
+            ,"FIRSTORDERDATE_CUSTOMER" as "First Order Date"
+            ,"FIRSTSALEDATE_CUSTOMER" as "First Sale Date"
+            ,"FIRSTVISIT_CUSTOMER" as "First Visit"
+            ,"GIVEACCESS_CUSTOMER" as "Give Access"
+            ,"GLOBALSUBSCRIPTIONSTATUS_CUSTOMER" as "Global Subscription Status"
+            ,"ID_CUSTOMER" as "ID Customer"
+            ,"ISAUTOGENERATEDREPRESENTINGENTITY_CUSTOMER" as "Is Auto Generated Representing Entity"
+            ,"ISBUDGETAPPROVED_CUSTOMER" as "Is Budget Approved"
+            ,"ISINACTIVE_CUSTOMER" as "Is Inactive"
+            ,"ISPERSON_CUSTOMER" as "Is Person"
+            ,"LANGUAGE_CUSTOMER" as "Language"
+            ,"LASTMODIFIEDDATE_CUSTOMER" as "Last Modified Date"
+            ,"LASTORDERDATE_CUSTOMER" as "Last Order Date"
+            ,"LASTSALEDATE_CUSTOMER" as "Last Sale Date"
+            ,"LASTVISIT_CUSTOMER" as "Last Visit"
+            ,"ONCREDITHOLD_CUSTOMER" as "On Credit Hold"
+            ,"OVERDUEBALANCESEARCH_CUSTOMER" as "Overdue Balance Search"
+            ,"PARENT_CUSTOMER" as "Parent"
+            ,"PARTNER_CUSTOMER" as "Partner"
+            ,"PHONE_CUSTOMER" as "Phone"
+            ,"PRECOG_DELTA_KEY_CUSTOMER" as "Precog Delta Key"
+            ,"PRECOG_DELTA_VERSION_CUSTOMER" as "Precog Delta Version"
+            ,"PRICELEVEL_CUSTOMER" as "Price Level"
+            ,"PRINTTRANSACTIONS_CUSTOMER" as "Print Transactions"
+            ,"PROBABILITY_CUSTOMER" as "Probability"
+            ,"RECEIVABLESACCOUNT_CUSTOMER" as "Receivables Account"
+            ,"REPRESENTINGSUBSIDIARY_CUSTOMER" as "Representing Subsidiary"
+            ,"RESALENUMBER_CUSTOMER" as "Resale Number"
+            ,"SALESREP_CUSTOMER" as "Sales Rep"
+            ,"SEARCHSTAGE_CUSTOMER" as "Search Stage"
+            ,"SHIPCOMPLETE_CUSTOMER" as "Ship Complete"
+            ,"SHIPPINGCARRIER_CUSTOMER" as "Shipping Carrier"
+            ,"SHIPPINGITEM_CUSTOMER" as "Shipping Item"
+            ,"TERMS_CUSTOMER" as "Payment Terms"
+            ,"UNBILLEDORDERSSEARCH_CUSTOMER" as "Unbilled Orders Search"
+            ,"URL_CUSTOMER" as "URL"
+            ,"VISITS_CUSTOMER" as "Visits"
+            ,"WEBLEAD_CUSTOMER" as "Weblead"
+        FROM bos_db.bos_net_suite_suite_analytics_connect_9101344.customer
+        */
     )
 
-select *
-from source
+SELECT *
+FROM source
+ORDER BY "Date Created" DESC

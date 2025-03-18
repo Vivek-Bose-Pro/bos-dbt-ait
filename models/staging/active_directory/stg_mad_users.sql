@@ -2,20 +2,22 @@
 
 WITH source AS (
     SELECT
-        "DISPLAY_NAME_USERS" AS "Display Name"
-        ,"GIVEN_NAME_USERS" AS "Given Name"
-        ,"ID_USERS" AS "ID"
-        ,"JOB_TITLE_USERS" AS "Job Title"
-        ,"MAIL_USERS" AS "Mail"
-        ,"MOBILE_PHONE_USERS" AS "Mobile Phone"
-        ,"OFFICE_LOCATION_USERS" AS "Office Location"
-        ,"PRECOG_DELTA_KEY_USERS" AS "Precog Delta Key"
-        ,"PREFERRED_LANGUAGE_USERS" AS "Preferred Language"
-        ,"SURNAME_USERS" AS "Surname"
-        ,"USER_PRINCIPAL_NAME_USERS" AS "User Principal Name"
-        ,"USERS_PRECOG_KEY" AS "Users Precog Key"
-        ,"PRECOG_DELTA_VERSION_USERS" AS "Precog Delta Version"
-    FROM BOS_DB.BOS_MICROSOFT_ACTIVE_DIRECTORY_BOS_V2.USERS
+        "DISPLAY_NAME_USERS_WITH_MANAGER" AS "Display Name"
+        ,"GIVEN_NAME_USERS_WITH_MANAGER" AS "Given Name"
+        ,"ID_USERS_WITH_MANAGER" AS "ID"
+        ,"JOB_TITLE_USERS_WITH_MANAGER" AS "Job Title"
+        ,"MAIL_USERS_WITH_MANAGER" AS "Mail"
+        ,"MANAGER_ID_USERS_WITH_MANAGER" AS "Manager ID"
+        ,"MANAGER_O_TYPE_USERS_WITH_MANAGER" AS "Manager Object Type"
+        ,"MOBILE_PHONE_USERS_WITH_MANAGER" AS "Mobile Phone"
+        ,"OFFICE_LOCATION_USERS_WITH_MANAGER" AS "Office Location"
+        ,"PRECOG_DELTA_KEY_USERS_WITH_MANAGER" AS "Precog Delta Key"
+        ,"PREFERRED_LANGUAGE_USERS_WITH_MANAGER" AS "Preferred Language"
+        ,"SURNAME_USERS_WITH_MANAGER" AS "Surname"
+        ,"USER_PRINCIPAL_NAME_USERS_WITH_MANAGER" AS "User Principal Name"
+        ,"USERS_WITH_MANAGER_PRECOG_KEY" AS "Users With Manager Precog Key"
+        ,"PRECOG_DELTA_VERSION_USERS_WITH_MANAGER" AS "Precog Delta Version"
+    FROM BOS_DB.BOS_MICROSOFT_ACTIVE_DIRECTORY_BOS_V2.USERS_WITH_MANAGER
 )
 
 SELECT *
