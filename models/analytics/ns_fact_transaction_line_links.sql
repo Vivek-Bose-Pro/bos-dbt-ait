@@ -1,4 +1,4 @@
-{{config(enabled=true,materialized='table')}}
+{{config(enabled=false,materialized='table')}}
 
 WITH latest_version AS (
     SELECT

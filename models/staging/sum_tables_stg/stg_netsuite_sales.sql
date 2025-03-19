@@ -16,7 +16,7 @@ SELECT
        TransactionLines."Subsidiary"                                       AS "Subsidiary Id",
        Coalesce (
           Transactions."Cset Bpro Region",
-          Customers."Cseg Bpro Region"
+          Customers."CSEG BPRO Region"
        )                                                                   AS "Planning Region Id",
        Null                                                                AS "Non-Pro Channel",
        Transactions."Transaction Entity"::VARCHAR                          AS "Customer Id",

@@ -11,32 +11,32 @@ WITH RECURSIVE CustomerHierarchy
      ("Hierarchy", "ID Customer", "Depth") AS
      
      (
-      SELECT Coalesce ("Company Name ", "Alt Name") || ' (' || "Entity ID" || ')' AS Hierarchy, "ID Customer", 1 AS "Depth"
+      SELECT Coalesce ("Company Name", "Alt Name") || ' (' || "Entity ID" || ')' AS Hierarchy, "ID Customer", 1 AS "Depth"
         FROM (
-              SELECT "Company Name ", "Alt Name", "Entity ID", Cast ("ID Customer" AS VARCHAR) AS "ID Customer"
+              SELECT "Company Name", "Alt Name", "Entity ID", Cast ("ID Customer" AS VARCHAR) AS "ID Customer"
                 FROM  {{ ref('ns_ad_dim_customer') }}
                WHERE "Parent" = "ID Customer"
             
               UNION ALL
 
-              SELECT "Customer Name" AS "Company Name ", NULL AS "Alt Name", "Customer Id" AS "Entity ID", "Id" AS "ID Customer"
+              SELECT "Customer Name" AS "Company Name", NULL AS "Alt Name", "Customer Id" AS "Entity ID", "Id" AS "ID Customer"
                 FROM {{ ref('stg_sap_customers_created') }}
                WHERE "Parent Id" IS NULL
              )
   
       UNION ALL
   
-      SELECT "Hierarchy" || '|' || Coalesce (Children."Company Name ", Children."Alt Name") || ' (' || Children."Entity ID" || ')' AS "Hierarchy",
+      SELECT "Hierarchy" || '|' || Coalesce (Children."Company Name", Children."Alt Name") || ' (' || Children."Entity ID" || ')' AS "Hierarchy",
              Children."ID Customer",
              CustomerHierarchy."Depth" + 1 AS "Depth"
         FROM        
              (
-              SELECT "Company Name ", "Alt Name", "Entity ID", Cast ("ID Customer" AS VARCHAR) AS "ID Customer", Cast (Cast ("Parent" AS INT) AS VARCHAR) AS "Parent"
+              SELECT "Company Name", "Alt Name", "Entity ID", Cast ("ID Customer" AS VARCHAR) AS "ID Customer", Cast (Cast ("Parent" AS INT) AS VARCHAR) AS "Parent"
                 FROM {{ ref('ns_ad_dim_customer') }} AS Children
             
               UNION ALL
 
-              SELECT "Customer Name" AS "Company Name ", NULL AS "Alt Name", "Customer Id" AS "Entity ID", "Id" AS "ID Customer", "Parent Id" AS "Parent"
+              SELECT "Customer Name" AS "Company Name", NULL AS "Alt Name", "Customer Id" AS "Entity ID", "Id" AS "ID Customer", "Parent Id" AS "Parent"
                 FROM {{ ref('stg_sap_customers_created') }}
              ) AS Children
             
@@ -53,33 +53,33 @@ SELECT
        )                                                            AS "CRM Id",       
        Customers."Entity ID"                                        AS "Customer Id",
        Coalesce (
-            Customers."Company Name ",
+            Customers."Company Name",
             Customers."Alt Name"
        )                                                            AS "Customer Name",
        Coalesce (
-            Customers."Company Name ",
+            Customers."Company Name",
             Customers."Alt Name"
        ) || ' (' || Customers."Entity ID" || ')'                    AS "Customer Name and Id",
        Cast (Customers."Parent" AS VARCHAR)                         AS "Parent Id",
        ParentCustomers."Entity ID"                                  AS "Parent Customer Id",
        Coalesce (
-            ParentCustomers."Company Name ",
+            ParentCustomers."Company Name",
             ParentCustomers."Alt Name"
        )                                                            AS "Parent Customer Name",
        CustomerHierarchy."Hierarchy"                                AS "Hierarchy",
        CustomerHierarchy."Depth"                                    AS "Hierarchy Depth",
-       Customers."Sales Rep"                                        AS "Customer Salesperson Id", 
+       Customers."Sales Representative"                             AS "Customer Salesperson Id", 
        SalesTeam."First Name" || ' ' || SalesTeam."Last Name"       AS "Customer Salesperson",    
        CRM."Owner ID"                                               AS "CRM Account Owner Id",
        CRM."Owner Name"                                             AS "CRM Account Owner",
        Customers."Partner"                                          AS "Customer Partner Id",
        Partners."Company Name"                                      AS "Customer Partner",
-       Customers."Cseg Bpro Region"                                 AS "Planning Region Id",
+       Customers."CSEG BPRO Region"                                 AS "Planning Region Id",
        PlanningRegions."Name"                                       AS "Planning Region",
        CRM."Territory ID"                                           AS "Sales Territory Id",
        CRM."Territory Name"                                         AS "Sales Territory",
-       Customers."Category ID"                                         AS "Customer Category Id",
-       Customers."Category"                                          AS "Customer Category",
+       Customers."Category ID"                                      AS "Customer Category Id",
+       Customers."Category"                                         AS "Customer Category",
        CRM."Purchase Mode"                                          AS "Purchase Mode",
        CRM."Dealer Classification"                                  AS "Customer Classification",
        CRM."RFM Level"                                              AS "RFM Level",
@@ -94,7 +94,7 @@ SELECT
        Customers."Payment Terms ID"                                            AS "Payment Terms Id",
        Customers."Payment Terms"                                   AS "Payment Terms",        
        Customers."Balance Search"                                   AS "AR Balance (ERP Currency)",
-       Customers."Consol Balance Search "                           AS "Consolidated AR Balance (ERP Currency)",
+       Customers."Consolidated Balance Search"                           AS "Consolidated AR Balance (ERP Currency)",
        Customers."Credit Limit"                                     AS "Credit Limit (ERP Currency)",
        CASE Customers."On Credit Hold"
             WHEN 'T' THEN 'Yes'
@@ -132,7 +132,7 @@ SELECT
           ON DefaultShippingAddresses.NKEY_ENTITYADDRESS = Customers."Default Shipping Address"
         
         LEFT JOIN {{ ref('ns_fact_employee') }} AS SalesTeam
-          ON SalesTeam."Internal ID" = Customers."Sales Rep"
+          ON SalesTeam."Internal ID" = Customers."Sales Representative"
         
         LEFT JOIN {{ ref('ns_fact_partner') }} AS Partners
           ON Partners."Internal ID" = Customers."Partner"
@@ -141,7 +141,7 @@ SELECT
           ON Currencies."ID Currency" = Customers."Currency"
         
         LEFT JOIN {{ ref('ns_dim_planning_region') }} AS PlanningRegions
-          ON PlanningRegions."Internal ID" = Customers."Cseg Bpro Region"
+          ON PlanningRegions."Internal ID" = Customers."CSEG BPRO Region"
         
         LEFT JOIN {{ ref('crm_accounts') }}  AS CRM
           ON CRM."Account" = Customers."External ID"
