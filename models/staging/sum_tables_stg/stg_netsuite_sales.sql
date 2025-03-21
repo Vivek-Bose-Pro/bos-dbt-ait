@@ -14,7 +14,7 @@ SELECT
             )
        )::Date                                                             AS "Posting Date",
        TransactionLines."Subsidiary"                                       AS "Subsidiary Id",
-       Coalesce (
+       Coalesce ( 
           Transactions."Cset Bpro Region",
           Customers."CSEG BPRO Region"
        )                                                                   AS "Planning Region Id",
