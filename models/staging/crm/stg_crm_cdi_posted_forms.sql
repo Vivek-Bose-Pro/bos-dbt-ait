@@ -2,11 +2,11 @@
 
 WITH source AS (
     SELECT
-        "Posted Form" AS "Posted Form"
+        --"Posted Form" AS "Posted Form"
         --,"Anonymous Visitor_Id" AS "Anonymous Visitor ID"
         --,"Anonymous Visitor_LogicalName" AS "Anonymous Visitor Logical Name"
         --,"Anonymous Visitor_Name" AS "Anonymous Visitor Name"
-        ,"Campaign Automation_Id" AS "Campaign Automation ID"
+        "Campaign Automation_Id" AS "Campaign Automation ID"
         ,"Campaign Automation_LogicalName" AS "Campaign Automation Logical Name"
         ,"Campaign Automation_Name" AS "Campaign Automation Name"
         --,"Campaign Code" AS "Campaign Code"
