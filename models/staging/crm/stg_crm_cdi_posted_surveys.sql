@@ -2,8 +2,8 @@
 
 WITH source AS (
     SELECT
-        "Posted Survey" AS "Posted Survey"
-        ,"Account_Id" AS "Account ID"
+        --"Posted Survey" AS "Posted Survey"
+        "Account_Id" AS "Account ID"
         ,"Account_LogicalName" AS "Account Logical Name"
         ,"Account_Name" AS "Account Name"
         ,"Anonymous Visitor_Id" AS "Anonymous Visitor ID"
