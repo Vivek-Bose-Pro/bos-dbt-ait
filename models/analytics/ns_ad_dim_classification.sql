@@ -2,8 +2,7 @@
 
 WITH source AS (
     SELECT 
-        "Classification Precog Key"
-        ,LEFT("NSPB Alias", 2) AS "NSPB Alias Level"
+        LEFT("NSPB Alias", 2) AS "NSPB Alias Level"
         ,"NSPB Alias"
         ,"External ID"
         ,"Full Name"
@@ -13,8 +12,6 @@ WITH source AS (
         ,"Last Modified Date"
         ,"Name"
         ,"Parent"
-        ,"Precog Delta Key"
-        ,"Precog Delta Version"
         ,"Subsidiary"
     FROM {{ ref('stg_ns_ad_classification') }}
 )

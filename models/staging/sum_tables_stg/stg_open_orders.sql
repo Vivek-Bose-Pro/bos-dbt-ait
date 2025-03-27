@@ -49,7 +49,7 @@ SELECT
        Transactions."Integration Status"                                    AS "Integration Status",
        Transactions."ID Transaction" || '.' || TransactionLines."ID"        AS "Line Key",
        TransactionLines."Line Sequence Number"                              AS "Line Sequence Number",
-       Currencies."Name Currency"                                           AS "Transaction Currency",
+       Currencies."Name"                                                    AS "Transaction Currency",
        AccountingLines."Exchange Rate"                                      AS "Exchange Rate to Local Currency",
        TransactionLines."Subsidiary" || '.' ||          
             Transactions."Posting Period"                                   AS "Consolidated Rate Id",
@@ -106,7 +106,7 @@ SELECT
          AND AccountingLines."Transaction Line" = TransactionLines."ID"
        
        INNER JOIN {{ ref('ns_ad_dim_currency') }} AS Currencies
-          ON Currencies."ID Currency" = Transactions."Currency"
+          ON Currencies."ID" = Transactions."Currency"
 
  WHERE 
        Transactions."Record Type" = 'salesorder'

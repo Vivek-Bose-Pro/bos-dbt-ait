@@ -64,7 +64,7 @@ SELECT
             WHEN 'T' THEN 'Yes' 
             ELSE 'No'
         END                                                                AS "Posting",
-       Currencies."Name Currency"                                          AS "Transaction Currency",
+       Currencies."Name"                                                   AS "Transaction Currency",
        AccountingLines."Exchange Rate"                                     AS "Exchange Rate to Local Currency",
        TransactionLines."Subsidiary" || '.' ||          
             Transactions."Posting Period"                                  AS "Consolidated Rate Key",
@@ -111,7 +111,7 @@ SELECT
           ON Periods."ID Accounting Period" = Transactions."Posting Period"
 
         LEFT JOIN {{ ref('ns_ad_dim_currency') }} AS Currencies
-          ON Currencies."ID Currency" = Transactions."Currency"
+          ON Currencies."ID" = Transactions."Currency"
           
         LEFT JOIN {{ ref('ns_ad_fact_transaction') }} AS SourceTransactions
           ON SourceTransactions."ID Transaction" = TransactionLines."Created From"     

@@ -2,26 +2,52 @@
 
 WITH source AS (
     SELECT
-    ADDR1_ENTITYADDRESS
-    ,ADDR2_ENTITYADDRESS
-    ,ADDRESSEE_ENTITYADDRESS
-    ,ADDRPHONE_ENTITYADDRESS
-    ,ADDRTEXT_ENTITYADDRESS
-    ,ATTENTION_ENTITYADDRESS
-    ,CITY_ENTITYADDRESS
-    ,COUNTRY_ENTITYADDRESS
-    ,CUSTRECORD_MHI_SAVE_ADDRESS_ENTITYADDRESS
-    ,DROPDOWNSTATE_ENTITYADDRESS
-    ,ENTITYADDRESS_PRECOG_KEY
-    ,LASTMODIFIEDDATE_ENTITYADDRESS
-    ,NKEY_ENTITYADDRESS
-    ,OVERRIDE_ENTITYADDRESS
-    ,PRECOG_DELTA_KEY_ENTITYADDRESS
-    ,RECORDOWNER_ENTITYADDRESS
-    ,STATE_ENTITYADDRESS
-    ,ZIP_ENTITYADDRESS
-    ,PRECOG_DELTA_VERSION_ENTITYADDRESS
-FROM BOS_DB.BOS_NET_SUITE_SUITE_ANALYTICS_CONNECT_9101344.ENTITYADDRESS
+        "ADDR1" AS "Address Line 1"
+        ,"ADDR2" AS "Address Line 2"
+        ,"ADDR3" AS "Address Line 3"
+        ,"ADDRESSEE" AS "Addressee"
+        ,"ADDRPHONE" AS "Address Phone"
+        ,"ADDRTEXT" AS "Address Text"
+        ,"ATTENTION" AS "Attention"
+        ,"CITY" AS "City"
+        ,"COUNTRY" AS "Country"
+        --,"CUSTRECORD_AVA_CUSTOMERGSTIN" AS "Customer GSTIN"
+        --,"CUSTRECORD_LMRY_ADDR_CITY" AS "Latam Ready Address City"
+        --,"CUSTRECORD_LMRY_ADDR_CITY_ID" AS "Latam Ready Address City ID"
+        --,"CUSTRECORD_LMRY_ADDR_COLONY" AS "Latam Ready Address Colony"
+        --,"CUSTRECORD_LMRY_ADDR_COLONY_ID" AS "Latam Ready Address Colony ID"
+        --,"CUSTRECORD_LMRY_ADDR_DISTRICT" AS "Latam Ready Address District"
+        --,"CUSTRECORD_LMRY_ADDR_DISTRICT_ID" AS "Latam Ready Address District ID"
+        --,"CUSTRECORD_LMRY_ADDR_LOCALITY" AS "Latam Ready Address Locality"
+        --,"CUSTRECORD_LMRY_ADDR_LOCALITY_ID" AS "Latam Ready Address Locality ID"
+        --,"CUSTRECORD_LMRY_ADDR_MUN" AS "Latam Ready Address Municipality"
+        --,"CUSTRECORD_LMRY_ADDR_MUNICIP_ID" AS "Latam Ready Address Municipality ID"
+        --,"CUSTRECORD_LMRY_ADDR_NEIGHB" AS "Latam Ready Address Neighborhood"
+        --,"CUSTRECORD_LMRY_ADDR_NEIGHB_ID" AS "Latam Ready Address Neighborhood ID"
+        --,"CUSTRECORD_LMRY_ADDR_PROV" AS "Latam Ready Address Province"
+        --,"CUSTRECORD_LMRY_ADDR_PROV_ACRONYM" AS "Latam Ready Address Province Acronym"
+        --,"CUSTRECORD_LMRY_ADDR_PROV_ALTERNATIVE" AS "Latam Ready Address Province Alternative"
+        --,"CUSTRECORD_LMRY_ADDR_PROV_ID" AS "Latam Ready Address Province ID"
+        --,"CUSTRECORD_LMRY_ADDR_PROV_ID_SIAFI" AS "Latam Ready Address Province ID SIAFI"
+        --,"CUSTRECORD_LMRY_ADDR_REFERENCE" AS "Latam Ready Address Reference"
+        --,"CUSTRECORD_LMRY_ADDR_STATE" AS "Latam Ready Address State"
+        --,"CUSTRECORD_LMRY_ADDR_STATE_ID" AS "Latam Ready Address State ID"
+        --,"CUSTRECORD_LMRY_ADDRESS_NUMBER" AS "Latam Ready Address Number"
+        --,"CUSTRECORD_LMRY_CODIGO_UBIGEO" AS "Latam Ready Ubigeo Code"
+        --,"CUSTRECORD_LMRY_MUNICCODE" AS "Latam Ready Municipality Code"
+        --,"CUSTRECORD_LMRY_MUNICIPALITY" AS "Latam Ready Municipality"
+        --,"CUSTRECORD_LMRY_SHIPCODE" AS "Latam Ready Ship Code"
+        --,"CUSTRECORD_LMRY_TYPE_STREET" AS "Latam Ready Type Street"
+        --,"CUSTRECORD_LMRY_UBIGEO" AS "Latam Ready Ubigeo"
+        ,"CUSTRECORD_MHI_SAVE_ADDRESS" AS "MHI Save Address"
+        ,"DROPDOWNSTATE" AS "Dropdown State"
+        ,"LASTMODIFIEDDATE" AS "Last Modified Date"
+        ,"NKEY" AS "NKEY"
+        ,"OVERRIDE" AS "Override"
+        ,"RECORDOWNER" AS "Record Owner"
+        ,"STATE" AS "State"
+        ,"ZIP" AS "Zip"
+    FROM BOS_DB.RAW.RIVERY_NS_ENTITYADDRESS
 )
 
 SELECT *

@@ -87,8 +87,8 @@ SELECT
             WHEN 'T' THEN 'Yes'
             ELSE 'No'
         END                                                         AS "Repair Provider",
-       Currencies."Name Currency"                                   AS "ERP Currency",
-       Customers."Price Level"                              AS "ERP Default Price Level",
+       Currencies."Name"                                            AS "ERP Currency",
+       Customers."Price Level"                                      AS "ERP Default Price Level",
        CRM."Currency Name"                                          AS "CRM Currency",
        CRM."Price List Name"                                        AS "CRM Price Level",
        Customers."Payment Terms ID"                                            AS "Payment Terms Id",
@@ -106,11 +106,11 @@ SELECT
             WHEN 'T' THEN 'Yes' 
             ELSE 'No'
         END                                                         AS "Person",
-       DefaultShippingAddresses."ZIP_ENTITYADDRESS"                 AS "Postal Code",
-       DefaultShippingAddresses."STATE_ENTITYADDRESS"               AS "State or Province",
+       DefaultShippingAddresses."Zip"                               AS "Postal Code",
+       DefaultShippingAddresses."State"                             AS "State or Province",
        Countries.STANDARDIZED_NAME                                  AS "Country",
        Countries.ISO_3                                              AS "Country Code",
-       DefaultShippingAddresses."COUNTRY_ENTITYADDRESS"             AS "Country (Source)",
+       DefaultShippingAddresses."Country"                           AS "Country (Source)",
        Cast (Customers."Date Created" AS Date)                      AS "Date Created in ERP",
        CASE Customers."Is Inactive" 
             WHEN 'T' THEN 'Inactive'
@@ -129,7 +129,7 @@ SELECT
           ON CustomerHierarchy."ID Customer" = Cast (Customers."ID Customer" AS VARCHAR)
         
         LEFT JOIN {{ ref('stg_ns_ad_entity_address') }} AS DefaultShippingAddresses
-          ON DefaultShippingAddresses.NKEY_ENTITYADDRESS = Customers."Default Shipping Address"
+          ON DefaultShippingAddresses."NKEY" = Customers."Default Shipping Address"
         
         LEFT JOIN {{ ref('ns_fact_employee') }} AS SalesTeam
           ON SalesTeam."Internal ID" = Customers."Sales Representative"
@@ -138,7 +138,7 @@ SELECT
           ON Partners."Internal ID" = Customers."Partner"
         
         LEFT JOIN {{ ref('ns_ad_dim_currency') }} AS Currencies
-          ON Currencies."ID Currency" = Customers."Currency"
+          ON Currencies."ID" = Customers."Currency"
         
         LEFT JOIN {{ ref('ns_dim_planning_region') }} AS PlanningRegions
           ON PlanningRegions."Internal ID" = Customers."CSEG BPRO Region"
@@ -148,7 +148,7 @@ SELECT
          AND CRM."Status" = 'Active'
 
         LEFT JOIN {{ ref('stg_country_standardization') }} AS Countries
-          ON Countries.SOURCE_COUNTRY = DefaultShippingAddresses.COUNTRY_ENTITYADDRESS
+          ON Countries.SOURCE_COUNTRY = DefaultShippingAddresses."Country"
         
 UNION ALL
 

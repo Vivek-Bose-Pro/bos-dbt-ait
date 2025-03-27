@@ -77,8 +77,8 @@ WITH source AS (
         ,l."Order Priority"
         ,l."Payment Method"
         ,t."Posting Period"
-        ,l."PreCog Delta Key"
-        ,l."PreCog Delta Version"
+        --,l."PreCog Delta Key"
+        --,l."PreCog Delta Version"
         ,l."Price"
         ,l."Processed By Revenue Commit"
         ,l."Quantity"
@@ -101,7 +101,7 @@ WITH source AS (
         ,l."Transaction"
         ,CONCAT(l."Transaction",'.',l."ID") AS "Transaction.Transaction Line"
         ,l."Transaction Discount"
-        ,l."Transaction Line PreCog Key"
+        --,l."Transaction Line PreCog Key"
         ,l."Transaction Line Type"
         ,l."Transfer Order Item Line ID"
         ,l."Unique Key"
@@ -110,7 +110,7 @@ WITH source AS (
         ,e."Average Rate"
     FROM {{ ref('stg_ns_ad_transaction_line') }} l
     LEFT JOIN {{ ref('ns_ad_fact_transaction') }} t 
-        ON l."Transaction" = t."Precog Delta Key Transaction"
+        ON l."Transaction" = t."ID Transaction"
     LEFT JOIN {{ ref('ns_ad_dim_exchange_rate') }} e ON l."Subsidiary" = e."From Subsidiary"
         AND t."Posting Period" = e."Posting Period"
 ),
