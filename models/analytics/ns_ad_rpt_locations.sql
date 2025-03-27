@@ -14,7 +14,7 @@
 
 WITH Location_Joins AS (
     SELECT 
-        Locations."ID Location" AS "ID"
+        TO_CHAR(Locations."ID Location") AS "ID"
         ,Locations."Full Name" AS "Location"
         ,PreferredLocations."Full Name" AS "Planning Location"
         ,CASE 

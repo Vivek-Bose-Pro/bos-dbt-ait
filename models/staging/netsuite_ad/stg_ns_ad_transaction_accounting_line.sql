@@ -2,6 +2,33 @@
 
 WITH source AS (
     SELECT
+        "ACCOUNT" AS "Account"
+        ,"ACCOUNTINGBOOK" AS "Accounting Book"
+        ,"AMOUNT" AS "Amount"
+        ,"AMOUNTLINKED" AS "Amount Linked"
+        ,"AMOUNTPAID" AS "Amount Paid"
+        ,"AMOUNTUNPAID" AS "Amount Unpaid"
+        ,"CREDIT" AS "Credit"
+        ,"DEBIT" AS "Debit"
+        ,"EXCHANGERATE" AS "Exchange Rate"
+        ,"LASTMODIFIEDDATE" AS "Last Modified Date"
+        ,"NETAMOUNT" AS "Net Amount"
+        ,"OVERHEADPARENTITEM" AS "Overhead Parent Item"
+        ,"PAYMENTAMOUNTUNUSED" AS "Payment Amount Unused"
+        ,"PAYMENTAMOUNTUSED" AS "Payment Amount Used"
+        ,"POSTING" AS "Posting"
+        ,"PROCESSEDBYREVCOMMIT" AS "Processed By Revenue Commit"
+        ,"TRANSACTION" AS "Transaction"
+        ,"TRANSACTIONLINE" AS "Transaction Line"
+
+        -- New Columns
+        ,"ACCOUNTTYPE" AS "Account Type"
+        ,"GLAUDITNUMBER" AS "GL Audit Number"
+        ,"GLAUDITNUMBERDATE" AS "GL Audit Number Date"
+        ,"GLAUDITNUMBERSEQUENCE" AS "GL Audit Number Sequence"
+        ,"GLAUDITNUMBERSETBY" AS "GL Audit Number Set By"
+
+        /*
         "ACCOUNT_FULL_TRANSACTIONACCOUNTINGLINE" AS "Account"
         ,"ACCOUNTINGBOOK_FULL_TRANSACTIONACCOUNTINGLINE" AS "Accounting Book"
         ,"AMOUNT_FULL_TRANSACTIONACCOUNTINGLINE" AS "Amount"
@@ -25,7 +52,8 @@ WITH source AS (
         ,"TRANSACTION_FULL_TRANSACTIONACCOUNTINGLINE" AS "Transaction"
         ,"FULL_TRANSACTIONACCOUNTINGLINE_PRECOG_KEY" AS "Transaction Accounting Line PreCog Key"
         ,"TRANSACTIONLINE_FULL_TRANSACTIONACCOUNTINGLINE" AS "Transaction Line"
-    FROM BOS_DB.BOS_NET_SUITE_SUITE_ANALYTICS_CONNECT_9101344.FULL_TRANSACTIONACCOUNTINGLINE
+        */
+    FROM BOS_DB.RAW.RIVERY_NS_TRANSACTIONACCOUNTINGLINE
 )
 
 SELECT *

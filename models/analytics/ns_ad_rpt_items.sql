@@ -15,7 +15,7 @@
 WITH Item_Joins AS (
 
     SELECT
-        Items."ID"
+        TO_CHAR(Items."ID") AS "ID"
         ,Items."Item ID" AS "Item"
         ,Items."Display Name" AS "Description"
         ,Items."Description" AS "Additional Description"

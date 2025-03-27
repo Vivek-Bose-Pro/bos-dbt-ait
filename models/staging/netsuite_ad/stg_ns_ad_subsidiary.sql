@@ -2,6 +2,49 @@
 
 WITH source AS (
     SELECT
+        "COUNTRY" AS "Country"
+        ,"CURRENCY" AS "Currency"
+        ,"CUSTRECORD_ALF_MARK_COPY_OR_DUPLICATE" AS "Mark Copy Or Duplicate"
+        ,"CUSTRECORD_ALF_SUB_DEFAULT_INVOICE_LANG" AS "Sub Default Invoice Lang"
+        ,"CUSTRECORD_ALF_SUB_HIDE_SERVICE_PERIODS" AS "Sub Hide Service Periods"
+        ,"CUSTRECORD_ALF_SUB_HIDE_TOTAL_VAT" AS "Sub Hide Total Vat"
+        ,"CUSTRECORD_ALF_SUB_LOCK_INVOICE" AS "Sub Lock Invoice"
+        ,"CUSTRECORD_ALF_SUB_LOGO_HEIGHT" AS "Sub Logo Height"
+        ,"CUSTRECORD_ALF_SUB_LOGO_WIDTH" AS "Sub Logo Width"
+        ,"CUSTRECORD_ALF_SUB_NOTE_NO_PAY_DIS" AS "Sub Note No Pay Dis"
+        ,"CUSTRECORD_ALF_SUB_PRINT_BILL_TO_RIGHT" AS "Sub Print Bill To Right"
+        ,"CUSTRECORD_ALF_TAX_TYPE" AS "Tax Type"
+        ,"CUSTRECORD_ALF_VAT_SUMMARY_IN_BASE_CURR" AS "Vat Summary In Base Curr"
+        ,"CUSTRECORD_ATLAS_FINWB_TRANSLATIONS" AS "Finwb Translations"
+        ,"CUSTRECORD_ATLAS_PROWB_TRANSLATIONS" AS "Prowb Translations"
+        ,"CUSTRECORD_IMPBUNDLE_COMPANY_SHORTNAME" AS "Company Shortname"
+        ,"CUSTRECORD_PSG_LC_TEST_MODE" AS "Psg Lc Test Mode"
+        ,"DROPDOWNSTATE" AS "Drop Downstate"
+        ,"EDITION" AS "Edition"
+        ,"EMAIL" AS "Email"
+        ,"FEDERALIDNUMBER" AS "Federal ID Number"
+        ,"FISCALCALENDAR" AS "Fiscal Calendar"
+        ,"FULLNAME" AS "Full Name"
+        ,"GLIMPACTLOCKING" AS "Glimpact Locking"
+        ,"ID" AS "ID Subsidiary"
+        ,"ISELIMINATION" AS "Is Elimination"
+        ,"ISINACTIVE" AS "Is Inactive"
+        ,"LANGUAGELOCALE" AS "Language Locale"
+        ,"LASTMODIFIEDDATE" AS "Last Modified Date"
+        ,"LEGALNAME" AS "Legal Name"
+        ,"MAINADDRESS" AS "Main Address"
+        ,"NAME" AS "Name"
+        ,"PARENT" AS "Parent"
+        ,"REPRESENTINGCUSTOMER" AS "Representing Customer"
+        ,"REPRESENTINGVENDOR" AS "Representing Vendor"
+        ,"RETURNADDRESS" AS "Return Address"
+        ,"SHIPPINGADDRESS" AS "Shipping Address"
+        ,"SHOWSUBSIDIARYNAME" AS "Show Subsidiary Name"
+        ,"STATE1TAXNUMBER" AS "State 1 Tax Number"
+        ,"STATE" AS "State"
+        ,"URL" AS "Url"
+
+        /*
         "COUNTRY_SUBSIDIARY" AS "Country"
         ,"CURRENCY_SUBSIDIARY" AS "Currency"
         ,"CUSTRECORD_ALF_MARK_COPY_OR_DUPLICATE_SUBSIDIARY" AS "Mark Copy Or Duplicate"
@@ -46,7 +89,8 @@ WITH source AS (
         ,"STATE_SUBSIDIARY" AS "State"
         ,"SUBSIDIARY_PRECOG_KEY" AS "Subsidiary Precog Key"
         ,"URL_SUBSIDIARY" AS "Url"
-    FROM BOS_DB.BOS_NET_SUITE_SUITE_ANALYTICS_CONNECT_9101344.SUBSIDIARY 
+        */
+    FROM BOS_DB.RAW.RIVERY_NS_SUBSIDIARY 
 )
 
 SELECT *
