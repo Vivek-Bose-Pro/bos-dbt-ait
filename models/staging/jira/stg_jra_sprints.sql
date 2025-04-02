@@ -2,15 +2,19 @@
 
 WITH source AS (
     SELECT 
-        "Id" AS "ID"
-        ,"Name" AS "Name"
-        ,"State" AS "State"
-        ,"Goal" AS "Goal"
-        ,"OriginBoardId" AS "Origin Board ID"
-        ,"StartDate" AS "Start Date"
-        ,"EndDate" AS "End Date"
-        ,"CompleteDate" AS "Complete Date"
-    FROM BOS_DB.RAW."jira_Sprints"
+        "STARTDATE" AS "Start Date"
+        ,"STATE" AS "State"
+        ,"ID" AS "ID"
+        ,"ORIGINBOARDID" AS "Origin Board ID"
+        ,"SELF" AS "Self"
+        ,"ENDDATE" AS "End Date"
+        ,"GOAL" AS "Goal"
+        ,"COMPLETEDATE" AS "Complete Date"
+        ,"NAME" AS "Name"
+        ,"_RIVERY_RIVER_ID" AS "Rivery River ID"
+        ,"_RIVERY_RUN_ID" AS "Rivery Run ID"
+        ,"_RIVERY_LAST_UPDATE" AS "Rivery Last Update"
+    FROM BOS_DB.RAW.RIVERY_JIRA_SPRINT
 )
 
 SELECT *

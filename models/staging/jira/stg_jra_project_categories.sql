@@ -2,11 +2,14 @@
 
 WITH source AS (
     SELECT 
-        "Id" AS "ID"
-        ,"Name" AS "Name"
-        ,"Description" AS "Description"
-        ,"Link" AS "Link"
-    FROM BOS_DB.RAW."jira_ProjectCategories"
+        "ID" AS "ID"
+        ,"SELF" AS "Self"
+        ,"DESCRIPTION" AS "Description"
+        ,"NAME" AS "Name"
+        ,"_RIVERY_RIVER_ID" AS "Rivery River ID"
+        ,"_RIVERY_RUN_ID" AS "Rivery Run ID"
+        ,"_RIVERY_LAST_UPDATE" AS "Rivery Last Update"
+    FROM BOS_DB.RAW.RIVERY_JIRA_PROJECT_CATEGORY
 )
 
 SELECT *

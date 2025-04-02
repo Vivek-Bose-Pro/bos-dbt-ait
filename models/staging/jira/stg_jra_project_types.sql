@@ -2,11 +2,15 @@
 
 WITH source AS (
     SELECT 
-        "Key" AS "Key"
-        ,"DescriptionKey" AS "Description Key"
-        ,"Icon" AS "Icon"
-        ,"Color" AS "Color"
-    FROM BOS_DB.RAW."jira_ProjectTypes"
+        "COLOR" AS "Color"
+        ,"DESCRIPTIONI18NKEY" AS "Description I18N Key"
+        ,"FORMATTEDKEY" AS "Formatted Key"
+        ,"KEY" AS "Key"
+        ,"ICON" AS "Icon"
+        ,"_RIVERY_RIVER_ID" AS "Rivery River ID"
+        ,"_RIVERY_RUN_ID" AS "Rivery Run ID"
+        ,"_RIVERY_LAST_UPDATE" AS "Rivery Last Update"
+    FROM BOS_DB.RAW.RIVERY_JIRA_PROJECT_TYPE
 )
 
 SELECT *
