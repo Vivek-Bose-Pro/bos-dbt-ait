@@ -2,11 +2,14 @@
 
 WITH source AS (
     SELECT 
-        "Id" AS "ID"
-        ,"Name" AS "Name"
-        ,"Html" AS "HTML"
-        ,"LabelsAggregate" AS "Labels Aggregate"
-    FROM BOS_DB.RAW."jira_Groups"
+        "LABELS" AS "Labels"
+        ,"HTML" AS "HTML"
+        ,"NAME" AS "Name"
+        ,"GROUPID" AS "Group ID"
+        ,"_RIVERY_RIVER_ID" AS "Rivery River ID"
+        ,"_RIVERY_RUN_ID" AS "Rivery Run ID"
+        ,"_RIVERY_LAST_UPDATE" AS "Rivery Last Update"
+    FROM BOS_DB.RAW.RIVERY_JIRA_GROUP
 )
 
 SELECT *
