@@ -295,7 +295,7 @@ WITH source AS (
         ,"Return Status" AS "Return Status"
         ,"Route Case" AS "Route Case"
         ,"SAP ID" AS "SAP ID"
-        ,"SAP order ID" AS "SAP Order ID"
+        --,"SAP order ID" AS "SAP Order ID"
         --,"Satisfaction" AS "Satisfaction"
         --,"Select Delivery Address" AS "Select Delivery Address"
         ,"Send Survey" AS "Send Survey"
