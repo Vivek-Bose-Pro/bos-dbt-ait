@@ -2,16 +2,16 @@
 
 WITH source AS (
     SELECT
-        "foreignamount" AS "Foreign Amount"
-        ,"linktype" AS "Link Type"
-        ,"nextdoc" AS "Next Document"
-        ,"nextline" AS "Next Line"
-        ,"nexttype" AS "Next Type"
-        ,"previousdoc" AS "Previous Document"
-        ,"previousline" AS "Previous Line"
-        ,"previoustype" AS "Previous Type"
-        ,"lastmodifieddate" AS "Last Modified Date"
-    FROM BOS_DB.RAW."nssql_PreviousTransactionLineLink"
+        "FOREIGNAMOUNT" AS "Foreign Amount"
+        ,"LASTMODIFIEDDATE" AS "Last Modified Date"
+        ,"LINKTYPE" AS "Link Type"
+        ,"NEXTDOC" AS "Next Document"
+        ,"NEXTLINE" AS "Next Line"
+        ,"NEXTTYPE" AS "Next Type"
+        ,"PREVIOUSDOC" AS "Previous Document"
+        ,"PREVIOUSLINE" AS "Previous Line"
+        ,"PREVIOUSTYPE" AS "Previous Type"
+    FROM BOS_DB.RAW.RIVERY_NS_PREVIOUSTRANSACTIONLINELINK
 )
 
 SELECT *
