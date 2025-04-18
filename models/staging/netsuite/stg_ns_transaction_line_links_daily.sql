@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=true,materialized='incremental',tags=["once_daily"])}}
+{{config(schema='STAGING',enabled=false,materialized='incremental',tags=["once_daily"])}}
 
 WITH source AS (
     SELECT
