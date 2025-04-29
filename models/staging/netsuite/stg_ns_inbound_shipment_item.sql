@@ -2,6 +2,30 @@
 
 WITH source AS (
     SELECT
+        ALLOCATEDDEMAND AS "Allocated Demand"
+        ,EXPECTEDRATE AS "Expected Rate"
+        ,ID AS "Internal ID"
+        ,INBOUNDSHIPMENT AS "Inbound Shipment"
+        ,INCOTERM AS "Incoterm"
+        ,POCURRENCY AS "Purchase Order Currency"
+        ,PORATE AS "Purchase Order Rate"
+        ,PURCHASEORDERTRANSACTION AS "Purchase Order Transaction"
+        ,QUANTITYBILLED AS "Quantity Billed"
+        ,QUANTITYEXPECTED AS "Quantity Expected"
+        ,QUANTITYRECEIVED AS "Quantity Received"
+        ,QUANTITYREMAINING AS "Quantity Remaining"
+        ,RECEIVINGLOCATION AS "Receiving Location"
+        ,SHIPMENTITEMAMOUNT AS "Shipment Item Amount"
+        ,SHIPMENTITEMDESCRIPTION AS "Shipment Item Description"
+        ,SHIPMENTITEMEFFECTIVEDATE AS "Shipment Item Effective Date"
+        ,SHIPMENTITEMEXCHANGERATE AS "Shipment Item Exchange Rate"
+        ,SHIPMENTITEMTRANSACTION AS "Shipment Item Transaction"
+        ,TOTALUNITCOST AS "Total Unit Cost"
+        ,UNIT AS "Unit"
+        ,UNITLANDEDCOST AS "Unit Landed Cost"
+        ,VENDORID AS "Vendor ID"
+
+        /*
         "InternalId" AS "Internal ID"
         ,"ListId" AS "List ID"
         ,"ActualDeliveryDate" AS "Actual Delivery Date"
@@ -47,7 +71,8 @@ WITH source AS (
         ,"ShipmentNumber" AS "Shipment Number"
         ,"ShipmentStatus" AS "Shipment Status"
         ,"VesselNumber" AS "Vessel Number"
-    FROM BOS_DB.RAW."ns_InboundShipment_itemsList"
+        */
+    FROM BOS_DB.RAW.RIVERY_NS_INBOUNDSHIPMENTITEM
 )
 
 SELECT *
