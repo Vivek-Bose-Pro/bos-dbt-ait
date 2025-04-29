@@ -2,6 +2,54 @@
 
 WITH source AS (
     SELECT
+        ACCOUNT AS "Account"
+        ,COSTBASIS AS "Cost Basis"
+        ,COUNTRIES AS "Countries"
+        ,DESCRIPTION AS "Description"
+        ,DISCOUNTRATE AS "Discount Rate"
+        ,DISPLAYNAME AS "Display Name"
+        ,DOIFTOTAL AS "Do If Total"
+        ,DOIFTOTALOPERATOR AS "Do If Total Operator"
+        ,DOIFWEIGHT AS "Do If Weight"
+        ,DOIFWEIGHTAMT AS "Do If Weight Amount"
+        ,DOIFWEIGHTOPERATOR AS "Do If Weight Operator"
+        ,DOIFWEIGHTUNIT AS "Do If Weight Unit"
+        ,EXCLUDECOUNTRIES AS "Exclude Countries"
+        ,EXCLUDESITES AS "Exclude Sites"
+        ,FEDEXONERATE AS "FedEx One Rate"
+        ,FREEIFORDERTOTALISOVERAMOUNT AS "Free If Order Total Is Over Amount"
+        ,HASMAXIMUMSHIPPINGCOST AS "Has Maximum Shipping Cost"
+        ,HASMINIMUMSHIPPINGCOST AS "Has Minimum Shipping Cost"
+        ,ID AS "ID"
+        ,INVT_DISPNAME AS "Inventory Display Name"
+        ,ISFREEIFORDERTOTALISOVER AS "Is Free If Order Total Is Over"
+        ,ISINACTIVE AS "Is Inactive"
+        ,ISONLINE AS "Is Online"
+        ,ISSHIPPINGBYWEIGHTBRACKETED AS "Is Shipping By Weight Bracketed"
+        ,ITEMID AS "Item ID"
+        ,NEEDSALLFREESHIPPINGITEMS AS "Needs All Free Shipping Items"
+        ,OMITPACKAGING AS "Omit Packaging"
+        ,SHIPPINGASPERCENTAGEOFTOTAL AS "Shipping As Percentage Of Total"
+        ,SHIPPINGBYWEIGHTPERUNIT AS "Shipping By Weight Per Unit"
+        ,SHIPPINGFLATRATEAMOUNT AS "Shipping Flat Rate Amount"
+        ,SHIPPINGPERITEMAMOUNT AS "Shipping Per Item Amount"
+        ,SUBSIDIARY AS "Subsidiary"
+        
+        -- New Columns
+        ,EXTERNALID AS "External ID"
+        ,INTEGRATIONSERVICECODE AS "Integration Service Code"
+        ,MAXIMUMSHIPPINGCOST AS "Maximum Shipping Cost"
+        ,MINIMUMSHIPPINGCOST AS "Minimum Shipping Cost"
+        ,RETURNSERVICECODE AS "Return Service Code"
+        ,SERVICECODE AS "Service Code"
+        ,SHIPPINGBYWEIGHTAMOUNT AS "Shipping By Weight Amount"
+        ,SHIPPINGBYWEIGHTPERQUANTITY AS "Shipping By Weight Per Quantity"
+        ,SHIPPINGTABLECHARGEBY AS "Shipping Table Charge By"
+        ,SHIPPINGTABLEUOM AS "Shipping Table Unit Of Measure"
+        ,SITE AS "Site"
+        ,STATES AS "States"
+
+        /*
         "ACCOUNT_SHIPITEM" AS "Account"
         ,"COSTBASIS_SHIPITEM" AS "Cost Basis"
         ,"COUNTRIES_SHIPITEM" AS "Countries"
@@ -37,7 +85,8 @@ WITH source AS (
         ,"SHIPPINGFLATRATEAMOUNT_SHIPITEM" AS "Shipping Flat Rate Amount"
         ,"SHIPPINGPERITEMAMOUNT_SHIPITEM" AS "Shipping Per Item Amount"
         ,"SUBSIDIARY_SHIPITEM" AS "Subsidiary"
-    FROM BOS_DB.BOS_NET_SUITE_SUITE_ANALYTICS_CONNECT_9101344.SHIPITEM
+        */
+    FROM BOS_DB.RAW.RIVERY_NS_SHIPITEM
 )
 
 SELECT *
