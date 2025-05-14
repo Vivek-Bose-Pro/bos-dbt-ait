@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_ns_consolidated_exchange_rate') }}
+    FROM {{ ref('stg_ns_ad_consolidated_exchange_rate') }}
 )
 
 SELECT *
