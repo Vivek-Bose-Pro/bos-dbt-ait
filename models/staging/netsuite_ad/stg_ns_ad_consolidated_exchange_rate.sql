@@ -2,34 +2,31 @@
 
 WITH source AS (
     SELECT
-        "ACCOUNTINGBOOK" AS "Accounting Book Consolidated Exchange Rate"
-        ,"AVERAGERATE" AS "Average Rate"
-        ,"CURRENTRATE" AS "Current Rate"
-        ,"FROMCURRENCY" AS "From Currency"
-        ,"FROMSUBSIDIARY" AS "From Subsidiary"
-        ,"HISTORICALRATE" AS "Historical Rate"
-        ,"ID" AS "ID Consolidated Exchange Rate"
-        ,"POSTINGPERIOD" AS "Posting Period"
-        ,"TOCURRENCY" AS "To Currency"
-        ,"TOSUBSIDIARY" AS "To Subsidiary"
+        ID AS "ID"
+        ,ACCOUNTINGBOOK AS "Accounting Book"
+        ,CAST(AVERAGERATE AS NUMBER(30,15)) AS "Average Rate"
+        ,CAST(CURRENTRATE AS NUMBER(30,15)) AS "Current Rate"
+        ,FROMCURRENCY AS "From Currency"
+        ,FROMSUBSIDIARY AS "From Subsidiary"
+        ,CAST(HISTORICALRATE AS NUMBER(30,15)) AS "Historical Rate"
+        ,POSTINGPERIOD AS "Posting Period"
+        ,TOCURRENCY AS "To Currency"
+        ,TOSUBSIDIARY AS "To Subsidiary"
 
-        -- New Column
-        ,"EXTERNALID" AS "External ID"
+        -- New Columns
+        ,EXTERNALID AS "External ID"
 
         /*
-        "ACCOUNTINGBOOK_CONSOLIDATEDEXCHANGERATE" AS "Accounting Book Consolidated Exchange Rate"
-        ,"AVERAGERATE_CONSOLIDATEDEXCHANGERATE" AS "Average Rate"
-        ,"CONSOLIDATEDEXCHANGERATE_PRECOG_KEY" AS "Consolidated Exchange Rate Precog Key"
-        ,"CURRENTRATE_CONSOLIDATEDEXCHANGERATE" AS "Current Rate"
-        ,"FROMCURRENCY_CONSOLIDATEDEXCHANGERATE" AS "From Currency"
-        ,"FROMSUBSIDIARY_CONSOLIDATEDEXCHANGERATE" AS "From Subsidiary"
-        ,"HISTORICALRATE_CONSOLIDATEDEXCHANGERATE" AS "Historical Rate"
-        ,"ID_CONSOLIDATEDEXCHANGERATE" AS "ID Consolidated Exchange Rate"
-        ,"POSTINGPERIOD_CONSOLIDATEDEXCHANGERATE" AS "Posting Period"
-        ,"PRECOG_DELTA_KEY_CONSOLIDATEDEXCHANGERATE" AS "Precog Delta Key Consolidated Exchange Rate"
-        ,"TOCURRENCY_CONSOLIDATEDEXCHANGERATE" AS "To Currency"
-        ,"TOSUBSIDIARY_CONSOLIDATEDEXCHANGERATE" AS "To Subsidiary"
-        ,"PRECOG_DELTA_VERSION_CONSOLIDATEDEXCHANGERATE" AS "Precog Delta Version Consolidated Exchange Rate"
+        "id" AS "ID"
+        ,"accountingbook" AS "Accounting Book"
+        ,CAST("averagerate" AS NUMBER(30,15)) AS "Average Rate"
+        ,CAST("currentrate" AS NUMBER(30,15)) AS "Current Rate"
+        ,"fromcurrency" AS "From Currency"
+        ,"fromsubsidiary" AS "From Subsidiary"
+        ,CAST("historicalrate" AS NUMBER(30,15)) AS "Historical Rate"
+        ,"postingperiod" AS "Posting Period"
+        ,"tocurrency" AS "To Currency"
+        ,"tosubsidiary" AS "To Subsidiary"
         */
     FROM BOS_DB.RAW.RIVERY_NS_CONSOLIDATEDEXCHANGERATE
 )
