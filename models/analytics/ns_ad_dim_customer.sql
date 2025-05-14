@@ -6,7 +6,7 @@ WITH source AS (
         ,c."Alternate Name" AS "Alt Name"
         ,c."Balance Search"
         ,c."Category" AS "Category ID"
-        ,cc."Category Name" AS "Category"
+        ,cc."Name" AS "Category"
         ,c."Click Stream"
         ,c."Comments"
         ,c."Company Name"
@@ -62,7 +62,7 @@ WITH source AS (
             END AS "Parent Alt Name"
         ,c."Partner"
         ,c."Terms" as "Payment Terms ID"
-        ,pt."Terms Name" AS "Payment Terms"
+        ,pt."Name" AS "Payment Terms"
         ,pr."Alternate Name" AS "Partner Alt Name"
         ,c."Phone"
         ,c."Price Level" AS "Price Level ID"
@@ -86,8 +86,8 @@ WITH source AS (
     LEFT JOIN {{ ref('stg_ns_ad_customer') }} p ON c."Parent" = p."ID"
     LEFT JOIN {{ ref('stg_ns_ad_customer') }} pr ON c."Partner" = pr."ID"
     LEFT JOIN {{ ref('stg_ns_price_level') }} pl ON c."Price Level" = pl."Price Level Internal ID"
-    LEFT JOIN {{ ref('stg_ns_customer') }} cc ON c."Category" = cc."Category Internal ID"
-    LEFT JOIN {{ ref('ns_dim_payment_terms') }} pt ON c."Terms" = pt."Terms Internal ID"
+    LEFT JOIN {{ ref('ns_ad_dim_customer_category')}} cc ON c."Category" = cc."ID"
+    LEFT JOIN {{ ref('ns_ad_dim_term')}} pt ON c."Terms" = pt."ID"
 )
 
 SELECT *

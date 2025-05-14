@@ -1,4 +1,4 @@
-{{config(enabled=true)}}
+{{config(enabled=false)}}
 
 WITH consolidated_items AS (
 

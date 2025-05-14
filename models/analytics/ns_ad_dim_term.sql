@@ -2,7 +2,7 @@
 
 WITH source AS (
     SELECT *
-    FROM {{ ref('stg_ns_employee') }}
+    FROM {{ ref('stg_ns_ad_term') }}
 )
 
 SELECT *
