@@ -1,10 +1,10 @@
-{{config(enabled=true)}}
+{{config(enabled=false)}}
 
 WITH source_1 AS (
     SELECT 
         *
-        ,ROW_NUMBER() OVER (PARTITION BY "Terms Internal ID" ORDER BY "Last Modified Date" DESC) AS "Row Number"
-    FROM {{ref('ns_dim_customer')}}
+        ,ROW_NUMBER() OVER (PARTITION BY "Payment Terms ID" ORDER BY "Last Modified Date" DESC) AS "Row Number"
+    FROM {{ref('ns_ad_dim_customer')}}
 )
 
 ,source_2 AS (
@@ -16,8 +16,8 @@ WITH source_1 AS (
 
 ,term_filter_source_1 AS (
     SELECT
-        "Terms Internal ID"
-        ,"Terms Name"
+        "Payment Terms ID" AS "Terms Internal ID"
+        ,"Payment Terms" AS "Terms Name"
     FROM source_1
     WHERE "Row Number" = 1
 )

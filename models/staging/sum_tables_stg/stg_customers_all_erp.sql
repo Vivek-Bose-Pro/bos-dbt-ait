@@ -131,10 +131,10 @@ SELECT
         LEFT JOIN {{ ref('stg_ns_ad_entity_address') }} AS DefaultShippingAddresses
           ON DefaultShippingAddresses."NKEY" = Customers."Default Shipping Address"
         
-        LEFT JOIN {{ ref('ns_fact_employee') }} AS SalesTeam
+        LEFT JOIN {{ ref('ns_ad_fact_employee') }} AS SalesTeam
           ON SalesTeam."Internal ID" = Customers."Sales Representative"
         
-        LEFT JOIN {{ ref('ns_fact_partner') }} AS Partners
+        LEFT JOIN {{ ref('ns_ad_fact_partner') }} AS Partners
           ON Partners."Internal ID" = Customers."Partner"
         
         LEFT JOIN {{ ref('ns_ad_dim_currency') }} AS Currencies

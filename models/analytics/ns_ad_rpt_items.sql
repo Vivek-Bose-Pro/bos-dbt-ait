@@ -96,8 +96,6 @@ WITH Item_Joins AS (
     LEFT JOIN {{ref('ns_ad_dim_classification')}} Classes ON Classes."ID" = Items."Class"
     LEFT JOIN {{ref('ns_ad_dim_account')}} AS IncomeAccounts ON IncomeAccounts."ID" = Items."Income Account" 
     LEFT JOIN {{ref('crm_products')}} AS OpportunityProducts ON OpportunityProducts."Product Code" = Items."Item ID"
-    --LEFT JOIN {{ref('ns_dim_inventory_item')}} AS InventoryItem ON InventoryItem."Item ID" = Items."Item ID"
-
 )
 
 SELECT *

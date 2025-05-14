@@ -45,7 +45,7 @@ WITH source AS (
         ,t."Includeinforecast Transaction" AS "Include In Forecast"
         ,t."Incoterm Transaction" AS "Incocompany term"
         ,t."Custbodyintegrationstatus Transaction" AS "Integration Status ID"
-        ,i."Value" AS "Integration Status"
+        ,i."Name" AS "Integration Status"
         ,t."Intercotransaction Transaction" AS "Intercompany"
         ,t."Isactualprodenddateenteredmanually Transaction" AS "Is Actual Prod End Date Entered Manually"
         ,t."Isactualprodstartdateenteredmanually Transaction" AS "Is Actual Prod Start Date Entered Manually"
@@ -88,7 +88,7 @@ WITH source AS (
         ,t."Startdate Transaction" AS "Start Date"
         ,t."Status Transaction" AS "Status"
         ,t."Terms Transaction" AS "Terms Transaction"
-        ,pt."Terms Name"
+        ,pt."Name" AS "Terms Name"
         ,t."Tobeprinted Transaction" AS "To Be Printed"
         ,t."Totalcostestimate Transaction" AS "Total Cost Estimate"
         ,t."Trackingnumberlist Transaction" AS "Tracking Number List"
@@ -114,13 +114,9 @@ WITH source AS (
          ELSE FALSE 
          END AS "Deleted"
     FROM {{ ref('stg_ns_ad_transaction') }} t
-    LEFT JOIN {{ ref('ns_ad_fact_deleted_record') }} d
-    ON t."ID Transaction" = d."Record ID"
-    AND t."Recordtype Transaction" = d."Record Type ID"
-    LEFT JOIN {{ ref('ns_dim_payment_terms') }} pt
-    ON t."Terms Transaction" = pt."Terms Internal ID"
-    LEFT JOIN {{ ref('ns_dim_integration_statuses') }} i
-    ON t."Custbodyintegrationstatus Transaction" = i."Value ID"
+    LEFT JOIN {{ ref('ns_ad_fact_deleted_record') }} d ON t."ID Transaction" = d."Record ID" AND t."Recordtype Transaction" = d."Record Type ID"
+    LEFT JOIN {{ ref('ns_ad_dim_term') }} pt ON t."Terms Transaction" = pt."ID"
+    LEFT JOIN {{ ref('ns_ad_dim_custom_list_integration_statuses') }} i ON t."Custbodyintegrationstatus Transaction" = i."ID"
 )
 
 
