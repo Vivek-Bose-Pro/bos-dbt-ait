@@ -85,7 +85,7 @@ WITH source AS (
     FROM {{ ref('stg_ns_ad_customer') }} c
     LEFT JOIN {{ ref('stg_ns_ad_customer') }} p ON c."Parent" = p."ID"
     LEFT JOIN {{ ref('stg_ns_ad_customer') }} pr ON c."Partner" = pr."ID"
-    LEFT JOIN {{ ref('stg_ns_price_level') }} pl ON c."Price Level" = pl."Price Level Internal ID"
+    LEFT JOIN {{ ref('stg_ns_ad_price_level') }} pl ON c."Price Level" = pl."Price Level Internal ID"
     LEFT JOIN {{ ref('ns_ad_dim_customer_category')}} cc ON c."Category" = cc."ID"
     LEFT JOIN {{ ref('ns_ad_dim_term')}} pt ON c."Terms" = pt."ID"
 )
