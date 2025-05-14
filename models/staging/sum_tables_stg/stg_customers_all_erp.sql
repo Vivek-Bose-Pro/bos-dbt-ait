@@ -140,7 +140,7 @@ SELECT
         LEFT JOIN {{ ref('ns_ad_dim_currency') }} AS Currencies
           ON Currencies."ID" = Customers."Currency"
         
-        LEFT JOIN {{ ref('ns_dim_planning_region') }} AS PlanningRegions
+        LEFT JOIN {{ ref('ns_ad_dim_planning_region') }} AS PlanningRegions
           ON PlanningRegions."Internal ID" = Customers."CSEG BPRO Region"
         
         LEFT JOIN {{ ref('crm_accounts') }}  AS CRM
