@@ -1,4 +1,4 @@
-{{config(schema='STAGING',enabled=true)}}
+{{config(schema='STAGING',enabled=false)}}
 
 WITH source AS (
     SELECT
@@ -10,7 +10,7 @@ WITH source AS (
         ,"USAGE_LOCATION_EXTENDED_USERS" AS "Usage Location"
         ,"USER_TYPE_EXTENDED_USERS" AS "User Type"
         ,"PRECOG_DELTA_VERSION_EXTENDED_USERS" AS "Precog Delta Version"
-    FROM BOS_DB.BOS_MICROSOFT_ACTIVE_DIRECTORY_BOS.EXTENDED_USERS
+    FROM BOS_DB.BOS_MICROSOFT_ACTIVE_DIRECTORY_BOS_V2.EXTENDED_USERS
 )
 
 SELECT *
