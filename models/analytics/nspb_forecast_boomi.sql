@@ -18,33 +18,33 @@ WITH source AS (
 
         -- Specific remapping needed for this export
         CASE
-            WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' THEN '4'
-            WHEN "Subsidiary ID" = '14' AND "Location ID" = '15' THEN '4'
-            WHEN "Subsidiary ID" = '15' AND "Location ID" = '15' THEN '4'
-            ELSE "Subsidiary ID"
+            WHEN tbl2."Product Market" = 'Installed' AND tbl1."Subsidiary ID" = '13' AND tbl1."Location ID" = '19' THEN '4'
+            WHEN tbl1."Subsidiary ID" = '14' AND tbl1."Location ID" = '15' THEN '4'
+            WHEN tbl1."Subsidiary ID" = '15' AND tbl1."Location ID" = '15' THEN '4'
+            ELSE tbl1."Subsidiary ID"
         END AS "NetSuite Subsidiary Internal ID"
         ,CASE
-            WHEN "Class Name" = 'Installed' AND "Subsidiary ID" = '13' AND "Location ID" = '19' THEN '16'
-            ELSE "Location ID"
+            WHEN tbl2."Product Market" = 'Installed' AND tbl1."Subsidiary ID" = '13' AND tbl1."Location ID" = '19' THEN '16'
+            ELSE tbl1."Location ID"
         END AS "NetSuite Location Internal ID"
 
         -- Fastest way I could figure out to convert from a date to a full day name
         ,CASE 
-            WHEN DAYNAME(TO_DATE("Date")) = 'Mon' THEN 'Monday'
-            WHEN DAYNAME(TO_DATE("Date")) = 'Tue' THEN 'Tuesday'
-            WHEN DAYNAME(TO_DATE("Date")) = 'Wed' THEN 'Wednesday'
-            WHEN DAYNAME(TO_DATE("Date")) = 'Thu' THEN 'Thursday'
-            WHEN DAYNAME(TO_DATE("Date")) = 'Fri' THEN 'Friday'
-            WHEN DAYNAME(TO_DATE("Date")) = 'Sat' THEN 'Saturday'
-            WHEN DAYNAME(TO_DATE("Date")) = 'Sun' THEN 'Sunday'
+            WHEN DAYNAME(TO_DATE(tbl1."Date")) = 'Mon' THEN 'Monday'
+            WHEN DAYNAME(TO_DATE(tbl1."Date")) = 'Tue' THEN 'Tuesday'
+            WHEN DAYNAME(TO_DATE(tbl1."Date")) = 'Wed' THEN 'Wednesday'
+            WHEN DAYNAME(TO_DATE(tbl1."Date")) = 'Thu' THEN 'Thursday'
+            WHEN DAYNAME(TO_DATE(tbl1."Date")) = 'Fri' THEN 'Friday'
+            WHEN DAYNAME(TO_DATE(tbl1."Date")) = 'Sat' THEN 'Saturday'
+            WHEN DAYNAME(TO_DATE(tbl1."Date")) = 'Sun' THEN 'Sunday'
         END AS "Day Of The Week"
 
-        ,"Item Internal ID" AS "NetSuite Item Internal ID"
+        ,tbl1."Item Internal ID" AS "NetSuite Item Internal ID"
         ,1 AS "NetSuite Unit of Measure Internal ID"
-        ,"First Date In Calendar Week" AS "Week Start Date"
-        ,"Relationship ID"
-        ,"Daily Quantity" AS "Quantity"
-        ,"Updated At"
+        ,tbl1."First Date In Calendar Week" AS "Week Start Date"
+        ,tbl1."Relationship ID"
+        ,tbl1."Daily Quantity" AS "Quantity"
+        ,tbl1."Updated At"
 
         -- Columns needed for potential future testing
         --,"Class"
@@ -68,7 +68,8 @@ WITH source AS (
         --,"Monthly Quantity"
         --,"Account"
         --,"File Name"
-    FROM {{ref('stg_nspb_forecast_quantity')}}
+    FROM {{ref('stg_nspb_boomi_forecast_quantity')}} tbl1
+    LEFT JOIN {{ref('sum_dim_items')}} tbl2 ON tbl1."Item External ID" = tbl2."Item"
 
     -- "File Order" (derived in the quantity staging model) is set equal to 1 here because we
     -- only want to pull the freshest data into the final Boomi output
