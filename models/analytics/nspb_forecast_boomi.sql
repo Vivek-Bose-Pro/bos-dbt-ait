@@ -100,7 +100,7 @@ WITH source AS (
         ,"Week Start Date"
         ,"Day Of The Week"
         ,ROUND(SUM("Quantity"), 1) AS "Quantity"
-        ,"Max Updated At"
+        ,"Max Updated At" + INTERVAL '1 second'
     FROM updated_at_join
     GROUP BY ALL
 )
