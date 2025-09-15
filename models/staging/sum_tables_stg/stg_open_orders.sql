@@ -13,6 +13,12 @@ SELECT
        Transactions."Transaction Entity"                                    AS "Customer Id",
        Transactions."Employee"                                              AS "Transaction Salesperson Id",
        Transactions."Partner"                                               AS "Transaction Partner Id",
+       Transactions.approval_process_id                                     AS "Approval Process Id",
+       Transactions.approval_process_stage                                  AS "Approval Process Stage",
+       CASE Transactions.receipt_approval
+            WHEN 'T' THEN 'Approved'
+            ELSE 'Pending'
+       END                                                                  AS "Approval Process Status", 
        Coalesce (       
             Transactions."Partner",     
             Transactions."Employee"     

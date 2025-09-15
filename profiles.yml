@@ -1,0 +1,11 @@
+default:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: BOS_ADMIN_ROLE
+      warehouse: BOS_LOAD_WH
+      database: BOS_DB
+      schema: DBT_VIVEK_SF_NATIVE
+      account: 'not needed'
+      user: 'not needed'
