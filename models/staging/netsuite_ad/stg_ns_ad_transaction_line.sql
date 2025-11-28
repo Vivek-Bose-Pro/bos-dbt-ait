@@ -1,5 +1,5 @@
 {{config(schema='STAGING',enabled=true)}}
-
+-- Test commit
 WITH source AS (
     SELECT
         "ACCOUNTINGLINETYPE" AS "Accounting Line Type"
